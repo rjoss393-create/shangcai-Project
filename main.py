@@ -62,10 +62,12 @@ _load_api_config()
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.middleware.gzip import GZipMiddleware
 
 from controller.auth import TokenManager, create_auth_router
 from controller.graph_ids import GRAPH_IDS
-from controller.media import create_media_router, mount_site
+from controller.media import (DEFAULT_KLINE_SECIDS, create_media_router, mount_site,
+                              warm_kline_cache)
 from controller.profile import create_profile_router
 from controller.router import create_router
 from service.data_service import DataService
@@ -127,13 +129,20 @@ async def _preload_all_books() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # 两个后台任务并行：图谱 embedding 预热（CPU 密集） + 首页指数行情预热（网络密集）
+    # 行情预热很关键：首页一次要 8 个指数，每个境外指数最多 4 次外部请求，
+    # 不预热的话页面打开后要 20~30s 才出数（用户会以为卡死）。详见 media.py 的 KLINE_CACHE_TTL 注释块。
+    tasks = [asyncio.create_task(warm_kline_cache())]
     if qa_agent is not None:
-        task = asyncio.create_task(_preload_all_books())
-        logger.info("已在后台启动 %d 个图谱的 embedding 预热任务", len(GRAPH_IDS))
-        yield
-        task.cancel()
+        tasks.append(asyncio.create_task(_preload_all_books()))
+        logger.info("已启动后台预热：%d 个图谱 embedding + %d 个指数行情",
+                    len(GRAPH_IDS), len(DEFAULT_KLINE_SECIDS))
     else:
-        yield
+        logger.info("已启动后台预热：%d 个指数行情（Agent 不可用，跳过图谱预热）",
+                    len(DEFAULT_KLINE_SECIDS))
+    yield
+    for t in tasks:
+        t.cancel()
 
 
 app = FastAPI(title="投资学知识图谱", version="1.0.0", lifespan=lifespan)
@@ -167,6 +176,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# 响应压缩开关（默认关闭）：v12 全图响应体 28.8MB，gzip 后可压到 2.57MB（约 1/11）。
+# ★ 但**本机 loopback 实测反而变慢**：压缩要占 CPU，反而拖住那个大响应的返回，
+#   浏览器里行情出数从 1.9~3.4s 变成 3.2~6.0s（各采样两次）。对外部署（学生走校园网/公网）时置 True：
+#   省掉约 26MB 传输，收益远大于本机这点损失。Starlette 1.6 对 >=128KiB 的块在线程池里压缩，
+#   不会堵住事件循环；图片/字体/视频等已压缩类型由中间件默认排除。
+ENABLE_GZIP = False
+
+if ENABLE_GZIP:
+    app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=6)
 
 
 @app.get("/health")

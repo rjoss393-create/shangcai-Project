@@ -9,7 +9,7 @@
 from typing import Final
 
 # graph_id -> 图谱名称（展示/日志用）
-# 4 本书 + 经济综合（经济综合为四书融合图谱）+ v6 统一知识星系（前端 v6 星系引擎数据）；
+# 4 本书 + 经济综合（经济综合为四书融合图谱）+ v6/v12 统一知识星系 + 4 门新课程专题；
 # 分层文件见 data/layered/
 GRAPH_IDS: Final[dict[str, str]] = {
     "ma": "并购与重组",
@@ -19,6 +19,11 @@ GRAPH_IDS: Final[dict[str, str]] = {
     "econ": "经济综合",
     "v6": "统一知识星系（v6）",
     "v12": "统一知识星系（v12）",
+    # ★ 2026-09-25：课程星系新增四门课程图谱（与 invest/ma/corp_fin 完全同 schema）
+    "py": "Python",
+    "esg_t": "ESG（理论）",
+    "esg_p": "ESG（应用）",
+    "xi_eco": "习近平经济思想专题",
 }
 
 # graph_id -> 数据文件（供数据层/Service 层对照；控制层不读文件，仅作文档）
@@ -33,6 +38,11 @@ GRAPH_FILES: Final[dict[str, str]] = {
     "econ": "layered/econ_layered.json",
     "v6": "layered/v6_layered.json",
     "v12": "layered/v12_layered.json",
+    # ★ 2026-09-25 新增四门课程图谱（数据文件由前端交付包提供，同 course_graph_*.json 命名）
+    "py": "media/graphs/course_graph_python.json",
+    "esg_t": "media/graphs/course_graph_esg_theory.json",
+    "esg_p": "media/graphs/course_graph_esg_practice.json",
+    "xi_eco": "media/graphs/course_graph_xi_economic_thought.json",
 }
 
 

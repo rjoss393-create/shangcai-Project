@@ -103,6 +103,18 @@ class TestCourseGraphNormalization:
         assert graph.edges[0].relation == "包含"
 
     @pytest.mark.asyncio
+    async def test_full_graph_returns_isolated_copy(self, data_dir):
+        """get_full_graph 必须返回独立副本（深拷贝挪到线程池后语义不能丢）：
+        改返回值的节点不得污染 DataService 缓存里的原图。"""
+        svc = DataService(str(data_dir))
+        first = await svc.get_full_graph("invest")
+        assert first is not svc._graphs["invest"]
+        assert first.nodes[0] is not svc._graphs["invest"].nodes[0]
+        first.nodes[0].label = "被改坏了"
+        again = await svc.get_full_graph("invest")
+        assert again.nodes[0].label != "被改坏了"
+
+    @pytest.mark.asyncio
     async def test_search_keywords_reaches_description(self, data_dir):
         """搜索用的 haystack 含 extra，所以新版图谱的 description 能被搜到"""
         svc = DataService(str(data_dir))

@@ -4,6 +4,7 @@
 - 各书节点 ID 会重复，三个方法均按 graph_id 过滤；
 - 数据文件缺失时服务仍可启动，对应调用抛带说明的 ValueError。
 """
+import asyncio
 import json
 import logging
 import os
@@ -35,6 +36,11 @@ GRAPH_FILES: dict[str, str] = {
     "v6": "layered/v6_layered.json",
     # v12 统一知识星系（前端 v12 引擎数据，六层钻取，由 scripts/import_v12_galaxy.py 转换而来）
     "v12": "layered/v12_layered.json",
+    # ★ 2026-09-25 新增四门课程图谱（前端课程星系新增 Python / ESG×2 / 习近平经济思想专题）
+    "py": "media/graphs/course_graph_python.json",
+    "esg_t": "media/graphs/course_graph_esg_theory.json",
+    "esg_p": "media/graphs/course_graph_esg_practice.json",
+    "xi_eco": "media/graphs/course_graph_xi_economic_thought.json",
 }
 
 
@@ -58,8 +64,11 @@ class DataService:
 
     async def get_full_graph(self, graph_id: str | None = None) -> GraphData:
         graph = self._require(graph_id)
-        # 返回副本，避免调用方改动污染缓存（Agent 传图时尤其重要）
-        return graph.model_copy(deep=True)
+        # 返回副本，避免调用方改动污染缓存（Agent 传图时尤其重要）。
+        # ★ 深拷贝很贵（v12 三万三千节点实测 ~1.6s），而 uvicorn 默认单进程单事件循环，
+        #   放在循环里同步跑会把**所有**并发请求（静态资源、行情、新闻）一起堵住
+        #   （实测并发轻请求被拖到 1.5s 才返回）。这里丢到线程池执行，语义不变但不阻塞循环。
+        return await asyncio.to_thread(graph.model_copy, deep=True)
 
     async def get_sub_graph(
         self, node_id: str, depth: int = 1, graph_id: str | None = None

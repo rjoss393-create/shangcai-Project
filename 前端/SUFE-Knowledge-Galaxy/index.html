@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/profile-ui.css">
 <link rel="stylesheet" href="css/course-galaxy.css">
 <link rel="stylesheet" href="css/knowledge-galaxy.css">
+<link rel="stylesheet" href="css/katex.min.css">   <!-- 公式渲染（本地，勿换 CDN） -->
 <!-- 页面左右切换（新增，独立外挂；移除本文件即恢复纵向滚动） -->
 <link rel="stylesheet" href="css/page-slider.css">
 <link rel="stylesheet" href="css/database-board.css">
@@ -24,7 +25,8 @@
 <!-- 知识星系数据源：走后端 /api/graph/load（对接约定第 1 条）；后端不可用时引擎自动回退本地 data/galaxy_v12.json -->
 <script>window.__KG_DATA_SOURCE__ = 'api';</script>
 
-<!-- 图表库（本地化：原先走 jsdelivr CDN，国内网络常被重置 → window.Chart 未定义 → 行情图表与指数表整块不渲染） -->
+<!-- 图表库（本地化：2026-09-25 新包又挂回 jsdelivr CDN —— 国内网络常被重置 → window.Chart 未定义 →
+     行情图表与指数表整块不渲染，故再次换回本地文件） -->
 <script src="js/chart.min.js"></script>
 
 </head>
@@ -70,6 +72,8 @@
         <button class="nav-item" data-target="paper">科学研究</button>
         <button class="nav-item" data-target="database">数据库</button>
         <button class="nav-item" data-target="career">职业发展</button>
+        <!-- ★ 2026-09-23 本地加回：整页昼夜主题切换（新包没带这个按钮，但 css/style.css
+             里 .theme-night 那套样式仍在，去掉按钮等于该功能没有入口） -->
         <button class="nav-item theme-toggle" id="themeToggle" title="切换主题">🌓</button>
     </nav>
 
@@ -105,11 +109,11 @@
 
         <div class="market-row">
 
-            <!-- 折线图（左侧竖排 三日/单日 切换） -->
+            <!-- 折线图（左侧竖排 五日/单日 切换） -->
             <div class="chart-box">
                 <div class="chart-body">
                     <div class="range-rail" id="chartRangeRail" title="切换时间范围">
-                        <button class="range-btn active" data-range="day3">三日</button>
+                        <button class="range-btn active" data-range="day5">五日</button>
                         <button class="range-btn" data-range="day1">单日</button>
                     </div>
                     <div class="chart-canvas-wrap">
@@ -235,7 +239,7 @@
                 <div class="book-graph" id="bookGraph">
                     <svg id="bookGraphSvg"></svg>
                     <div class="book-graph-loading" id="bookGraphLoading">图谱加载中…</div>
-                    <div class="book-graph-hint">本书知识图谱 · 宏观层（章节点）</div>
+                    <div class="book-graph-hint">本书知识图谱 · 章节点（滚轮缩放 / 拖动平移）</div>
                 </div>
             </div>
 
@@ -254,8 +258,7 @@
     <p class="galaxy-intro">
         投资学的「全景学科词典」—— 5 大领域、88 门学科、1119 个主题、10326 个知识点，
         每个知识点再向下展开「名词解释」与公式 / 案例 / 人物 / 历史 / 争议等深层内容，
-        共六层钻取：星系总览 → 学科星域 → 主题星团 → 知识节点 → 名词解释 → 深层内容。
-        点击即下一层，双击空白处或点面包屑逐层回退；视野边缘的虚线「星门」通向其它学科的关联知识。
+        双击空白处或点面包屑逐层回退；视野边缘的虚线「星门」通向其它学科的关联知识。
     </p>
 
     <!-- ★ 知识星系 · 分层轨道星图（v12 数据 · 六层钻取）
@@ -395,15 +398,27 @@
         <div class="section-title">
             <h1>课程星系</h1>
             <p class="cg-intro">
-                课程 → 主题 → 知识点 → 名词解释 → 深层内容 · 点击节点逐层下潜 · 双击空白处返回上一层 · 左上搜索框可直接定位知识点
+                点击节点逐层下潜 · 双击空白处返回上一层 · 左上搜索框可直接定位知识点
             </p>
         </div>
 
-        <!-- 课程切换：每门课程一张知识图谱（与知识星系同一套引擎 / 同一份样式） -->
+        <!-- 课程切换：每门课程一张知识图谱（与知识星系同一套引擎 / 同一份样式）
+             2026-09-25：新增 Python / ESG×2 / 习近平经济思想专题后共 7 门，
+             按「投资学专业课 | 方法与理论课」分组两行排列，避免与左侧提示小字抢空间。 -->
         <div class="cg-tabs" id="cgTabs">
-            <button class="cg-tab active" data-graph-id="invest">投资学</button>
-            <button class="cg-tab" data-graph-id="ma">并购与重组</button>
-            <button class="cg-tab" data-graph-id="corp_fin">公司金融</button>
+            <div class="cg-tab-row">
+                <span class="cg-tab-group">投资学专业课</span>
+                <button class="cg-tab active" data-graph-id="invest">投资学</button>
+                <button class="cg-tab" data-graph-id="ma">并购与重组</button>
+                <button class="cg-tab" data-graph-id="corp_fin">公司金融</button>
+            </div>
+            <div class="cg-tab-row">
+                <span class="cg-tab-group">方法与理论课</span>
+                <button class="cg-tab" data-graph-id="py">Python</button>
+                <button class="cg-tab" data-graph-id="esg_t">ESG（理论）</button>
+                <button class="cg-tab" data-graph-id="esg_p">ESG（应用）</button>
+                <button class="cg-tab" data-graph-id="xi_eco">习近平经济思想专题</button>
+            </div>
         </div>
     </div>
 
@@ -911,6 +926,8 @@
     </svg>
 </button>
 <script src="js/d3.min.js"></script>
+<script src="js/katex.min.js"></script>       <!-- 公式渲染（本地，勿换 CDN） -->
+<script src="js/kg-formula.js"></script>      <!-- 公式 LaTeX 化：纯文本→KaTeX，含降级 -->
 <script src="js/knowledge-galaxy.js"></script>
 <script src="js/assistant.js"></script>   <!-- 新增 -->
 <script src="js/auth.js"></script>

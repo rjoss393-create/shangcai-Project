@@ -50,15 +50,18 @@ body{
     position:relative;
 }
 
-/* 校徽 - 修正为正方形容器+contain */
+/* 校徽 - 完全放在红色区域内，不向下遮挡白色导航条
+   （图片已裁掉四周透明留白，元素盒 = 可见图形；
+   110px 在 114px 高的红条内垂直居中，上下各留 2px） */
 .school-badge{
     position:absolute;
-    left:0;
-    top:-26px;
-    width:196px;
-    height:196px;      /* 正方形容器 */
+    left:34px;
+    top:50%;
+    transform:translateY(-50%);
+    width:110px;
+    height:110px;
     object-fit:contain; /* 等比缩放，不变形 */
-    z-index:10;
+    z-index:0;          /* 低于导航条(z-index:1)，即使极端情况下也不会盖住导航 */
 }
 
 /* 标题区域 */
@@ -151,6 +154,10 @@ body{
 .section-title{
     margin-top:50px;
     margin-left:10%;
+}
+/* 科研论文板块：标题上边距收窄，配合三角形上移（2026-09-25 甲方） */
+#paper .section-title{
+    margin-top:20px;
 }
 
 .section-title h1{
@@ -407,6 +414,30 @@ td,th{
     letter-spacing: .3px;
 }
 
+/* ★ 发布时间标签（2026-09-25 新增：甲方反馈"新闻延后"，把时刻摆出来让时效可见） */
+.news-content li .news-time {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 1px 7px;
+    font-size: 12px;
+    color: #9c948a;
+    background: #f4f1ec;
+    border-radius: 3px;
+    font-family: "Times New Roman", "Microsoft YaHei", sans-serif;
+    letter-spacing: .3px;
+    vertical-align: 1px;
+}
+
+/* 资讯栏头部「更新于 HH:MM」小字 */
+.news-updated {
+    font-size: 12.5px;
+    color: #b1aca6;
+    font-family: "Times New Roman", "Microsoft YaHei", sans-serif;
+    letter-spacing: .3px;
+    margin-left: 10px;
+    font-weight: 400;
+}
+
 /* 空态 */
 .news-content li.news-empty {
     list-style: none;
@@ -465,9 +496,8 @@ footer{
     }
 
     .school-badge{
-        height:100px;
-        width:100px;
-        top:-10px;
+        height:96px;
+        width:96px;     /* 继承 base 的垂直居中，仍在红色区域内 */
     }
 
     .news-panel{
@@ -1158,7 +1188,7 @@ footer{
    科研论文板块
 ===================== */
 .paper-intro {
-    margin: 18px 10% 0 10%;
+    margin: 8px 10% 0 10%;
     font-size: 15px;
     line-height: 1.8;
     color: #8a8a8a;
@@ -1722,7 +1752,10 @@ footer{
     fill: #F5EFE0; stroke: #C0A070; stroke-width: 1.5;
 }
 
-/* 可选：按领域微调描边色，进一步区分四象限 */
+/* 可选：按领域微调描边色，进一步区分四象限
+   ⚠️ 这几条只服务于**旧引擎** js/galaxy.js（已不在 index.html 中引用，属遗留）。
+      现行星图用 css/knowledge-galaxy.css 的 --kg-dom-* 变量，不走这里，
+      所以 2026-09-25 领域改名（交叉学科→交叉学科（学科本体）等）**无需同步本段**。 */
 .g-node[data-domain="宏观金融"] circle { stroke: #811C21; }
 .g-node[data-domain="微观金融"] circle { stroke: #1F4E79; }
 .g-node[data-domain="交叉学科"] circle { stroke: #4A6B3A; }
@@ -3506,8 +3539,10 @@ body.immersive .galaxy-immersive-exit{
 
 /* ---------- 三角形容器 ---------- */
 .journal-triangle-wrap {
-    max-width: 920px;
-    margin: 44px auto 0 auto;
+    /* 2026-09-25 甲方：三角形整体上移，首屏即见完整主体
+       （原 max-width 920 / margin-top 44） */
+    max-width: 780px;
+    margin: 10px auto 0 auto;
     padding: 0 24px;
     position: relative;
 }
@@ -3613,7 +3648,7 @@ body.immersive .galaxy-immersive-exit{
 /* ---------- 底部提示 ---------- */
 .journal-triangle-hint {
     text-align: center;
-    margin-top: 20px;
+    margin-top: 10px;
     font-size: 14px;
     letter-spacing: 2px;
     color: #b8b3ab;
@@ -4821,7 +4856,7 @@ border-radius:16px;
 
 
 /* ============================================================
-   财经资讯板块改版：图表+紧凑指数栏 一行 · 新闻并排 · 三日/单日竖排切换
+   财经资讯板块改版：图表+紧凑指数栏 一行 · 新闻并排 · 五日/单日竖排切换
    ============================================================ */
 
 /* ---------- 市场区一行布局 ---------- */
@@ -4849,7 +4884,7 @@ border-radius:16px;
     position: relative;
 }
 
-/* 竖排「三日 / 单日」切换 */
+/* 竖排「五日 / 单日」切换 */
 .range-rail {
     flex: 0 0 auto;
     display: flex;

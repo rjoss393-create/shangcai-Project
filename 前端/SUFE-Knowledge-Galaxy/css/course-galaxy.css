@@ -7,7 +7,8 @@
 
 /* ---------- 页头：左「大标题 + 灰色提示」，右「课程选项卡」----------
    提示文字向知识星系看齐：#8a8378 灰 + 更低透明度，与大标题左对齐、上下排列；
-   选项卡靠右并略放大，与提示文字落在同一行 —— 省下一整行高度给星图。 */
+   选项卡靠右，2026-09-25 增至 7 门后分两行（金融学专业课 / 方法与理论课），
+   与左侧提示小字同一水平带内右对齐，互不遮挡。 */
 .cg-head {
     display: flex;
     align-items: flex-end;
@@ -15,7 +16,7 @@
     gap: 24px;
     margin: 50px 10% 8px;
 }
-.cg-head .section-title { margin: 0; }
+.cg-head .section-title { margin: 0; flex: 1 1 auto; min-width: 0; }
 .cg-intro {
     margin: 6px 0 0;
     font-size: 14px;
@@ -26,42 +27,62 @@
 }
 .cg-head .cg-tabs {
     flex: 0 0 auto;
+    align-items: flex-end;
     justify-content: flex-end;
     max-width: none;
     margin: 0;
     padding: 0;
+    gap: 6px;
 }
 /* 窄屏：页头改为上下两行，选项卡左对齐贴住提示 */
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
     .cg-head {
         flex-wrap: wrap;
         align-items: flex-start;
         margin: 40px 6% 8px;
     }
-    .cg-head .cg-tabs { justify-content: flex-start; }
+    .cg-head .cg-tabs { justify-content: flex-start; align-items: flex-start; width: 100%; }
+    .cg-head .cg-tab-row { justify-content: flex-start; }
 }
 
 /* ---------- 图谱切换 tab（各课程知识图谱） ---------- */
 .cg-tabs {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
     max-width: 960px;
     margin: 0 auto 16px;
     padding: 0 12px;
 }
+/* 一行 = 一个分组：左侧灰色组名 + 右侧课程按钮 */
+.cg-tab-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.cg-tab-group {
+    font-family: "Source Han Serif SC", "思源宋体", serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #a89b86;
+    padding-right: 2px;
+    white-space: nowrap;
+}
 .cg-tab {
     font-family: "Source Han Serif SC", "思源宋体", serif;
-    font-size: 15px;
-    letter-spacing: 2px;
-    padding: 9px 26px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding: 8px 20px;
     border-radius: 999px;
     background: rgba(255, 255, 255, .85);
     border: 1px solid #dccfb5;
     color: #6a5a44;
     cursor: pointer;
     transition: all .25s;
+    white-space: nowrap;
 }
 .cg-tab:hover {
     border-color: var(--main-red, #811C21);

@@ -27,9 +27,9 @@
     --kg-shadow: 0 10px 34px rgba(70, 60, 40, 0.10);
     --kg-dom-1: #2E7DD1;   /* 宏观金融 · 蓝 */
     --kg-dom-2: #D98A2B;   /* 微观金融 · 金橙 */
-    --kg-dom-3: #8E5BC2;   /* 交叉学科 · 紫 */
+    --kg-dom-3: #8E5BC2;   /* 交叉学科（学科本体） · 紫 */
     --kg-dom-4: #109B84;   /* 财经扩展 · 青绿 */
-    --kg-dom-5: #C2547E;   /* 跨学科知识 · 玫红 */
+    --kg-dom-5: #C2547E;   /* 跨学科知识（投资应用） · 玫红 */
     --kg-rel-前置: #C2472E;
     --kg-rel-应用: #2E7DD1;
     --kg-rel-影响: #9254C8;
@@ -817,6 +817,34 @@ button.kg-badge.is-link:hover { border-color: var(--kg-accent); color: var(--kg-
     color: var(--kg-ink);
     text-align: justify;
     font-weight: 500;
+}
+/* 公式 LaTeX 渲染：公式主体用「公式」类型色（金）高亮 */
+.kg-detail-desc .kg-math { color: var(--kg-dt-formula, #C9A227); }
+.kg-detail-desc .kg-math .katex { font-size: 1.16em; padding: 0 1px; }
+/* 公式长句分段（2026-09-28）：一条 raw LaTeX 里的 \quad/\qquad 等顶层分隔符
+   → 渲染成可换行的空档；配合 kg-formula.js 的 texToHtml，长中文公式不再撑破面板 */
+.kg-detail-desc .kg-texgap { display: inline-block; height: 1px; vertical-align: middle; }
+/* 代码类「公式」（Python 课程）→ 等宽代码块，不做 LaTeX */
+.kg-detail-desc .kg-code {
+    margin: 2px 0 4px;
+    padding: 9px 11px;
+    max-height: 300px;
+    overflow: auto;
+    background: rgba(38, 34, 28, .055);
+    border-left: 3px solid var(--kg-dt-formula, #C9A227);
+    border-radius: 6px;
+    font-family: Consolas, "Courier New", Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: left;
+    white-space: pre;
+    tab-size: 4;
+    -webkit-text-size-adjust: 100%;
+}
+.kg-detail-desc .kg-code code {
+    font: inherit;
+    color: var(--kg-ink, #3c372f);
+    background: none;
 }
 .kg-detail-desc.is-empty { color: var(--kg-ink-faint); font-size: 12px; }
 .kg-subnode-list { display: flex; flex-wrap: wrap; gap: 5px; }

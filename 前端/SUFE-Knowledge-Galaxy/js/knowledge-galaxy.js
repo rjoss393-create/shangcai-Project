@@ -91,6 +91,11 @@
         invest:   { label: '投资学',       profile: 'course', local: 'course_graph_investment.json' },
         ma:       { label: '并购与重组',   profile: 'course', local: 'course_graph_mergers.json' },
         corp_fin: { label: '公司金融',     profile: 'course', local: 'course_graph_corporate_finance.json' },
+        /* ★ 2026-09-25 新增四门课程图谱（与前三门完全同 schema，含公式 detail 节点） */
+        py:       { label: 'Python',           profile: 'course', local: 'course_graph_python.json' },
+        esg_t:    { label: 'ESG（理论）',      profile: 'course', local: 'course_graph_esg_theory.json' },
+        esg_p:    { label: 'ESG（应用）',      profile: 'course', local: 'course_graph_esg_practice.json' },
+        xi_eco:   { label: '习近平经济思想专题', profile: 'course', local: 'course_graph_xi_economic_thought.json' },
         /* ★ 未上线（2026-09-23 下架）：该课程不做，界面已无对应选项卡。
            保留这一行只是「空位」——以后拿到 JSON 时把 local 指向文件名即可，
            前端其它地方零改动。完全没有界面入口，不会渲染任何东西。 */
@@ -102,15 +107,25 @@
         return gid;
     }
 
-    /* 领域：前 3 个是投资学本体（默认视图），后 2 个是扩展域（扩展视图） */
-    const DOMAINS_CORE = ['宏观金融', '微观金融', '交叉学科'];
+    /* 领域：前 3 个是投资学本体（默认视图），后 2 个是扩展域（扩展视图）
+       ★ 2026-09-25 后端改名（v12_education）：domain 节点的 name 变化如下，
+         这三处登记表必须跟着改，否则领域色 / 英文副标会静默丢失
+         （DOMAINS_CORE 漏登记 → 该域在「本体」视图模式下直接不显示）：
+           kp_domain_003  交叉学科      → 交叉学科（学科本体）
+           kp_domain_005  跨学科知识    → 跨学科知识（投资应用）
+         注意：数据的 `domain` 字段仍是旧值（未改），但本引擎的领域归属
+         一律取 **domain 节点的 name**（见 buildIndex 的 mac._domain），
+         所以下列键必须与 name 对齐。 */
+    const DOMAINS_CORE = ['宏观金融', '微观金融', '交叉学科（学科本体）'];
     const DOM_VAR = {
-        '宏观金融': '--kg-dom-1', '微观金融': '--kg-dom-2', '交叉学科': '--kg-dom-3',
-        '财经扩展': '--kg-dom-4', '跨学科知识': '--kg-dom-5'
+        '宏观金融': '--kg-dom-1', '微观金融': '--kg-dom-2',
+        '交叉学科（学科本体）': '--kg-dom-3',
+        '财经扩展': '--kg-dom-4', '跨学科知识（投资应用）': '--kg-dom-5'
     };
     const DOM_EN = {
-        '宏观金融': 'MACRO FINANCE', '微观金融': 'MICRO FINANCE', '交叉学科': 'INTERDISCIPLINARY',
-        '财经扩展': 'FINANCE EXPANSION', '跨学科知识': 'CROSS-DISCIPLINE'
+        '宏观金融': 'MACRO FINANCE', '微观金融': 'MICRO FINANCE',
+        '交叉学科（学科本体）': 'INTERDISCIPLINARY',
+        '财经扩展': 'FINANCE EXPANSION', '跨学科知识（投资应用）': 'CROSS-DISCIPLINE'
     };
 
     const KNOW_RELS = ['前置', '应用', '影响', '度量', '映射'];
@@ -237,9 +252,10 @@
         };
         PALETTE['宏观金融'] = PALETTE.dom1;
         PALETTE['微观金融'] = PALETTE.dom2;
-        PALETTE['交叉学科'] = PALETTE.dom3;
+        /* ★ 键 = domain 节点 name（2026-09-25 改名后对齐，见 DOM_VAR 注释） */
+        PALETTE['交叉学科（学科本体）'] = PALETTE.dom3;
         PALETTE['财经扩展'] = PALETTE.dom4;
-        PALETTE['跨学科知识'] = PALETTE.dom5;
+        PALETTE['跨学科知识（投资应用）'] = PALETTE.dom5;
         /* 课程图谱只有一个虚拟领域：整张图统一蓝（根节点单独取财大红，见 courseRed） */
         PALETTE['课程'] = PALETTE.courseBlue || PALETTE.dom1;
     }
@@ -323,10 +339,13 @@
             }
         });
 
-        /* 领域归属 + 领域清单（本体 3 域优先，其余按学科数降序） */
+        /* 领域归属 + 领域清单（本体 3 域优先，其余按学科数降序）
+           ★ 用 dom.name（不是数据的 domain 字段）——name 才是 UI 显示名；
+             兜底用 DOMAINS_CORE[0]，避免出现一个从未登记的鬼领域名 */
         macros.forEach(mac => {
             const dom = byId.get(mac.parent_id);
-            mac._domain = (dom && dom.level === 'domain') ? dom.name : (mac.domain || '交叉学科');
+            mac._domain = (dom && dom.level === 'domain') ? dom.name
+                : (mac.domain || DOMAINS_CORE[0]);
         });
         const domNames = domains.map(d => d.name);
         const macroCntOf = name => macros.filter(m => m._domain === name).length;
@@ -445,7 +464,7 @@
     }
 
     /* 当前视图下可见的领域
-       （知识星系：扩展视图才含「财经扩展 / 跨学科知识」；
+       （知识星系：扩展视图才含「财经扩展 / 跨学科知识（投资应用）」；
          课程图谱：只有一个虚拟领域，永远可见） */
     function domainsForView(domOrder) {
         if (state.graphProfile === 'course') return domOrder.slice();
@@ -1144,16 +1163,21 @@
         } else {
             parts.push(`<button class="kg-crumb is-home" data-act="home">◉ 星系总览</button>`);
             if (v !== 'overview' && mac) {
-                sep(); link(mac._domain, 'home', domColor(mac._domain));
+                /* 领域名来自数据（domain.name），必须转义 + 绝不能把颜色值写进 style
+                   （domColor 返回的是 var(--kg-dom-N) 这种颜色值，历史上误当成文本）
+                   ★ 2026-09-25 起领域名带括号后缀，如「跨学科知识（投资应用）」 */
+                const dname = escapeHtml(mac._domain || '');
+                parts.push(
+                    `<button class="kg-crumb" data-act="home" style="color:${domColor(mac._domain)}">${dname}</button>`);
                 sep();
-                if (v === 'macro') cur(mac.name); else link(mac.name, 'macro');
+                if (v === 'macro') cur(escapeHtml(mac.name)); else link(escapeHtml(mac.name), 'macro');
             }
         }
         if ((v === 'meso' || isContent) && ms) {
-            sep(); if (v === 'meso') cur(ms.name); else link(ms.name, 'meso');
+            sep(); if (v === 'meso') cur(escapeHtml(ms.name)); else link(escapeHtml(ms.name), 'meso');
         }
         if (isContent && mi) {
-            sep(); if (v === 'micro') cur(mi.name); else link(mi.name, 'micro');
+            sep(); if (v === 'micro') cur(escapeHtml(mi.name)); else link(escapeHtml(mi.name), 'micro');
         }
         if (v === 'explanation') {
             sep(); cur('名词解释');
@@ -1648,7 +1672,7 @@
         const idx = state.idx;
         const ms = idx.byId.get(state.mesoId);
         if (!ms) { goOverview(); return; }
-        const mac = idx.byId.get(idx.macroOfMeso.get(state.mesoId)) || { name: '', _domain: '交叉学科' };
+        const mac = idx.byId.get(idx.macroOfMeso.get(state.mesoId)) || { name: '', _domain: DOMAINS_CORE[0] };
         const cx = W / 2, cy = H / 2;
         const u = Math.min(W, H) / 2;
         const R_GATE = u * 0.92;
@@ -1781,7 +1805,9 @@
                     count: gm.count,
                     edges: gm.edges,
                     label: t.name,
-                    sub: tmac ? tmac.name : ''
+                    /* 课程图谱里主题的上级就是课程本身（标出来是废话），留空即可；
+                       知识星系标对方主题所属学科名 */
+                    sub: (tmac && state.graphProfile !== 'course') ? tmac.name : ''
                 };
             })
             .filter(Boolean)
@@ -1807,7 +1833,7 @@
             idx, mi, meso, mac, animate,
             cx: W / 2, cy: H / 2, u: Math.min(W, H) / 2,
             /* 课程图谱下随所属主题取色，知识星系仍用领域色 */
-            color: toneOfMicro(mi.id) || domColor(mac ? mac._domain : '交叉学科'),
+            color: toneOfMicro(mi.id) || domColor(mac ? mac._domain : DOMAINS_CORE[0]),
             exp: idx.expNodeOfMicro.get(mi.id) || null,
             details: idx.detailByMicro.get(mi.id) || []
         };
@@ -1928,11 +1954,17 @@
                 if (!o) return null;
                 const omac = idx.byId.get(idx.macroOfMicro.get(oid));
                 const pos = omac ? idx.overviewPos.get(omac.id) : null;
+                /* 归属标注与「关联知识」面板同一规则：知识星系标学科名；
+                   课程图谱标对方知识点所属「主题名」（标回课程名没有信息量） */
+                const oMeso = idx.byId.get(idx.mesoOfMicro.get(oid));
+                const sub = state.graphProfile === 'course'
+                    ? (oMeso ? oMeso.name : '延伸知识点')
+                    : (omac ? omac.name : '延伸知识点');
                 return {
                     key: 'm:' + oid, id: oid, kind: 'micro',
                     count: g.count, edges: [...g.rels],
                     label: o.name,
-                    sub: omac ? omac.name : '延伸知识点',
+                    sub: sub,
                     _posAngle: pos ? pos.angle : undefined
                 };
             })
@@ -2105,6 +2137,14 @@
     /* --------------------------------------------------------
        星门（跨域 / 跨主题的委婉出口）
     -------------------------------------------------------- */
+    /* 星门下方计数文案：按星门指向的节点层级取名，
+       把「这个虚线节点是什么、和当前视图是什么关系」说清楚 */
+    function gateCntWord(kind) {
+        if (kind === 'macro') return '条相关学科';
+        if (kind === 'meso') return '条相关主题';
+        return '条相关知识点';
+    }
+
     function renderGates(opt) {
         const { cx, cy, R_GATE, animate, relItems } = opt;
         if (!relItems.length) return;
@@ -2161,10 +2201,10 @@
                 .attr('y', -r - 7).attr('text-anchor', 'middle').text(it.label);
             g.append('text').attr('class', 'kg-gate-cnt')
                 .attr('y', r + 13).attr('text-anchor', 'middle')
-                .text(it.sub ? it.sub + ' · ' + it.count + ' 条关联' : it.count + ' 条关联');
+                .text((it.sub ? it.sub + ' · ' : '') + it.count + ' ' + gateCntWord(it.kind));
 
             g.on('mouseenter', ev => showTip(ev, '⇢ ' + it.label,
-                (it.sub ? it.sub + '<br>' : '') + it.count + ' 条知识关联 · 点击前往'))
+                (it.sub ? it.sub + '<br>' : '') + it.count + ' ' + gateCntWord(it.kind) + ' · 点击前往'))
              .on('mousemove', moveTip)
              .on('mouseleave', hideTip)
              .on('click', () => {
@@ -2415,10 +2455,21 @@
 
         fillKeywords(mi);
 
-        /* 释义（第 5 层入口） */
+        /* 释义（第 5 层入口）
+           此处 content 多数时候就是「名词解释」全文（exp.content），Bodie 教材里
+           大量写成 r=r_m/(1-t) 这种半 LaTeX → 必须走 KGFormula，否则明文很丑。
+           用 strictMath（强信号）而不是 describe：释义里常有 python_work、
+           MAX_CONNECTIONS 这类下划线标识符，宽松判定会误排成下标。
+           Python 课程整体不做 LaTeX 排版（内容为代码/散文）。
+           纯文本仍走 textContent（排版行为不变）；KGFormula 缺失 → 纯文本。 */
         const descEl = document.getElementById('kgDetailDesc');
         const content = (exp && exp.content) || mi.description || '';
-        descEl.textContent = content || '该知识点暂无释义内容。';
+        if (content && state.graphId !== 'py' && window.KGFormula &&
+            KGFormula.strictMath(content)) {
+            KGFormula.render(descEl, content, { codeLike: false, splitProse: true });
+        } else {
+            descEl.textContent = content || '该知识点暂无释义内容。';
+        }
         descEl.classList.toggle('is-empty', !content);
         const descSec = descEl.closest('.kg-detail-section');
         if (descSec) {
@@ -2554,7 +2605,7 @@
 
         /* 徽章：层级 + 类型 + 回程 */
         const badgeEl = document.getElementById('kgDetailBadges');
-        const dColor = dtColor(isExpl ? 'explanation' : node.detail_type, domColor('交叉学科'));
+        const dColor = dtColor(isExpl ? 'explanation' : node.detail_type, domColor(DOMAINS_CORE[0]));
         badgeEl.innerHTML =
             `<span class="kg-badge is-level">第 ${layerNo} 层</span>` +
             `<span class="kg-badge is-dtype" style="background:${dColor}">${kindLabel}</span>` +
@@ -2564,11 +2615,38 @@
 
         fillKeywords(mi);
 
-        /* 全文 */
+        /* 全文（含公式 → LaTeX 化渲染，公式主体金色高亮）
+           2026-09-28 修：原来只在「第 6 层 · detail_type === 'formula'」才渲染，
+           于是第 5 层「名词解释」和其它 detail（案例/人物/历史/争论）里的公式
+           全是明文（"E(r_i)=E(r_Z)+β_i[E(r_M)-E(r_Z)]" → 很丑）。现在分三档：
+             · Python 课程的「公式」节点内容其实是代码 → codeLike → 等宽代码块；
+             · 其它课程的「公式」节点 → 沿用宽松 describe（内容本该是公式）；
+             · 名词解释 / 案例 / 人物 / 历史 / 争论 → 只认 strictMath 强信号，
+               免得把 python_work、MAX_CONNECTIONS 这类标识符排成下标。
+           Python 课程整体不参与「公式化散文」（它的内容是代码与散文）。
+           其余情况仍走 textContent，行为与之前一致；KGFormula 缺失 → 纯文本。 */
         const descEl = document.getElementById('kgDetailDesc');
         const content = node.content || '';
-        descEl.textContent = content || '该条内容暂待补充。';
-        descEl.classList.toggle('is-empty', !content);
+        const isFormulaNode = !isExpl && node.detail_type === 'formula';
+        const isPyFormula = isFormulaNode && state.graphId === 'py';
+        /* 公式节点用宽松判定，名词解释/案例/人物/历史/争论用强信号判定；
+           两者都开 splitProse：公式节点里也藏着「A：少数套利者即可；CAPM：需全体
+           均值-方差优化者」这种长句（旧行为会把整句排成一条 inline 公式 → 撑破面板，
+           2026-09-28 实测 25 处），切开后只把真公式交给 KaTeX。 */
+        const fOpts = { codeLike: isPyFormula, splitProse: true };
+        let fRender = false;
+        if (content && window.KGFormula && !(state.graphId === 'py' && !isFormulaNode)) {
+            if (isPyFormula) fRender = true;
+            else if (isFormulaNode) fRender = KGFormula.describe(content, fOpts) !== 'text';
+            else fRender = KGFormula.strictMath(content);
+        }
+        if (fRender) {
+            KGFormula.render(descEl, content, fOpts);
+            descEl.classList.remove('is-empty');
+        } else {
+            descEl.textContent = content || '该条内容暂待补充。';
+            descEl.classList.toggle('is-empty', !content);
+        }
         const descSec = descEl.closest('.kg-detail-section');
         if (descSec) {
             const jump = descSec.querySelector('.kg-desc-jump');

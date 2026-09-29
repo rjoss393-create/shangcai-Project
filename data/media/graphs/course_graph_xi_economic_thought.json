@@ -1,0 +1,5536 @@
+{
+  "metadata": {
+    "schema": "course-knowledge-graph",
+    "version": "1.0",
+    "course_name": "习近平经济思想",
+    "source_book": "《习近平经济思想专题教学讲义》",
+    "author": "（按 PDF 实际署名：内部资料）",
+    "publisher": "（内部资料）",
+    "extraction_date": "2026-09-25",
+    "total_nodes": 182,
+    "total_edges": 262,
+    "level_distribution": {
+      "macro": 1,
+      "meso": 5,
+      "micro": 60,
+      "explanation": 60,
+      "detail": 56
+    },
+    "edge_distribution": {
+      "包含": 181,
+      "前置": 16,
+      "应用": 21,
+      "影响": 26,
+      "度量": 8,
+      "映射": 10
+    }
+  },
+  "nodes": [
+    {
+      "id": "xi_macro_001",
+      "name": "习近平经济思想",
+      "level": "macro",
+      "parent_id": null,
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_meso_001",
+      "name": "坚持党对经济工作的全面领导",
+      "level": "meso",
+      "parent_id": "xi_macro_001",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_meso_002",
+      "name": "坚持新发展理念",
+      "level": "meso",
+      "parent_id": "xi_macro_001",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_meso_003",
+      "name": "加快发展新质生产力",
+      "level": "meso",
+      "parent_id": "xi_macro_001",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_meso_004",
+      "name": "深化供给侧结构性改革",
+      "level": "meso",
+      "parent_id": "xi_macro_001",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_meso_005",
+      "name": "构建高水平社会主义市场经济体制",
+      "level": "meso",
+      "parent_id": "xi_macro_001",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0001",
+      "name": "中国共产党是创造经济快速发展奇迹的领导核心",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "党的领导",
+          "理论指导",
+          "集中力量办大事",
+          "经济快速发展"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 2,
+      "importance": 0.95,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "新时代经济发展数据解析"
+        ],
+        "people": [],
+        "history": [
+          "新中国成立后发挥中央和地方两个积极性",
+          "脱贫攻坚战全面胜利"
+        ],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0001",
+      "name": "中国共产党是创造经济快速发展奇迹的领导核心的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0001",
+      "content": "历史一再证明，我国经济社会发展之所以能够取得世所罕见的巨大成就，人民生活水平之所以能够持续大幅度提升，都同中国共产党审时度势的科学研判密切相关，都同中国共产党制定的重大战略部署密切相关，都同充分发挥各级党组织和党员发挥先锋模范作用密切相关。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0001",
+      "name": "新中国成立后发挥中央和地方两个积极性",
+      "level": "detail",
+      "parent_id": "xi_micro_0001",
+      "detail_type": "history",
+      "content": "新中国成立后，党中央高度重视发挥中央和地方两个积极性。毛泽东在《论十大关系》中指出：“我们的国家这样大，人口这样多，情况这样复杂，有中央和地方两个积极性，比只有一个积极性好得多。”",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0002",
+      "name": "脱贫攻坚战全面胜利",
+      "level": "detail",
+      "parent_id": "xi_micro_0001",
+      "detail_type": "history",
+      "content": "在中国共产党成立一百周年之际，党领导人民取得脱贫攻坚战全面胜利，现行标准下九千八百九十九万农村贫困人口全部脱贫，八百三十二个贫困县全部摘帽，十二万八千个贫困村全部出列，区域性整体贫困得到解决。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0003",
+      "name": "新时代经济发展数据解析",
+      "level": "detail",
+      "parent_id": "xi_micro_0001",
+      "detail_type": "case",
+      "content": "2012—2021年，我国国内生产总值从54万亿元增长到114万亿元，年均增长率6.2%，远高于世界3.0%的平均增速；经济总量占世界经济的比重达18.5%，提高7.2%，稳居世界第二位。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0002",
+      "name": "党领导经济工作是深化经济体制改革的根本保证",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "经济体制改革",
+          "生产关系",
+          "上层建筑",
+          "党的领导"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "马克思主义如何认识经济和政治的辩证统一关系",
+          "推动经济高质量发展，不断促进共同富裕"
+        ],
+        "people": [],
+        "history": [
+          "改革开放的历史性转变"
+        ],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0002",
+      "name": "党领导经济工作是深化经济体制改革的根本保证的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0002",
+      "content": "经济体制改革的实质，是使生产关系更好适应生产力，使上层建筑更好适应经济基础。加强党对经济工作的全面领导，是深化经济体制改革的最大优势和根本保证。中国共产党领导是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0004",
+      "name": "马克思主义如何认识经济和政治的辩证统一关系",
+      "level": "detail",
+      "parent_id": "xi_micro_0002",
+      "detail_type": "case",
+      "content": "列宁深刻地指出：“政治同经济相比不能不占首位。不肯定这一点，就是忘记了马克思主义的最起码的常识。”",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0005",
+      "name": "改革开放的历史性转变",
+      "level": "detail",
+      "parent_id": "xi_micro_0002",
+      "detail_type": "history",
+      "content": "我国经济体制改革实现由局部探索、破冰突围到系统集成、全面深化的转变，各领域基础性制度框架基本确立，许多领域实现历史性变革、系统性重塑、整体性重构。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0006",
+      "name": "推动经济高质量发展，不断促进共同富裕",
+      "level": "detail",
+      "parent_id": "xi_micro_0002",
+      "detail_type": "case",
+      "content": "党中央统筹推进脱贫攻坚、民生保障等战略部署，有力提升了人民群众的获得感、幸福感、安全感。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0003",
+      "name": "党领导经济工作是实现经济现代化目标的最大优势",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "经济现代化",
+          "高质量发展",
+          "科技革命",
+          "统筹发展和安全"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [
+          "党的二十届三中全会部署"
+        ],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0003",
+      "name": "党领导经济工作是实现经济现代化目标的最大优势的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0003",
+      "content": "面对制约高质量发展的困难挑战，面对新一轮科技产业革命的历史契机，面对变乱交织的世界形势，必须坚持和完善党对经济工作的全面领导，确保经济体制改革沿着中国特色社会主义方向走深走实，推动中国经济的巨轮向着经济现代化的目标乘风破浪，",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0007",
+      "name": "党的二十届三中全会部署",
+      "level": "detail",
+      "parent_id": "xi_micro_0003",
+      "detail_type": "history",
+      "content": "2024年，以习近平同志为核心的党中央组织召开党的二十届三中全会，审议通过了《中共中央关于进一步全面深化改革、推进中国式现代化的决定》，对深化经济体制改革提出更系统集成、重点突出的战略部署。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0004",
+      "name": "党对经济工作全面领导的主要内容",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "唯物史观",
+          "社会基本矛盾",
+          "微观中观宏观",
+          "解放和发展生产力"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 4,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "一束光的力量——东湖新区探索自主创新之路"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0004",
+      "name": "党对经济工作全面领导的主要内容的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0004",
+      "content": "根据唯物史观原理，生产力和生产关系的矛盾运动构成社会基本矛盾的首要内容，它贯穿人类社会发展过程的始终，支配着经济社会形态的演进，制约着其他矛盾的存在和发展，是经济社会发展规律最核心的内容，是党全面领导经济工作的客观依据。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0008",
+      "name": "一束光的力量——东湖新区探索自主创新之路",
+      "level": "detail",
+      "parent_id": "xi_micro_0004",
+      "detail_type": "case",
+      "content": "武汉东湖高新区，又称“中国光谷”，是全国唯一以“光”命名的国家自主创新示范区，我国第一根石英光纤在此诞生，我国第一个光电传输系统在此建成。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0005",
+      "name": "党中央对经济工作的集中统一领导",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "集中统一领导",
+          "中长期规划",
+          "重大战略",
+          "宏观调控制度体系"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 3,
+      "importance": 0.95,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "“十四五”规划起草纪实",
+          "制定实施中长期规划"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0005",
+      "name": "党中央对经济工作的集中统一领导的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0005",
+      "content": "民主集中制是我们党的根本组织原则和领导制度。坚持民主集中制原则，要求既坚持党中央对经济工作的集中统一领导，又充分调动地方因地制宜推动发展的积极性。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0009",
+      "name": "“十四五”规划起草纪实",
+      "level": "detail",
+      "parent_id": "xi_micro_0005",
+      "detail_type": "case",
+      "content": "从4月15日进驻开始，在习近平总书记关心指导下，全体文件起草组成员夙兴夜寐、孜孜不倦，全身心投入到文件起草工作中：整理汇编并深入学习领会习近平总书记有关重要讲话；",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0010",
+      "name": "制定实施中长期规划",
+      "level": "detail",
+      "parent_id": "xi_micro_0005",
+      "detail_type": "case",
+      "content": "党的十八大以来，习近平亲自担任“十三五”和“十四五”规划建议起草组组长，亲自谋划、亲自部署、亲自推动五年规划工作，引领经济社会发展不断取得新的更大成就。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0006",
+      "name": "发挥地方积极性、激发基层党组织首创精神",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "民主集中制",
+          "两个积极性",
+          "基层党组织",
+          "最后一公里"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "组织建在“链”上，服务融在“链”上"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0006",
+      "name": "发挥地方积极性、激发基层党组织首创精神的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0006",
+      "content": "民主集中制是我们党的根本组织原则和领导制度。坚持民主集中制原则，要求既坚持党中央对经济工作的集中统一领导，又充分调动地方因地制宜推动发展的积极性。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0011",
+      "name": "组织建在“链”上，服务融在“链”上",
+      "level": "detail",
+      "parent_id": "xi_micro_0006",
+      "detail_type": "case",
+      "content": "浙江省宁波市北仑港一片繁忙，满载汽车配件的巨轮整装待发。新能源汽车是宁波市北仑区的支柱产业之一。此前，结合产业发展需求，北仑区委统筹协调涉企部门、龙头企业、科研院所等，组建新能源汽车产业链党委。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0007",
+      "name": "在国有企业坚持党的领导、加强党的建设",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "国有企业",
+          "根和魂",
+          "现代企业制度",
+          "公司治理"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "国有企业发展成就"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0007",
+      "name": "在国有企业坚持党的领导、加强党的建设的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0007",
+      "content": "习近平指出：“国有企业是中国特色社会主义的重要物质基础和政治基础，是我们党执政兴国的重要支柱和依靠力量。”国有企业是公有制经济的重要实现形式，是社会主义生产关系的核心构成和生动体现。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0012",
+      "name": "国有企业发展成就",
+      "level": "detail",
+      "parent_id": "xi_micro_0007",
+      "detail_type": "case",
+      "content": "国有企业在载人航天、探月工程、深海探测、高速铁路、特高压输变电、移动通信等领域取得了一批具有世界先进水平的重大科技创新成果、掌握了一大批关键核心技术。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0008",
+      "name": "从讲政治的高度做经济工作",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "政治与经济",
+          "国之大者",
+          "政治能力",
+          "以人民为中心"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0008",
+      "name": "从讲政治的高度做经济工作的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0008",
+      "content": "经济基础作为社会物质生产关系的总和，决定了政治上层建筑的性质和形态；而上层建筑（包括国家制度、法律规范、意识形态等）又反作用于经济基础，通过调整生产关系促进或阻碍生产力的发展。没有离开政治的经济，也没有离开经济的政治。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0009",
+      "name": "强化战略思维",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "战略思维",
+          "经济发展规律",
+          "战略定力",
+          "危中育机"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 4,
+      "importance": 0.8,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0009",
+      "name": "强化战略思维的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0009",
+      "content": "战略问题是一个政党、一个国家的根本性问题。经济发展规律是制定战略的根本依据。要将经济发展规律作为党制定经济政策的出发点。在制定经济政策时，必须充分考虑经济发展规律的要求和影响，确保政策的科学性、合理性和可行性。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0010",
+      "name": "增强党领导经济工作专业化能力",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "专业思维",
+          "专业素养",
+          "专业方法",
+          "领导人才"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 3,
+      "importance": 0.75,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0010",
+      "name": "增强党领导经济工作专业化能力的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0010",
+      "content": "增强党领导经济工作专业化能力。习近平指出：“无论是分析形势还是作出决策，无论是破解发展难题还是解决涉及群众利益的问题，都需要专业思维、专业素养、专业方法。”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0011",
+      "name": "提升党领导经济工作科学化水平",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "经济规律",
+          "科学决策",
+          "民主决策",
+          "决策机制"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 3,
+      "importance": 0.75,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0011",
+      "name": "提升党领导经济工作科学化水平的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0011",
+      "content": "经济发展的内在规律决定了党在领导经济工作过程中，要学会尊重和运用经济规律，提高科学决策的能力和水平。市场经济规律是客观存在的，党在领导经济工作时必须尊重这些规律，按照经济规律办事。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0012",
+      "name": "提高党领导经济工作法治化水平",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "法治经济",
+          "法治思维",
+          "法规制度体系",
+          "营商环境"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_001",
+      "cluster_id": 1,
+      "cluster_name": "坚持党对经济工作的全面领导",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "构建亲清政商关系"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0012",
+      "name": "提高党领导经济工作法治化水平的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0012",
+      "content": "社会主义市场经济本质上是法治经济，必须坚持法治思维、增强法治观念，依法调控和治理经济。要健全党领导经济工作的法规制度体系。党中央对经济工作的决策部署要进一步转化为法律规范，确保经济治理始终在法治轨道上运行。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0013",
+      "name": "构建亲清政商关系",
+      "level": "detail",
+      "parent_id": "xi_micro_0012",
+      "detail_type": "case",
+      "content": "江苏省常州市钟楼区纪委监委出台党政机关及公职人员正面、负面清单和亲清政商关系倡导清单，以正面清单明方向、负面清单划底线、倡导清单树标杆，通过“三张清单”着力构建亲清政商交往规范体系。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0013",
+      "name": "新发展理念的提出",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "十三五规划",
+          "经济发展新常态",
+          "创新协调绿色开放共享",
+          "十八届五中全会"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 3,
+      "importance": 0.95,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [
+          "新发展理念的提出历程"
+        ],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0013",
+      "name": "新发展理念的提出的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0013",
+      "content": "2015年10月，在党的十八届五中全会上，习近平提出：实现“十三五”时期发展目标，破解发展难题，厚植发展优势，必须牢固树立创新、协调、绿色、开放、共享的发展理念。坚持新发展理念是关系我国发展全局的一场深刻变革。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0014",
+      "name": "新发展理念的提出历程",
+      "level": "detail",
+      "parent_id": "xi_micro_0013",
+      "detail_type": "history",
+      "content": "2015年10月，在党的十八届五中全会上，习近平提出：实现“十三五”时期发展目标，破解发展难题，厚植发展优势，必须牢固树立创新、协调、绿色、开放、共享的发展理念。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0014",
+      "name": "新发展理念的理论渊源与现实依据",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "党的发展理论",
+          "中华优秀传统文化",
+          "世界发展经验",
+          "理论渊源"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [
+          "孔子论协调思想",
+          "蕾切尔·卡逊与《寂静的春天》"
+        ],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0014",
+      "name": "新发展理念的理论渊源与现实依据的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0014",
+      "content": "习近平明确指出：“这五大发展理念不是凭空得来的，是我们在深刻总结国内外发展经验教训的基础上形成的，也是在深刻分析国内外发展大势的基础上形成的，集中反映了我们党对经济社会发展规律认识的深化，也是针对我国发展中的突出矛盾和问题提出来的。”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0015",
+      "name": "孔子论协调思想",
+      "level": "detail",
+      "parent_id": "xi_micro_0014",
+      "detail_type": "person",
+      "content": "孔子在《论语》中提到：“过犹不及”“富而教之”，分别提倡了把握度的平衡以及物质文明和精神文明的协调发展。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0016",
+      "name": "蕾切尔·卡逊与《寂静的春天》",
+      "level": "detail",
+      "parent_id": "xi_micro_0014",
+      "detail_type": "person",
+      "content": "美国作家蕾切尔·卡逊的《寂静的春天》一书对化学农药危害的状况作了详细描述。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0015",
+      "name": "新发展理念引领我国经济发展取得历史性成就",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "历史性成就",
+          "高质量发展",
+          "综合国力",
+          "创新型国家"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 2,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "新时代发展成就数据"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0015",
+      "name": "新发展理念引领我国经济发展取得历史性成就的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0015",
+      "content": "党的十八大以来，以习近平同志为核心的党中央团结带领全党全国各族人民坚定不移贯彻新发展理念，着力推动高质量发展，使得我国经济发展取得历史性成就、发生历史性变革。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0017",
+      "name": "新时代发展成就数据",
+      "level": "detail",
+      "parent_id": "xi_micro_0015",
+      "detail_type": "case",
+      "content": "创新投入大幅增长，全社会研发经费从2012年的1.03万亿元增长到2025年的超过3.92万亿元，世界知识产权组织发布的全球创新指数排名从2012年的第34位上升至2024年的第11位。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0016",
+      "name": "创新发展注重解决发展动力问题",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "第一动力",
+          "科技创新",
+          "科技自立自强",
+          "牛鼻子"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 3,
+      "importance": 0.95,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "大飞机，飞出创新发展新高度"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0016",
+      "name": "创新发展注重解决发展动力问题的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0016",
+      "content": "抓创新就是抓发展，谋创新就是谋未来。把创新摆在第一位，是因为创新是引领发展的第一动力。习近平指出：“抓住了创新，就抓住了牵动经济社会发展全局的‘牛鼻子’。”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0018",
+      "name": "大飞机，飞出创新发展新高度",
+      "level": "detail",
+      "parent_id": "xi_micro_0016",
+      "detail_type": "case",
+      "content": "从一颗螺丝钉也要进口，到国产大飞机翱翔蓝天，科学技术从来没有像今天这样推动我国发展进步、造福亿万人民生活。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0017",
+      "name": "协调发展注重解决发展不平衡问题",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "发展不平衡",
+          "木桶效应",
+          "整体效能",
+          "城乡区域协调"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "机遇湾区，机遇港澳"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0017",
+      "name": "协调发展注重解决发展不平衡问题的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0017",
+      "content": "下好发展的全国一盘棋，协调发展是制胜要诀。协调发展，反映了发展两点论和重点论的统一，发展平衡和不平衡的统一，发展短板和潜力的统一，集中体现了唯物辩证法在解决我国发展问题上的方法论意义。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0019",
+      "name": "机遇湾区，机遇港澳",
+      "level": "detail",
+      "parent_id": "xi_micro_0017",
+      "detail_type": "case",
+      "content": "大湾区是在一个国家、两种制度、三个关税区、三种货币的条件下建设的，国际上没有先例。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0018",
+      "name": "绿色发展注重解决人与自然和谐共生问题",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "绿水青山就是金山银山",
+          "人与自然和谐共生",
+          "资源环境",
+          "绿色低碳"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "安吉竹林碳汇交易"
+        ],
+        "people": [],
+        "history": [
+          "世界八大公害事件"
+        ],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0018",
+      "name": "绿色发展注重解决人与自然和谐共生问题的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0018",
+      "content": "绿色是生命的象征、大自然的底色，绿色发展目的是实现经济社会发展和生态环境保护协调统一、人与自然和谐共生。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0020",
+      "name": "世界八大公害事件",
+      "level": "detail",
+      "parent_id": "xi_micro_0018",
+      "detail_type": "history",
+      "content": "20世纪，发生在西方国家的“世界八大公害事件”对生态环境和公众生活造成巨大影响。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0021",
+      "name": "安吉竹林碳汇交易",
+      "level": "detail",
+      "parent_id": "xi_micro_0018",
+      "detail_type": "case",
+      "content": "2021年12月，浙江安吉两山竹林碳汇收储交易中心成立，各村有了碳汇交易平台。一段时间后，一笔21万元的竹林碳汇交易款汇入高家堂村集体账户上。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0019",
+      "name": "开放发展注重解决发展内外联动问题",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "对外开放",
+          "经济全球化",
+          "内外联动",
+          "一带一路"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "书写更多共赢发展的故事"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0019",
+      "name": "开放发展注重解决发展内外联动问题的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0019",
+      "content": "封闭没有出路，开放才能发展。习近平指出：“对外开放是我国的基本国策，任何时候都不能动摇。”推动开放发展，就是要丰富对外开放内涵，提高对外开放水平，协同推进战略互信、经贸合作、人文交流，努力形成深度融合的互利合作格局。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0022",
+      "name": "书写更多共赢发展的故事",
+      "level": "detail",
+      "parent_id": "xi_micro_0019",
+      "detail_type": "case",
+      "content": "2024年12月，一架装载70吨车厘子的包机从智利首都圣地亚哥起飞，飞行近30个小时后顺利抵达上海浦东国际机场。中国已连续7年成为智利车厘子的最大出口国。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0020",
+      "name": "共享发展注重解决社会公平正义问题",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "以人民为中心",
+          "共同富裕",
+          "全民共享",
+          "社会公平正义"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 3,
+      "importance": 0.95,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "共享发展四层内涵"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0020",
+      "name": "共享发展注重解决社会公平正义问题的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0020",
+      "content": "共享理念实质就是坚持以人民为中心的发展思想，体现的是逐步实现全体人民共同富裕的要求。推动共享发展，就是要按照人人参与、人人尽力、人人享有的要求，坚持全民共享、全面共享、共建共享、渐进共享，注重机会公平，保障基本民生，着力增进人民福祉。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0023",
+      "name": "共享发展四层内涵",
+      "level": "detail",
+      "parent_id": "xi_micro_0020",
+      "detail_type": "case",
+      "content": "一是共享是全民共享。这是就共享的覆盖面而言的。共享发展是人人享有、各得其所，不是少数人共享、一部分人共享。二是共享是全面共享。这是就共享的内容而言的。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0021",
+      "name": "新发展理念是一个系统的理论体系",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "系统理论体系",
+          "辩证关系",
+          "五大理念整体",
+          "指导原则"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 4,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0021",
+      "name": "新发展理念是一个系统的理论体系的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0021",
+      "content": "习近平指出：“新发展理念是一个系统的理论体系，回答了关于发展的目的、动力、方式、路径等一系列理论和实践问题，阐明了我们党关于发展的政治立场、价值导向、发展模式、发展道路等重大政治问题。”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0022",
+      "name": "从根本宗旨把握新发展理念",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "人民至上",
+          "共同富裕",
+          "根本宗旨",
+          "根和魂"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [
+          "共同富裕目标部署"
+        ],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0022",
+      "name": "从根本宗旨把握新发展理念的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0022",
+      "content": "人民是我们党执政的最深厚基础和最大底气。为人民谋幸福、为民族谋复兴，这既是我们党领导现代化建设的出发点和落脚点，也是新发展理念的“根”和“魂”。进入新发展阶段，完整、准确、全面贯彻新发展理念，必须更加注重共同富裕问题。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0024",
+      "name": "共同富裕目标部署",
+      "level": "detail",
+      "parent_id": "xi_micro_0022",
+      "detail_type": "history",
+      "content": "党的十九届五中全会向着更远的目标谋划共同富裕，提出了“全体人民共同富裕取得更为明显的实质性进展”的目标。共同富裕本身就是社会主义现代化的一个重要目标。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0023",
+      "name": "从问题导向把握新发展理念",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "问题导向",
+          "卡脖子",
+          "不平衡不充分",
+          "精准务实"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 3,
+      "importance": 0.8,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "安吉之变：一场思想理论的深刻变革"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0023",
+      "name": "从问题导向把握新发展理念的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0023",
+      "content": "我国发展已经站在新的历史起点上，要根据新发展阶段的新要求，坚持问题导向，更加精准地贯彻新发展理念，举措要更加精准务实，切实解决好发展不平衡不充分的问题，切实解决影响构建新发展格局、实现高质量发展的突出问题，",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0025",
+      "name": "安吉之变：一场思想理论的深刻变革",
+      "level": "detail",
+      "parent_id": "xi_micro_0023",
+      "detail_type": "case",
+      "content": "在“绿水青山就是金山银山”理念的引领下，安吉深化改革，加快推动发展方式绿色低碳转型，初步形成“林权流转—碳汇收储—林地经营—平台交易—收益反哺”的良性循环，生态产品价值实现路径不断拓展。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0024",
+      "name": "从忧患意识把握新发展理念",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "忧患意识",
+          "底线思维",
+          "安全发展",
+          "风险防范"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 3,
+      "importance": 0.8,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0024",
+      "name": "从忧患意识把握新发展理念的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0024",
+      "content": "随着我国发展面临的内外部风险空前上升，必须增强忧患意识、坚持底线思维，积极主动、未雨绸缪，见微知著、防微杜渐，下好先手棋，打好主动仗，随时准备应对更加复杂困难的局面。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0025",
+      "name": "从系统观念把握新发展理念",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "系统观念",
+          "五位一体",
+          "四个全面",
+          "统筹兼顾"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 4,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0025",
+      "name": "从系统观念把握新发展理念的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0025",
+      "content": "全面建设社会主义现代化国家新征程，我国发展环境面临深刻复杂变化，发展不平衡不充分问题仍然突出，经济社会发展中矛盾错综复杂，必须从系统观念出发加以谋划和解决，全面协调推动各领域工作和社会主义现代化建设。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0026",
+      "name": "从与新发展阶段和新发展格局的有机结合中把握新发展理念",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "新发展阶段",
+          "新发展格局",
+          "双循环",
+          "历史方位"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_002",
+      "cluster_id": 2,
+      "cluster_name": "坚持新发展理念",
+      "difficulty": 4,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0026",
+      "name": "从与新发展阶段和新发展格局的有机结合中把握新发展理念的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0026",
+      "content": "进入新发展阶段、贯彻新发展理念、构建新发展格局，是由我国经济社会发展的理论逻辑、历史逻辑、现实逻辑决定的，三者紧密关联。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0027",
+      "name": "新质生产力的提出",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "新质生产力",
+          "原创性概念",
+          "战略性新兴产业",
+          "未来产业"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 3,
+      "importance": 0.95,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [
+          "新质生产力概念的提出历程"
+        ],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0027",
+      "name": "新质生产力的提出的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0027",
+      "content": "2023年7月27日上午，习近平在四川视察指导工作，在听取四川省委、省政府工作汇报时，提出了要整合科技创新资源，引领发展战略性新兴产业和未来产业，加快形成新质生产力，这是习近平首次提出新质生产力这一术语。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0026",
+      "name": "新质生产力概念的提出历程",
+      "level": "detail",
+      "parent_id": "xi_micro_0027",
+      "detail_type": "history",
+      "content": "“要以科技创新推动产业创新，特别是以颠覆性技术和前沿技术催生新产业、新模式、新动能，发展新质生产力。”这是习近平在中央重要会议上首次强调要发展新质生产力。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0028",
+      "name": "发展新质生产力的理论依据",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "马克思主义生产力理论",
+          "生产力决定作用",
+          "劳动过程要素",
+          "生产关系矛盾运动"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 4,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [
+          "马克思论劳动过程要素"
+        ],
+        "cases": [],
+        "people": [
+          "马克思关于生产力的论述",
+          "列宁关于提高劳动生产率的论述"
+        ],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0028",
+      "name": "发展新质生产力的理论依据的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0028",
+      "content": "新质生产力既遵循生产力发展的一般规律，又契合我国经济社会高质量发展的新要求，是马克思主义生产力理论与新发展阶段中国经济发展具体实际相结合的新产物。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0027",
+      "name": "马克思关于生产力的论述",
+      "level": "detail",
+      "parent_id": "xi_micro_0028",
+      "detail_type": "person",
+      "content": "马克思从实践的观点出发，指出生产力首先是人的活动，是人们应用能力的结果。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0028",
+      "name": "列宁关于提高劳动生产率的论述",
+      "level": "detail",
+      "parent_id": "xi_micro_0028",
+      "detail_type": "person",
+      "content": "为了提高劳动生产率，列宁提出了“全俄电气化”的发展战略，将“电气化”作为技术发展的重要支点，进而通过发展先进技术为社会主义社会建设奠定坚实物质基础。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0029",
+      "name": "马克思论劳动过程要素",
+      "level": "detail",
+      "parent_id": "xi_micro_0028",
+      "detail_type": "formula",
+      "content": "马克思在对劳动过程进行考察时指出“劳动过程的简单要素是有目的的活动或劳动本身，劳动对象和劳动资料”。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0029",
+      "name": "发展新质生产力的意义",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "破解现实发展难题",
+          "塑造未来新优势",
+          "高质量发展",
+          "国际竞争"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "延伸阅读：从新质生产力看高质量发展",
+          "“东数西算”工程促进区域协调发展"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0029",
+      "name": "发展新质生产力的意义的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0029",
+      "content": "第一，发展新质生产力有利于解决经济发展内生动力不足难题。改革开放以来，我国依赖高投资和高出口的传统经济发展模式在一定时期内推动了经济社会的快速发展。但随着国际国内经济发展形势转变，传统经济增长模式发展内生动力不足的弊端逐渐显露出来。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0030",
+      "name": "延伸阅读：从新质生产力看高质量发展",
+      "level": "detail",
+      "parent_id": "xi_micro_0029",
+      "detail_type": "case",
+      "content": "看传统产业，老树发新芽。福建晋江，纺织鞋服重镇。大数据智造平台为智慧工厂实时“投喂”生产数据，从原材料研发、智能制造到立体供应链，产业规模已逾4000亿元。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0031",
+      "name": "“东数西算”工程促进区域协调发展",
+      "level": "detail",
+      "parent_id": "xi_micro_0029",
+      "detail_type": "case",
+      "content": "截至2024年12月，贵州总算力规模达到每秒54.20百亿亿次浮点运算，其中智算占比超过90%，成为全国智算资源最多、能力最强的地区之一。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0030",
+      "name": "创新起主导作用",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "创新",
+          "第一动力",
+          "第四次科技革命",
+          "颠覆性技术"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "海尔——创新“旧”基因激活发展新动能"
+        ],
+        "people": [],
+        "history": [
+          "第四次科技和产业革命"
+        ],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0030",
+      "name": "创新起主导作用的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0030",
+      "content": "习近平指出：“新质生产力是创新起主导作用，摆脱传统经济增长方式、生产力发展路径，具有高科技、高效能、高质量特征，符合新发展理念的先进生产力质态。”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0032",
+      "name": "第四次科技和产业革命",
+      "level": "detail",
+      "parent_id": "xi_micro_0030",
+      "detail_type": "history",
+      "content": "与前三次科技和产业革命相比，第四次科技和产业革命最鲜明的特点是创新速度快、颠覆性强、覆盖面广、影响力大。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0033",
+      "name": "海尔——创新“旧”基因激活发展新动能",
+      "level": "detail",
+      "parent_id": "xi_micro_0030",
+      "detail_type": "case",
+      "content": "海尔冰箱“温湿氧磁多维精准控制家用保鲜电器技术创新与产业化”项目是海尔集团自主投资和开发的保鲜项目，攻克了保鲜家电行业公认的精准保鲜难题，一块冷鲜肉放进冰箱10天后仍然十分新鲜。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0031",
+      "name": "具有“三高”特征的先进生产力质态",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "高科技",
+          "高效能",
+          "高质量",
+          "先进生产力"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 4,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0031",
+      "name": "具有“三高”特征的先进生产力质态的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0031",
+      "content": "新质生产力代表着一种生产力的跃迁，是伴随着新一轮科学技术革命而出现的，主要特征是高科技、高效能、高质量。第一，高科技。新质生产力是由高科技驱动的先进生产力。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0032",
+      "name": "“技术—要素—产业”三位一体的质变",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "技术革命性突破",
+          "生产要素创新性配置",
+          "产业深度转型升级",
+          "系统工程"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 4,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "武汉打造新质生产力发展高地"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0032",
+      "name": "“技术—要素—产业”三位一体的质变的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0032",
+      "content": "新质生产力的形成是一个系统工程，是技术革命性突破、生产要素创新性配置、产业深度转型升级有机统一、协同发力的产物。第一，技术革命性突破是新质生产力赖以存在和发展的前提和基础；第二，生产要素创新性配置是新质生产力发展的动力。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0034",
+      "name": "武汉打造新质生产力发展高地",
+      "level": "detail",
+      "parent_id": "xi_micro_0032",
+      "detail_type": "case",
+      "content": "遥望太空，“武汉一号”卫星发射升空；极目楚天，在全国率先设立低空共享无人机应用示范区；2024年11月19日，武汉入选首批“5G+工业互联网”融合应用试点城市。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0033",
+      "name": "以劳动者、劳动资料、劳动对象及其优化组合的跃升为基本内涵",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "更高素质劳动者",
+          "更高技术含量劳动资料",
+          "更广范围劳动对象",
+          "协同匹配"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 4,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "杭州科技“六小龙”为何异军突起",
+          "厦门用科技创新摘得“满天繁星”"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0033",
+      "name": "以劳动者、劳动资料、劳动对象及其优化组合的跃升为基本内涵的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0033",
+      "content": "第一，更高素质的劳动者是新质生产力的第一要素。第二，更高技术含量的劳动资料是新质生产力的客观条件。第三，更广范围的劳动对象是新质生产力的物质基础。劳动对象是生产活动的基础和前提。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0035",
+      "name": "杭州科技“六小龙”为何异军突起",
+      "level": "detail",
+      "parent_id": "xi_micro_0033",
+      "detail_type": "case",
+      "content": "这6家科技公司都来自同一座城市——浙江杭州，也被称为“杭州六小龙”。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0036",
+      "name": "厦门用科技创新摘得“满天繁星”",
+      "level": "detail",
+      "parent_id": "xi_micro_0033",
+      "detail_type": "case",
+      "content": "”厦门自贸片区管委会相关工作人员介绍。厦门自贸片区通过数字化赋能，推动生产作业方式的转变和优化。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0034",
+      "name": "大力推进科技创新",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "科技创新",
+          "科技自立自强",
+          "基础研究",
+          "新型举国体制"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "科技创新两大抓手"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0034",
+      "name": "大力推进科技创新的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0034",
+      "content": "新质生产力主要由技术革命性突破催生而成，是推进高质量发展的根本动力。科技创新不仅是新质生产力的核心驱动力，更是催生新兴产业、创新模式与强大动能的关键所在。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0037",
+      "name": "科技创新两大抓手",
+      "level": "detail",
+      "parent_id": "xi_micro_0034",
+      "detail_type": "case",
+      "content": "第一，夯实研发基础，扎实推进基础研究与奠基性应用研究高质量发展。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0035",
+      "name": "以科技创新推动产业创新",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "传统产业转型升级",
+          "战略性新兴产业",
+          "未来产业",
+          "现代化产业体系"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "浙江温岭市传统制造业的改造升级"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0035",
+      "name": "以科技创新推动产业创新的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0035",
+      "content": "新质生产力载体是产业，科技成果转化为现实生产力，表现形式为催生新产业、推动产业深度转型升级。因此，我们要及时将科技创新成果应用到具体产业和产业链上，改造提升传统产业，培育壮大新兴产业，布局建设未来产业，完善现代化产业体系。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0038",
+      "name": "浙江温岭市传统制造业的改造升级",
+      "level": "detail",
+      "parent_id": "xi_micro_0035",
+      "detail_type": "case",
+      "content": "由于新质生产力的加快推动，现在有几百个从事跟机床相关的民营企业，它们在不断地加大科技创新的力度，不断地导入数字化转型的一些新技术，使机床的水平一步一步地提升。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0036",
+      "name": "着力推进发展方式创新",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "绿色发展",
+          "碳达峰碳中和",
+          "绿色科技创新",
+          "绿色金融"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0036",
+      "name": "着力推进发展方式创新的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0036",
+      "content": "绿色发展是高质量发展的底色，新质生产力本身就是绿色生产力。我们必须加快发展方式绿色转型，助力碳达峰碳中和。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0037",
+      "name": "扎实推进体制机制创新",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "新型生产关系",
+          "新型举国体制",
+          "高标准市场体系",
+          "制度型开放"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 4,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0037",
+      "name": "扎实推进体制机制创新的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0037",
+      "content": "生产关系必须与生产力发展要求相适应。发展新质生产力，必须进一步全面深化改革，形成与之相适应的新型生产关系。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0038",
+      "name": "畅通教育、科技、人才良性循环",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "教育优先发展",
+          "人才发展体制机制",
+          "创新链产业链资金链",
+          "三位一体"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0038",
+      "name": "畅通教育、科技、人才良性循环的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0038",
+      "content": "教育、科技、人才是我国全面建设社会主义现代化强国的基础性、战略性支撑，它们共同构成发展新质生产力的重要因素。要整体推进教育、科技创新和人才发展体制机制改革，畅通教育、科技、人才的良性循环，实现其“三位一体”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0039",
+      "name": "因地制宜发展新质生产力",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "因地制宜",
+          "资源禀赋",
+          "产业差异",
+          "区域布局"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_003",
+      "cluster_id": 3,
+      "cluster_name": "加快发展新质生产力",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "新疆因地制宜加快发展新质生产力"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0039",
+      "name": "因地制宜发展新质生产力的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0039",
+      "content": "要健全因地制宜发展新质生产力体制机制，通过健全相关规则和政策，加快形成同新质生产力更相适应的生产关系，促进各类先进生产要素向发展新质生产力集聚，大幅提升全要素生产率。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0039",
+      "name": "新疆因地制宜加快发展新质生产力",
+      "level": "detail",
+      "parent_id": "xi_micro_0039",
+      "detail_type": "case",
+      "content": "立足资源禀赋，新疆加快发展绿色低碳产业。目前，新疆已建成哈密千万千瓦级新能源基地，并在昌吉回族自治州、乌鲁木齐市、吐鲁番市、阿勒泰地区、塔城地区等地建成百万千瓦级新能源集聚区。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0040",
+      "name": "供给侧结构性改革的提出",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "三大失衡",
+          "供给和需求",
+          "结构性问题",
+          "矛盾主要方面在供给侧"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_004",
+      "cluster_id": 4,
+      "cluster_name": "深化供给侧结构性改革",
+      "difficulty": 3,
+      "importance": 0.95,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [
+          "供给侧结构性改革的提出与深化历程"
+        ],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0040",
+      "name": "供给侧结构性改革的提出的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0040",
+      "content": "2015年11月，习近平在中央财经工作领导小组第十一次会议上提出，在适度扩大总需求的同时，着力加强供给侧结构性改革，着力提高供给体系质量和效率，增强经济持续增长动力，推动我国社会生产力水平实现整体跃升。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0040",
+      "name": "供给侧结构性改革的提出与深化历程",
+      "level": "detail",
+      "parent_id": "xi_micro_0040",
+      "detail_type": "history",
+      "content": "2016年12月，习近平在中央经济工作会议上的讲话中指出，供给侧结构性改革，最终目的是满足需求，主攻方向是提高供给质量，根本途径是深化改革。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0041",
+      "name": "供给侧结构性改革的理论依据与理论创新",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "马克思主义政治经济学",
+          "生产与需要关系",
+          "社会总产品实现",
+          "西方经济学区别"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_004",
+      "cluster_id": 4,
+      "cluster_name": "深化供给侧结构性改革",
+      "difficulty": 4,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "供给侧结构性改革的四重理论创新"
+        ],
+        "people": [
+          "马克思论生产与消费的关系",
+          "拉弗曲线与西方供给学派"
+        ],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0041",
+      "name": "供给侧结构性改革的理论依据与理论创新的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0041",
+      "content": "马克思主义政治经济学深刻揭示了生产与需要之间的辩证关系。在《〈政治经济学批判〉导言》中，马克思指出：“一定的生产决定一定的消费、分配、交换和这些不同要素相互间的一定关系。”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0041",
+      "name": "马克思论生产与消费的关系",
+      "level": "detail",
+      "parent_id": "xi_micro_0041",
+      "detail_type": "person",
+      "content": "在《〈政治经济学批判〉导言》中，马克思指出：“一定的生产决定一定的消费、分配、交换和这些不同要素相互间的一定关系。”",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0042",
+      "name": "拉弗曲线与西方供给学派",
+      "level": "detail",
+      "parent_id": "xi_micro_0041",
+      "detail_type": "person",
+      "content": "供给学派强调供给会自动创造需求，应该从供给着手推动经济发展；增加生产和供给首先要减税，以提高人们储蓄、投资的能力和积极性。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0043",
+      "name": "供给侧结构性改革的四重理论创新",
+      "level": "detail",
+      "parent_id": "xi_micro_0041",
+      "detail_type": "case",
+      "content": "（二）供给侧结构性改革的理论依据与理论创新1.丰富和发展了马克思主义政治经济学关于生产与需要关系的理论马克思主义政治经济学深刻揭示了生产与需要之间的辩证关系。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0042",
+      "name": "深化供给侧结构性改革的实践成就",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "结构性矛盾化解",
+          "全要素生产率",
+          "现代产业体系",
+          "社会主义市场经济体制"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_004",
+      "cluster_id": 4,
+      "cluster_name": "深化供给侧结构性改革",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "钢铁业结构更优、效率更高、底盘更稳"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0042",
+      "name": "深化供给侧结构性改革的实践成就的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0042",
+      "content": "供给侧结构性改革自启动以来，在破解结构性矛盾、提升全要素生产率、构建现代产业体系以及完善社会主义市场经济体制等方面取得了显著成效，展现出强大的内生动力和制度创新活力。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0044",
+      "name": "钢铁业结构更优、效率更高、底盘更稳",
+      "level": "detail",
+      "parent_id": "xi_micro_0042",
+      "detail_type": "case",
+      "content": "不变的是中国作为世界第一钢铁大国的稳固地位。自1996年钢产量突破1亿吨、跃居全球第一以来，我国已连续26年稳居全球钢铁生产和消费首位。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0043",
+      "name": "最终目的是满足需求",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "满足需求",
+          "美好生活需要",
+          "需求层次",
+          "多样化需求"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_004",
+      "cluster_id": 4,
+      "cluster_name": "深化供给侧结构性改革",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0043",
+      "name": "最终目的是满足需求的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0043",
+      "content": "供给侧结构性改革的最终目的是通过优化供给结构，满足人民日益增长的物质文化需求。习近平强调：“讲最终目的是满足需求，就是要深入研究市场变化，理解现实需求和潜在需求，在解放和发展社会生产力中更好满足人民日益增长的物质文化需要。”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0044",
+      "name": "主攻方向是提高供给质量",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "提高供给质量",
+          "无效供给",
+          "有效供给",
+          "产业结构优化升级"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_004",
+      "cluster_id": 4,
+      "cluster_name": "深化供给侧结构性改革",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "深入挖掘数字经济潜能"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0044",
+      "name": "主攻方向是提高供给质量的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0044",
+      "content": "供给侧结构性改革的主攻方向是提高供给质量，习近平指出：“讲主攻方向是提高供给质量，就是要减少无效供给、扩大有效供给，着力提升整个供给体系质量，提高供给结构对需求结构的适应性。”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0045",
+      "name": "深入挖掘数字经济潜能",
+      "level": "detail",
+      "parent_id": "xi_micro_0044",
+      "detail_type": "case",
+      "content": "2024年的中国经济年报显示，我国规模以上高技术制造业增加值较上年增长8.9%；高技术服务业投资比上年增长10.2%；",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0045",
+      "name": "根本途径是深化改革",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "深化改革",
+          "市场机制",
+          "破除垄断",
+          "全要素生产率"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_004",
+      "cluster_id": 4,
+      "cluster_name": "深化供给侧结构性改革",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0045",
+      "name": "根本途径是深化改革的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0045",
+      "content": "供给侧结构性改革的根本途径是深化体制机制改革，推动资源配置方式的根本性转变。在改革开放初期，我国逐步从计划经济体制过渡到市场经济体制，市场机制逐步成为资源配置的主要手段。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0046",
+      "name": "进一步“巩固、增强、提升、畅通”",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "三去一降一补",
+          "八字方针",
+          "巩固增强提升畅通",
+          "去产能"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_004",
+      "cluster_id": 4,
+      "cluster_name": "深化供给侧结构性改革",
+      "difficulty": 4,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0046",
+      "name": "进一步“巩固、增强、提升、畅通”的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0046",
+      "content": "深化供给侧结构性改革，以“三去一降一补”为先手、以“巩固、增强、提升、畅通”八字方针为要旨。“三去一降一补”旨在通过去产能、去库存、去杠杆、降成本和补短板来解决经济运行中的深层次结构问题，提升经济质量与效益。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0047",
+      "name": "把实施扩大内需战略同深化供给侧结构性改革有机结合起来",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "扩大内需",
+          "供给侧结构性改革",
+          "双轮驱动",
+          "国内大循环"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_004",
+      "cluster_id": 4,
+      "cluster_name": "深化供给侧结构性改革",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "统筹扩大内需和深化供给侧结构性改革"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0047",
+      "name": "把实施扩大内需战略同深化供给侧结构性改革有机结合起来的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0047",
+      "content": "实施扩大内需战略与深化供给侧结构性改革是推动中国经济高质量发展的“双轮驱动”。扩大内需战略的核心是挖掘国内市场潜力，释放经济发展的内生动力；供给侧结构性改革则聚焦于生产和供给端，通过优化资源配置、提升供给质量和效率，为经济发展提供持续支撑。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0046",
+      "name": "统筹扩大内需和深化供给侧结构性改革",
+      "level": "detail",
+      "parent_id": "xi_micro_0047",
+      "detail_type": "case",
+      "content": "我国家电消费市场规模庞大，2023年，限额以上单位家用电器和音像器材类零售总额达到8719亿元。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0048",
+      "name": "正确处理若干重大关系",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "政府和市场",
+          "短期和长期",
+          "减法和加法",
+          "供给和需求"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_004",
+      "cluster_id": 4,
+      "cluster_name": "深化供给侧结构性改革",
+      "difficulty": 4,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0048",
+      "name": "正确处理若干重大关系的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0048",
+      "content": "习近平指出：“我们讲的供给侧结构性改革，既强调供给又关注需求，既突出发展社会生产力又注重完善生产关系，既发挥市场在资源配置中的决定性作用又更好发挥政府作用，既着眼当前又立足长远。”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0049",
+      "name": "推动重点领域供给侧结构性改革",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "制造业",
+          "农业",
+          "金融业",
+          "房地产"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_004",
+      "cluster_id": 4,
+      "cluster_name": "深化供给侧结构性改革",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "北大荒集团将智慧农业应用到粮食生产全流程"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0049",
+      "name": "推动重点领域供给侧结构性改革的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0049",
+      "content": "供给侧结构性改革不仅仅局限于某一行业或领域，而是面向整个社会和经济体系的全面变革。例如，在制造业领域，发展实体经济能够推动工业化与信息化的深度融合，提升生产流程的自动化和智能化水平，从而实现供给体系的整体质量提升。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0047",
+      "name": "北大荒集团将智慧农业应用到粮食生产全流程",
+      "level": "detail",
+      "parent_id": "xi_micro_0049",
+      "detail_type": "case",
+      "content": "在中国耕地面积最大的垦区，千里沃土上，北大荒集团将智慧农业应用到粮食生产全流程，种植户也将使用先进适用、智能高效的农机装备作为提升粮食产量的“必备一环”。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0050",
+      "name": "高水平社会主义市场经济体制的提出",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "市场经济体制改革",
+          "党的十四大",
+          "决定性作用",
+          "中国式现代化"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_005",
+      "cluster_id": 5,
+      "cluster_name": "构建高水平社会主义市场经济体制",
+      "difficulty": 3,
+      "importance": 0.95,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0050",
+      "name": "高水平社会主义市场经济体制的提出的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0050",
+      "content": "正是基于以上背景，党的十九届五中全会提出要全面深化改革，构建高水平社会主义市场经济体制。党的二十大进一步强调构建高水平社会主义市场经济体制是加快构建新发展格局、着力推动高质量发展的重要方面。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0051",
+      "name": "构建高水平社会主义市场经济体制的理论意义",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "超越西方经济学",
+          "创新马克思主义",
+          "发展党的市场经济理论",
+          "政府与市场"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_005",
+      "cluster_id": 5,
+      "cluster_name": "构建高水平社会主义市场经济体制",
+      "difficulty": 4,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [
+          "亚当·斯密与哈耶克论政府与市场",
+          "恩格斯论社会主义社会",
+          "邓小平论社会主义市场经济"
+        ],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0051",
+      "name": "构建高水平社会主义市场经济体制的理论意义的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0051",
+      "content": "构建高水平社会主义市场经济体制给出了破解政府与市场关系这道经济学世界性难题的中国方案，是对西方经济学市场经济理论的超越，对马克思主义经典作家市场经济理论的创新，对改革开放以来党的市场经济理论的发展。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0048",
+      "name": "亚当·斯密与哈耶克论政府与市场",
+      "level": "detail",
+      "parent_id": "xi_micro_0051",
+      "detail_type": "person",
+      "content": "亚当·斯密在《国富论》中论述道：“政治家企图指导私人应如何运用他们的资本”“这种管制毫无例外地必定是无用的或有害的”。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0049",
+      "name": "恩格斯论社会主义社会",
+      "level": "detail",
+      "parent_id": "xi_micro_0051",
+      "detail_type": "person",
+      "content": "恩格斯在致奥托·伯尼克的信中写道：“所谓‘社会主义社会’不是一种一成不变的东西，而应当和任何其他社会制度一样，把它看成是经常变化和改革的社会。”",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0050",
+      "name": "邓小平论社会主义市场经济",
+      "level": "detail",
+      "parent_id": "xi_micro_0051",
+      "detail_type": "person",
+      "content": "”A邓小平在我国社会主义建设实践中意识到，“社会主义也可以搞市场经济”，“这是社会主义利用这种方法来发展社会生产力。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0052",
+      "name": "构建高水平社会主义市场经济体制的现实意义",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "新发展格局",
+          "高质量发展",
+          "改革开放",
+          "中国式现代化"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_005",
+      "cluster_id": 5,
+      "cluster_name": "构建高水平社会主义市场经济体制",
+      "difficulty": 3,
+      "importance": 0.85,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0052",
+      "name": "构建高水平社会主义市场经济体制的现实意义的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0052",
+      "content": "构建高水平社会主义市场经济体制不仅是加快构建新发展格局，推动我国经济向更高层次、更高质量发展的必然要求，也是开辟改革开放新局面，增强我国经济的韧性和可持续性，推动中国式现代化行稳致远的重要保障。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0053",
+      "name": "坚持社会主义市场经济改革方向",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "改革方向",
+          "制度优越性",
+          "驾驭市场经济能力",
+          "守正创新"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_005",
+      "cluster_id": 5,
+      "cluster_name": "构建高水平社会主义市场经济体制",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0053",
+      "name": "坚持社会主义市场经济改革方向的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0053",
+      "content": "习近平强调：“坚持社会主义市场经济改革方向，不仅是经济体制改革的基本遵循，也是全面深化改革的重要依托。”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0054",
+      "name": "充分发挥市场在资源配置中的决定性作用",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "决定性作用",
+          "市场主体",
+          "全国市场体系",
+          "市场机制"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_005",
+      "cluster_id": 5,
+      "cluster_name": "构建高水平社会主义市场经济体制",
+      "difficulty": 3,
+      "importance": 0.95,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0054",
+      "name": "充分发挥市场在资源配置中的决定性作用的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0054",
+      "content": "习近平指出：“市场决定资源配置是市场经济的一般规律，市场经济本质上就是市场决定资源配置的经济。健全社会主义市场经济体制必须遵循这条规律，着力解决市场体系不完善、政府干预过多和监管不到位的问题。”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0055",
+      "name": "更好发挥政府作用",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "宏观调控",
+          "政府治理",
+          "市场经济基础制度",
+          "宏观经济治理体系"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_005",
+      "cluster_id": 5,
+      "cluster_name": "构建高水平社会主义市场经济体制",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0055",
+      "name": "更好发挥政府作用的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0055",
+      "content": "习近平指出：“科学的宏观调控，有效的政府治理，是发挥社会主义市场经济体制优势的内在要求。”值得注意的是，“更好发挥政府作用，不是要更多发挥政府作用，而是要在保证市场发挥决定性作用的前提下，管好那些市场管不了或管不好的事情”",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0056",
+      "name": "推动有效市场和有为政府更好结合",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "有效市场",
+          "有为政府",
+          "辩证法两点论",
+          "法治轨道"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_005",
+      "cluster_id": 5,
+      "cluster_name": "构建高水平社会主义市场经济体制",
+      "difficulty": 4,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0056",
+      "name": "推动有效市场和有为政府更好结合的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0056",
+      "content": "党的十九届五中全会提出：“坚持和完善社会主义基本经济制度，充分发挥市场在资源配置中的决定性作用，更好发挥政府作用，推动有效市场和有为政府更好结合。”推动有效市场和有为政府更好结合要讲辩证法、两点论。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0057",
+      "name": "坚持和落实“两个毫不动摇”",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "公有制经济",
+          "非公有制经济",
+          "民营经济",
+          "现代企业制度"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_005",
+      "cluster_id": 5,
+      "cluster_name": "构建高水平社会主义市场经济体制",
+      "difficulty": 3,
+      "importance": 0.95,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "习近平出席民营企业座谈会侧记"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0057",
+      "name": "坚持和落实“两个毫不动摇”的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0057",
+      "content": "坚持和落实“两个毫不动摇”是中国特色社会主义制度的内在要求，也是构建高水平社会主义市场经济体制的基本要求，是我国社会主义初级阶段必须坚持的长期方针政策。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0051",
+      "name": "习近平出席民营企业座谈会侧记",
+      "level": "detail",
+      "parent_id": "xi_micro_0057",
+      "detail_type": "case",
+      "content": "2018年11月，也是在这个会场，总书记主持召开民营企业座谈会，针对当时社会上一些否定、怀疑民营经济的言论，重申坚持“两个毫不动摇”，强调“三个没有变”，给广大民营企业吃下“定心丸”。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0058",
+      "name": "构建全国统一大市场",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "全国统一大市场",
+          "市场监管公平统一",
+          "市场设施高标准联通",
+          "要素市场制度和规则"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_005",
+      "cluster_id": 5,
+      "cluster_name": "构建高水平社会主义市场经济体制",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "构建全国统一大市场的实践"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0058",
+      "name": "构建全国统一大市场的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0058",
+      "content": "构建全国统一大市场是增强国际国内大循环动力和活力，进一步发挥超大市场规模优势的必要之举，也是构建高水平社会主义市场经济体制的重要支撑和重要战略任务。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0052",
+      "name": "构建全国统一大市场的实践",
+      "level": "detail",
+      "parent_id": "xi_micro_0058",
+      "detail_type": "case",
+      "content": "近年来，长三角区域政务服务一体化改革深入推进，企业迁移、信息变更等50余项市场监管事项均已实现“一网通办”。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0059",
+      "name": "完善市场经济基础制度",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "产权制度",
+          "市场准入制度",
+          "公平竞争制度",
+          "社会信用体系"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_005",
+      "cluster_id": 5,
+      "cluster_name": "构建高水平社会主义市场经济体制",
+      "difficulty": 3,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "上海加快建设国际知识产权保护高地",
+          "加快信用修复信息共享互认"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0059",
+      "name": "完善市场经济基础制度的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0059",
+      "content": "完善产权保护、市场准入、公平竞争、社会信用等制度，完善市场经济基础制度体系；统筹推进财税、金融等重点领域改革，健全宏观经济治理体系，最终实现有效市场与有为政府良性互动的社会主义市场经济新局面。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0053",
+      "name": "上海加快建设国际知识产权保护高地",
+      "level": "detail",
+      "parent_id": "xi_micro_0059",
+      "detail_type": "case",
+      "content": "2024年，上海市每万人口高价值发明专利拥有量达57.9件，同比增长15.3%；PCT国际专利申请量为6822件，同比增长10.3%。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0054",
+      "name": "加快信用修复信息共享互认",
+      "level": "detail",
+      "parent_id": "xi_micro_0059",
+      "detail_type": "case",
+      "content": "截至今年6月底，全国市场监管部门累计修复各类经营主体行政处罚信息121万条，修复经营异常名录信息579万条，修复个体工商户经营异常状态2112万户。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_micro_0060",
+      "name": "健全宏观经济治理体系",
+      "level": "micro",
+      "description": "",
+      "media": {
+        "video": null,
+        "animation": null,
+        "comic": null
+      },
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "宏观调控",
+          "国家战略规划体系",
+          "财税体制改革",
+          "金融体制改革"
+        ]
+      },
+      "teaching_case": null,
+      "parent_id": "xi_meso_005",
+      "cluster_id": 5,
+      "cluster_name": "构建高水平社会主义市场经济体制",
+      "difficulty": 4,
+      "importance": 0.9,
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [
+          "深化财税体制改革重点任务",
+          "深化金融体制改革重点任务"
+        ],
+        "people": [],
+        "history": [],
+        "debates": []
+      },
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_l4_0060",
+      "name": "健全宏观经济治理体系的解释",
+      "level": "explanation",
+      "parent_id": "xi_micro_0060",
+      "content": "科学高效的宏观经济治理体系是实现国家治理体系和治理能力现代化的客观要求，也是构建高水平社会主义市场经济体制的重要组成部分。",
+      "role": "explanation",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0055",
+      "name": "深化财税体制改革重点任务",
+      "level": "detail",
+      "parent_id": "xi_micro_0060",
+      "detail_type": "case",
+      "content": "当前进一步深化财税体制改革的重点任务包括：首先，在政府间财政关系方面，要建立权责清晰的中央和地方财政关系。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    },
+    {
+      "id": "xi_detail_0056",
+      "name": "深化金融体制改革重点任务",
+      "level": "detail",
+      "parent_id": "xi_micro_0060",
+      "detail_type": "case",
+      "content": "二是优化金融服务结构，支持重点领域发展。金融服务要集聚资源，进一步向科技创新、绿色发展、普惠金融、养老金融、数字金融领域倾斜，服务国家战略发展需要。三是加强金融监管，防范系统性金融风险。",
+      "source_origin": "official_extraction",
+      "created_at": "2026-09-25"
+    }
+  ],
+  "edges": [
+    {
+      "source": "xi_macro_001",
+      "target": "xi_meso_001",
+      "relation": "包含",
+      "relation_note": "课程包含知识领域",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_macro_001",
+      "target": "xi_meso_002",
+      "relation": "包含",
+      "relation_note": "课程包含知识领域",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_macro_001",
+      "target": "xi_meso_003",
+      "relation": "包含",
+      "relation_note": "课程包含知识领域",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_macro_001",
+      "target": "xi_meso_004",
+      "relation": "包含",
+      "relation_note": "课程包含知识领域",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_macro_001",
+      "target": "xi_meso_005",
+      "relation": "包含",
+      "relation_note": "课程包含知识领域",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0001",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0001",
+      "target": "xi_l4_0001",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0002",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0002",
+      "target": "xi_l4_0002",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0003",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0003",
+      "target": "xi_l4_0003",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0004",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0004",
+      "target": "xi_l4_0004",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0005",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0005",
+      "target": "xi_l4_0005",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0006",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0006",
+      "target": "xi_l4_0006",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0007",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0007",
+      "target": "xi_l4_0007",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0008",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0008",
+      "target": "xi_l4_0008",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0009",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0009",
+      "target": "xi_l4_0009",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0010",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0010",
+      "target": "xi_l4_0010",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0011",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0011",
+      "target": "xi_l4_0011",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_001",
+      "target": "xi_micro_0012",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0012",
+      "target": "xi_l4_0012",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0013",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0013",
+      "target": "xi_l4_0013",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0014",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0014",
+      "target": "xi_l4_0014",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0015",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0015",
+      "target": "xi_l4_0015",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0016",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0016",
+      "target": "xi_l4_0016",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0017",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0017",
+      "target": "xi_l4_0017",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0018",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0018",
+      "target": "xi_l4_0018",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0019",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0019",
+      "target": "xi_l4_0019",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0020",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0020",
+      "target": "xi_l4_0020",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0021",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0021",
+      "target": "xi_l4_0021",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0022",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0022",
+      "target": "xi_l4_0022",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0023",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0023",
+      "target": "xi_l4_0023",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0024",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0024",
+      "target": "xi_l4_0024",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0025",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0025",
+      "target": "xi_l4_0025",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_002",
+      "target": "xi_micro_0026",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0026",
+      "target": "xi_l4_0026",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0027",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0027",
+      "target": "xi_l4_0027",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0028",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0028",
+      "target": "xi_l4_0028",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0029",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0029",
+      "target": "xi_l4_0029",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0030",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0030",
+      "target": "xi_l4_0030",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0031",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0031",
+      "target": "xi_l4_0031",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0032",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0032",
+      "target": "xi_l4_0032",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0033",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0033",
+      "target": "xi_l4_0033",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0034",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0034",
+      "target": "xi_l4_0034",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0035",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0035",
+      "target": "xi_l4_0035",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0036",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0036",
+      "target": "xi_l4_0036",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0037",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0037",
+      "target": "xi_l4_0037",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0038",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0038",
+      "target": "xi_l4_0038",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_003",
+      "target": "xi_micro_0039",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0039",
+      "target": "xi_l4_0039",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_004",
+      "target": "xi_micro_0040",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0040",
+      "target": "xi_l4_0040",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_004",
+      "target": "xi_micro_0041",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0041",
+      "target": "xi_l4_0041",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_004",
+      "target": "xi_micro_0042",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0042",
+      "target": "xi_l4_0042",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_004",
+      "target": "xi_micro_0043",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0043",
+      "target": "xi_l4_0043",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_004",
+      "target": "xi_micro_0044",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0044",
+      "target": "xi_l4_0044",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_004",
+      "target": "xi_micro_0045",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0045",
+      "target": "xi_l4_0045",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_004",
+      "target": "xi_micro_0046",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0046",
+      "target": "xi_l4_0046",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_004",
+      "target": "xi_micro_0047",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0047",
+      "target": "xi_l4_0047",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_004",
+      "target": "xi_micro_0048",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0048",
+      "target": "xi_l4_0048",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_004",
+      "target": "xi_micro_0049",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0049",
+      "target": "xi_l4_0049",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_005",
+      "target": "xi_micro_0050",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0050",
+      "target": "xi_l4_0050",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_005",
+      "target": "xi_micro_0051",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0051",
+      "target": "xi_l4_0051",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_005",
+      "target": "xi_micro_0052",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0052",
+      "target": "xi_l4_0052",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_005",
+      "target": "xi_micro_0053",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0053",
+      "target": "xi_l4_0053",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_005",
+      "target": "xi_micro_0054",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0054",
+      "target": "xi_l4_0054",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_005",
+      "target": "xi_micro_0055",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0055",
+      "target": "xi_l4_0055",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_005",
+      "target": "xi_micro_0056",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0056",
+      "target": "xi_l4_0056",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_005",
+      "target": "xi_micro_0057",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0057",
+      "target": "xi_l4_0057",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_005",
+      "target": "xi_micro_0058",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0058",
+      "target": "xi_l4_0058",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_005",
+      "target": "xi_micro_0059",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0059",
+      "target": "xi_l4_0059",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_meso_005",
+      "target": "xi_micro_0060",
+      "relation": "包含",
+      "relation_note": "知识领域包含知识点",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0060",
+      "target": "xi_l4_0060",
+      "relation": "包含",
+      "relation_note": "知识点包含解释",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0001",
+      "target": "xi_detail_0001",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0001",
+      "target": "xi_detail_0002",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0001",
+      "target": "xi_detail_0003",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0002",
+      "target": "xi_detail_0004",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0002",
+      "target": "xi_detail_0005",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0002",
+      "target": "xi_detail_0006",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0003",
+      "target": "xi_detail_0007",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0004",
+      "target": "xi_detail_0008",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0005",
+      "target": "xi_detail_0009",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0005",
+      "target": "xi_detail_0010",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0006",
+      "target": "xi_detail_0011",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0007",
+      "target": "xi_detail_0012",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0012",
+      "target": "xi_detail_0013",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0013",
+      "target": "xi_detail_0014",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0014",
+      "target": "xi_detail_0015",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0014",
+      "target": "xi_detail_0016",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0015",
+      "target": "xi_detail_0017",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0016",
+      "target": "xi_detail_0018",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0017",
+      "target": "xi_detail_0019",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0018",
+      "target": "xi_detail_0020",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0018",
+      "target": "xi_detail_0021",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0019",
+      "target": "xi_detail_0022",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0020",
+      "target": "xi_detail_0023",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0022",
+      "target": "xi_detail_0024",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0023",
+      "target": "xi_detail_0025",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0027",
+      "target": "xi_detail_0026",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0028",
+      "target": "xi_detail_0027",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0028",
+      "target": "xi_detail_0028",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0028",
+      "target": "xi_detail_0029",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0029",
+      "target": "xi_detail_0030",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0029",
+      "target": "xi_detail_0031",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0030",
+      "target": "xi_detail_0032",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0030",
+      "target": "xi_detail_0033",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0032",
+      "target": "xi_detail_0034",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0033",
+      "target": "xi_detail_0035",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0033",
+      "target": "xi_detail_0036",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0034",
+      "target": "xi_detail_0037",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0035",
+      "target": "xi_detail_0038",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0039",
+      "target": "xi_detail_0039",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0040",
+      "target": "xi_detail_0040",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0041",
+      "target": "xi_detail_0041",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0041",
+      "target": "xi_detail_0042",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0041",
+      "target": "xi_detail_0043",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0042",
+      "target": "xi_detail_0044",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0044",
+      "target": "xi_detail_0045",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0047",
+      "target": "xi_detail_0046",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0049",
+      "target": "xi_detail_0047",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0051",
+      "target": "xi_detail_0048",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0051",
+      "target": "xi_detail_0049",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0051",
+      "target": "xi_detail_0050",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0057",
+      "target": "xi_detail_0051",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0058",
+      "target": "xi_detail_0052",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0059",
+      "target": "xi_detail_0053",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0059",
+      "target": "xi_detail_0054",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0060",
+      "target": "xi_detail_0055",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0060",
+      "target": "xi_detail_0056",
+      "relation": "包含",
+      "relation_note": "知识点包含细节",
+      "confidence": 1.0,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0001",
+      "target": "xi_micro_0002",
+      "relation": "前置",
+      "relation_note": "先理解党的领导核心地位再学改革保证",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0005",
+      "target": "xi_micro_0006",
+      "relation": "前置",
+      "relation_note": "民主集中制以集中统一领导为前提",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0050",
+      "target": "xi_micro_0053",
+      "relation": "前置",
+      "relation_note": "先明确体制提出再把握改革方向",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0053",
+      "target": "xi_micro_0054",
+      "relation": "前置",
+      "relation_note": "坚持改革方向是发挥决定性作用的前提",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0054",
+      "target": "xi_micro_0055",
+      "relation": "前置",
+      "relation_note": "政府作用在保证市场决定性作用前提下发挥",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0013",
+      "target": "xi_micro_0016",
+      "relation": "前置",
+      "relation_note": "先理解理念提出再学创新发展内涵",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0013",
+      "target": "xi_micro_0021",
+      "relation": "前置",
+      "relation_note": "先掌握提出过程再理解系统理论体系",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0027",
+      "target": "xi_micro_0028",
+      "relation": "前置",
+      "relation_note": "先了解概念提出再学理论依据",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0027",
+      "target": "xi_micro_0029",
+      "relation": "前置",
+      "relation_note": "先了解提出背景再学发展意义",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0040",
+      "target": "xi_micro_0046",
+      "relation": "前置",
+      "relation_note": "先理解提出背景再学八字方针",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0040",
+      "target": "xi_micro_0045",
+      "relation": "前置",
+      "relation_note": "先理解提出背景再把握改革途径",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0016",
+      "target": "xi_micro_0034",
+      "relation": "前置",
+      "relation_note": "先理解创新理念再学习科技创新实践",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0018",
+      "target": "xi_micro_0036",
+      "relation": "前置",
+      "relation_note": "先理解绿色发展理念再学绿色转型",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0034",
+      "target": "xi_micro_0035",
+      "relation": "前置",
+      "relation_note": "先推进科技创新再推动产业创新",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0041",
+      "target": "xi_micro_0045",
+      "relation": "前置",
+      "relation_note": "理论创新指导深化改革途径",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0043",
+      "target": "xi_micro_0044",
+      "relation": "前置",
+      "relation_note": "先明确最终目的再定主攻方向",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0008",
+      "target": "xi_micro_0022",
+      "relation": "应用",
+      "relation_note": "讲政治要求落实到人民立场",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0009",
+      "target": "xi_micro_0025",
+      "relation": "应用",
+      "relation_note": "战略思维是系统观念谋划的基础",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0012",
+      "target": "xi_micro_0056",
+      "relation": "应用",
+      "relation_note": "在法治轨道上推动市场与政府结合",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0012",
+      "target": "xi_micro_0059",
+      "relation": "应用",
+      "relation_note": "用法治完善市场经济基础制度",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0021",
+      "target": "xi_micro_0025",
+      "relation": "应用",
+      "relation_note": "系统理论体系要求系统观念把握",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0020",
+      "target": "xi_micro_0022",
+      "relation": "应用",
+      "relation_note": "共享理念落实于根本宗旨把握",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0029",
+      "target": "xi_micro_0039",
+      "relation": "应用",
+      "relation_note": "发展意义指导因地制宜实践",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0033",
+      "target": "xi_micro_0038",
+      "relation": "应用",
+      "relation_note": "高素质劳动者要求教育科技人才循环",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0031",
+      "target": "xi_micro_0036",
+      "relation": "应用",
+      "relation_note": "高效能特征要求绿色低碳转型",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0043",
+      "target": "xi_micro_0047",
+      "relation": "应用",
+      "relation_note": "满足需求要求扩大内需与供给侧结合",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0044",
+      "target": "xi_micro_0046",
+      "relation": "应用",
+      "relation_note": "提高供给质量靠八字方针落实",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0058",
+      "target": "xi_micro_0054",
+      "relation": "应用",
+      "relation_note": "统一大市场是市场决定性作用的重要条件",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0059",
+      "target": "xi_micro_0055",
+      "relation": "应用",
+      "relation_note": "基础制度是政府发挥作用的重要抓手",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0060",
+      "target": "xi_micro_0055",
+      "relation": "应用",
+      "relation_note": "宏观治理体系体现政府作用",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0057",
+      "target": "xi_micro_0058",
+      "relation": "应用",
+      "relation_note": "两个毫不动摇支撑统一大市场建设",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0007",
+      "target": "xi_micro_0057",
+      "relation": "应用",
+      "relation_note": "国有企业党的领导体现公有制巩固",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0004",
+      "target": "xi_micro_0060",
+      "relation": "应用",
+      "relation_note": "宏观层面领导应用于宏观治理",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0023",
+      "target": "xi_micro_0026",
+      "relation": "应用",
+      "relation_note": "问题导向推动新发展格局构建",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0024",
+      "target": "xi_micro_0052",
+      "relation": "应用",
+      "relation_note": "忧患意识保障现代化行稳致远",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0041",
+      "target": "xi_micro_0049",
+      "relation": "应用",
+      "relation_note": "理论创新指导重点领域改革",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0048",
+      "target": "xi_micro_0047",
+      "relation": "应用",
+      "relation_note": "统筹重大关系促进供需结合",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0002",
+      "target": "xi_micro_0040",
+      "relation": "影响",
+      "relation_note": "党的领导保证供给侧结构性改革推进",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0008",
+      "target": "xi_micro_0009",
+      "relation": "影响",
+      "relation_note": "讲政治促进战略思维强化",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0010",
+      "target": "xi_micro_0011",
+      "relation": "影响",
+      "relation_note": "专业化能力支撑科学化水平提升",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0011",
+      "target": "xi_micro_0012",
+      "relation": "影响",
+      "relation_note": "科学化决策要求法治化保障",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0004",
+      "target": "xi_micro_0005",
+      "relation": "影响",
+      "relation_note": "全面领导内容包含集中统一领导",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0013",
+      "target": "xi_micro_0040",
+      "relation": "影响",
+      "relation_note": "新发展理念指导供给侧结构性改革",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0016",
+      "target": "xi_micro_0027",
+      "relation": "影响",
+      "relation_note": "创新理念催生新质生产力概念",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0017",
+      "target": "xi_micro_0039",
+      "relation": "影响",
+      "relation_note": "协调发展要求因地制宜平衡区域",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0028",
+      "target": "xi_micro_0032",
+      "relation": "影响",
+      "relation_note": "理论依据奠定科学内涵认识",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0032",
+      "target": "xi_micro_0034",
+      "relation": "影响",
+      "relation_note": "三位一体要求大力推进科技创新",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0056",
+      "target": "xi_micro_0037",
+      "relation": "影响",
+      "relation_note": "有效市场有为政府协同驱动体制创新",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0051",
+      "target": "xi_micro_0053",
+      "relation": "影响",
+      "relation_note": "理论意义指导改革方向",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0046",
+      "target": "xi_micro_0042",
+      "relation": "影响",
+      "relation_note": "八字方针推动实践成就",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0060",
+      "target": "xi_micro_0011",
+      "relation": "影响",
+      "relation_note": "宏观治理体系提升科学化水平",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0002",
+      "target": "xi_micro_0050",
+      "relation": "影响",
+      "relation_note": "党的领导保证高水平市场经济体制构建",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0003",
+      "target": "xi_micro_0052",
+      "relation": "影响",
+      "relation_note": "实现经济现代化为中国式现代化奠基",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0003",
+      "target": "xi_micro_0029",
+      "relation": "影响",
+      "relation_note": "经济现代化目标需要新质生产力支撑",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0007",
+      "target": "xi_micro_0001",
+      "relation": "影响",
+      "relation_note": "国有企业体现党的领导物质基础",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0038",
+      "target": "xi_micro_0010",
+      "relation": "影响",
+      "relation_note": "人才循环提升专业能力",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0014",
+      "target": "xi_micro_0013",
+      "relation": "影响",
+      "relation_note": "理论渊源深化理念认识",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0019",
+      "target": "xi_micro_0026",
+      "relation": "影响",
+      "relation_note": "开放发展支撑新发展格局",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0024",
+      "target": "xi_micro_0023",
+      "relation": "影响",
+      "relation_note": "忧患意识要求问题导向防风险",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0033",
+      "target": "xi_micro_0035",
+      "relation": "影响",
+      "relation_note": "要素跃升推动产业创新",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0032",
+      "target": "xi_micro_0035",
+      "relation": "影响",
+      "relation_note": "产业深度转型要求科技创新推动产业创新",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0042",
+      "target": "xi_micro_0052",
+      "relation": "影响",
+      "relation_note": "改革成就支撑现实意义",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0049",
+      "target": "xi_micro_0042",
+      "relation": "影响",
+      "relation_note": "重点领域改革成就实践成就",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0015",
+      "target": "xi_micro_0016",
+      "relation": "度量",
+      "relation_note": "研发投入与创新指数度量创新成效",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0015",
+      "target": "xi_micro_0017",
+      "relation": "度量",
+      "relation_note": "城镇化率与城乡收入比度量协调",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0015",
+      "target": "xi_micro_0018",
+      "relation": "度量",
+      "relation_note": "森林覆盖率与优良天数度量绿色",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0015",
+      "target": "xi_micro_0019",
+      "relation": "度量",
+      "relation_note": "进出口与外资数据度量开放",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0015",
+      "target": "xi_micro_0020",
+      "relation": "度量",
+      "relation_note": "居民收入与脱贫数据度量共享",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0046",
+      "target": "xi_micro_0031",
+      "relation": "度量",
+      "relation_note": "全要素生产率提升度量新质生产力核心标志",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0054",
+      "target": "xi_micro_0058",
+      "relation": "度量",
+      "relation_note": "市场配置效率度量统一大市场成效",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0030",
+      "target": "xi_micro_0034",
+      "relation": "度量",
+      "relation_note": "创新活跃度度量科技创新水平",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0001",
+      "target": "xi_micro_0008",
+      "relation": "映射",
+      "relation_note": "坚持党的领导与讲政治同一内涵",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0006",
+      "target": "xi_micro_0039",
+      "relation": "映射",
+      "relation_note": "调动地方积极性与因地制宜同一内涵",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0005",
+      "target": "xi_micro_0060",
+      "relation": "映射",
+      "relation_note": "集中统一领导与宏观治理体系同一概念",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0045",
+      "target": "xi_micro_0037",
+      "relation": "映射",
+      "relation_note": "深化改革途径与体制机制创新同一内涵",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0048",
+      "target": "xi_micro_0056",
+      "relation": "映射",
+      "relation_note": "处理政府市场关系与有效市场有为政府结合同一内涵",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0026",
+      "target": "xi_micro_0047",
+      "relation": "映射",
+      "relation_note": "新发展格局与双循环格局同一概念",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0014",
+      "target": "xi_micro_0028",
+      "relation": "映射",
+      "relation_note": "均继承发展马克思主义政治经济学",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0016",
+      "target": "xi_micro_0030",
+      "relation": "映射",
+      "relation_note": "创新第一动力与新质生产力创新特征同一内涵",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0015",
+      "target": "xi_micro_0042",
+      "relation": "映射",
+      "relation_note": "均为经济发展历史性成就",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    },
+    {
+      "source": "xi_micro_0051",
+      "target": "xi_micro_0041",
+      "relation": "映射",
+      "relation_note": "均为重大理论创新",
+      "confidence": 0.9,
+      "source_origin": "official_extraction"
+    }
+  ]
+}

@@ -19,24 +19,38 @@ from .schemas import GraphData, UnifiedResponse
 
 logger = logging.getLogger(__name__)
 
-# 书架书号 -> graph_id（与前端 BOOKS 数组第 1~4 本对应；
-# 书号 5（金融理论视频课程）及 6~35 暂未建图谱，返回空图由前端显示"待接入"占位）
+# 书架书号 -> graph_id
+#
+# ⚠️ 这份映射**只用于「书籍详情」里那张小图**，是展示性的随机分配：
+#    现有的 7 张图谱（课程图 3 张 + 知识星系/旧分层图 4 张）与这 32 本书的内容
+#    并不一一对应（用户明确要求"不要求能对应上"）。分配规则：
+#    7 张图谱按 seed=20260924 洗牌成 [intl_inv, v12, ma, corp_fin, econ, v6, invest]，
+#    书号 1~32 依次循环取用 —— 每张图谱覆盖 4~5 本书，相邻两本必不同图，可复现。
+#    想换一本的图谱：直接改下面这一行即可（不用动前端）。
 BOOK_GRAPH_MAP: dict[int, str] = {
-    1: "invest",
-    2: "corp_fin",
-    3: "intl_inv",
-    4: "ma",
+    1: "intl_inv", 2: "v12",      3: "ma",       4: "corp_fin",
+    5: "econ",     6: "v6",       7: "invest",   8: "intl_inv",
+    9: "v12",     10: "ma",      11: "corp_fin", 12: "econ",
+    13: "v6",     14: "invest",   15: "intl_inv", 16: "v12",
+    17: "ma",     18: "corp_fin", 19: "econ",     20: "v6",
+    21: "invest", 22: "intl_inv", 23: "v12",      24: "ma",
+    25: "corp_fin", 26: "econ",   27: "v6",       28: "invest",
+    29: "intl_inv", 30: "v12",    31: "ma",       32: "corp_fin",
 }
 
 # 各图谱里「章」所在的层 —— 书籍详情小图只画章层节点。
 #   旧分层图谱（layered/*_layered.json）：章在 macro 层（meso 是「节」）；
 #   新版课程知识图谱（course_graph_*.json，2026-09-24 起 invest/corp_fin/ma 在用）：
 #   macro 只有 1 个课程根，**章在 meso 层**。取错层会退化成只有一个节点的图。
+#   该层节点数（实测）：invest 28 / corp_fin 21 / ma 8 / intl_inv 13 / econ 46 / v6 28 / v12 88。
 CHAPTER_LAYER: dict[str, str] = {
     "invest": "meso",
     "corp_fin": "meso",
     "ma": "meso",
     "intl_inv": "macro",
+    "econ": "macro",
+    "v6": "macro",
+    "v12": "macro",
 }
 
 

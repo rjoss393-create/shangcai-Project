@@ -2,8 +2,9 @@
 """把前端负责人的 v6 统一知识星系数据转成后端分层数据契约
 
 源文件：原为 newcssSUFE-Knowledge-Galaxy/data/galaxy_v6_clustered.json
-        （交付包已于 2026-09-22 合并进 前端/ 后删除；原始 JSON 备份在
-        E:/galaxy_probe/backup_root_packages_2026-09-22/newcssSUFE-Knowledge-Galaxy/data/）
+        （交付包已于 2026-09-23 合并进 前端/，2026-09-25 按用户确认从根目录删除；
+        原始 JSON 的现成副本：E:/galaxy_probe/backup_newcss_2026-09-25/data/，
+        以及更早的 E:/galaxy_probe/backup_root_packages_2026-09-22/newcssSUFE-Knowledge-Galaxy/data/）
         产物 data/layered/v6_layered.json 已入库，通常无需重跑；若默认路径不存在，用参数显式传源路径。
 产物  ：data/layered/v6_layered.json（与 data/layered/*.json 同构，供 DataService 直接加载）
 
@@ -31,9 +32,13 @@ from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-DEFAULT_SRC = os.path.join(
-    ROOT, "newcssSUFE-Knowledge-Galaxy", "data", "galaxy_v6_clustered.json"
-)
+# 交付包（根目录 newcssSUFE-Knowledge-Galaxy/）已于 2026-09-25 按用户确认删除，
+# 原始 JSON 的现成副本在这些位置（按顺序取第一个存在的）；也可用命令行参数显式指定。
+_SRC_CANDIDATES = [
+    r"E:/galaxy_probe/backup_newcss_2026-09-25/data/galaxy_v6_clustered.json",
+    r"E:/galaxy_probe/backup_root_packages_2026-09-22/newcssSUFE-Knowledge-Galaxy/data/galaxy_v6_clustered.json",
+]
+DEFAULT_SRC = next((p for p in _SRC_CANDIDATES if os.path.exists(p)), _SRC_CANDIDATES[0])
 DEFAULT_DST = os.path.join(ROOT, "data", "layered", "v6_layered.json")
 
 GRAPH_ID = "v6"

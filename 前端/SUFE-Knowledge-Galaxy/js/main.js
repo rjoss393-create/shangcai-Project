@@ -357,9 +357,9 @@ function initChart() {
 }
 
 // ===============================
-// 10. 更新图表（真实K线历史 · 支持三日/单日切换）
+// 10. 更新图表（真实K线历史 · 支持五日/单日切换）
 // ===============================
-let chartRange = 'day3';   // 'day3' = 近三个交易日（默认） | 'day1' = 最近一个交易日
+let chartRange = 'day5';   // 'day5' = 近五个交易日（默认） | 'day1' = 最近一个交易日
 
 /** 按 chartRange 截取历史数据（基于交易日分组） */
 function sliceHistoryByRange(history) {
@@ -370,7 +370,7 @@ function sliceHistoryByRange(history) {
         const key = new Date(p.time).toDateString();
         if (!seen.has(key)) { seen.add(key); days.push(key); }
     });
-    const keep = new Set(chartRange === 'day1' ? days.slice(-1) : days.slice(-3));
+    const keep = new Set(chartRange === 'day1' ? days.slice(-1) : days.slice(-5));
     return history.filter(p => keep.has(new Date(p.time).toDateString()));
 }
 
@@ -394,7 +394,7 @@ function updateChart(stockName) {
             const d = new Date(p.time);
             const hh = String(d.getHours()).padStart(2, '0');
             const mm = String(d.getMinutes()).padStart(2, '0');
-            // 单日：只标时间；三日：标「月/日 时:分」，横轴日期时间一目了然
+            // 单日：只标时间；五日：标「月/日 时:分」，横轴日期时间一目了然
             return chartRange === 'day1'
                 ? `${hh}:${mm}`
                 : `${d.getMonth() + 1}/${d.getDate()} ${hh}:${mm}`;
@@ -469,7 +469,7 @@ function updateDashboard(dataArray) {
 }
 
 // ===============================
-// 12. 市场交互（指数侧栏切换 + 三日/单日竖排切换）
+// 12. 市场交互（指数侧栏切换 + 五日/单日竖排切换）
 // ===============================
 function selectStock(name) {
     currentSelectedStock = name;
@@ -490,7 +490,7 @@ function setupMarketControls() {
         });
     }
 
-    // 图表左侧竖排「三日 / 单日」切换
+    // 图表左侧竖排「五日 / 单日」切换
     const rail = document.getElementById('chartRangeRail');
     if (rail) {
         rail.addEventListener('click', e => {
@@ -498,7 +498,7 @@ function setupMarketControls() {
             if (!btn || btn.classList.contains('active')) return;
             rail.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            chartRange = btn.dataset.range === 'day1' ? 'day1' : 'day3';
+            chartRange = btn.dataset.range === 'day1' ? 'day1' : 'day5';
             updateChart(currentSelectedStock);
         });
     }
@@ -532,87 +532,95 @@ function startRealtimeLoop() {
 }
 
 
-// 14. 新闻数据库（固定可跳转版）
+// 14. 新闻数据库（固定可跳转版 · 仅作离线兜底）
 // --------------------------------------------------------------
 // 字段：{ title, url, source }
 //   title   新闻标题
 //   url     点击跳转地址（新窗口打开）
 //   source  来源机构（显示在标题末尾，灰色小字）
 //
-// ★ 后续接实时接口时，只需把 renderNews 里的 newsDatabase[type][category]
-//   换成来自 /api/news 的返回即可，渲染逻辑完全不变。
-// ================================
+// ★ 2026-09-25 甲方反馈「新闻延后（有的还是二五年的）」——
+//   根因就是这份静态兜底里写死了 2025 年的标题，而接口没接通时它会一直挂着。
+//   处理：① 兜底条目一律去掉具体年份，改成"常青"表述，不再自曝陈旧；
+//         ② 运行期由 /api/news 覆盖为当日实时新闻（见 loadNewsFromApi）；
+//         ③ 接口不可用时，兜底条目指向该栏目的官方实时入口，用户点进去仍是新的。
 const newsDatabase = {
     domestic: {
         economy: [
-            { title: '国家统计局：2025年国民经济运行总体平稳、稳中有进',
+            { title: '国家统计局：最新国民经济运行数据发布',
               url: 'https://www.stats.gov.cn/sj/zxfb/',
               source: '国家统计局' },
-            { title: '央行：实施适度宽松的货币政策，择机降准降息',
+            { title: '中国人民银行：货币政策执行情况与下阶段取向',
               url: 'http://www.pbc.gov.cn/',
               source: '中国人民银行' },
-            { title: '财政部：2025年积极的财政政策提质增效、更可持续',
+            { title: '财政部：积极财政政策持续提质增效',
               url: 'http://www.mof.gov.cn/',
               source: '财政部' }
         ],
         policy: [
-            { title: '央行宣布下调金融机构存款准备金率0.5个百分点',
+            { title: '中国人民银行：存款准备金率与政策利率调整动态',
               url: 'http://www.pbc.gov.cn/',
               source: '中国人民银行' },
-            { title: '金融监管总局：推动中长期资金入市，打通社保、保险资金入市障碍',
+            { title: '金融监管总局：推动中长期资金入市最新举措',
               url: 'https://www.nfra.gov.cn/',
               source: '金融监管总局' },
-            { title: '财政部发布新一轮减税降费政策清单，制造业与小微企业为重点',
+            { title: '财政部：减税降费政策清单动态更新',
               url: 'http://www.mof.gov.cn/',
               source: '财政部' }
         ],
         market: [
-            { title: 'A股三大指数集体收涨，两市成交额突破1.5万亿元',
+            { title: 'A股三大指数收盘与两市成交额数据',
               url: 'https://finance.eastmoney.com/',
               source: '东方财富' },
-            { title: '北向资金单日净买入超百亿，创年内新高',
-              url: 'https://finance.eastmoney.com/',
+            { title: '沪深港通资金流向实时数据',
+              url: 'https://data.eastmoney.com/hsgt/index.html',
               source: '东方财富' },
-            { title: '科创板做市商扩容至20家，市场流动性有望进一步提升',
-              url: 'https://finance.eastmoney.com/',
+            { title: '科创板与创业板市场最新动态',
+              url: 'https://stock.eastmoney.com/',
               source: '东方财富' }
         ]
     },
     international: {
         'international-economy': [
-            { title: 'IMF：上调2025年全球经济增长预期至3.3%，中国贡献仍居首位',
+            { title: 'IMF《世界经济展望》：全球增长预测更新',
               url: 'https://www.imf.org/en/Publications/WEO',
               source: 'IMF' },
-            { title: '美国12月非农就业新增25.6万人，远超市场预期',
+            { title: '美国非农就业数据与失业率最新发布',
               url: 'https://www.bls.gov/news.release/empsit.nr0.htm',
               source: 'U.S. BLS' },
-            { title: '欧元区12月CPI同比上涨2.4%，通胀继续向目标回落',
+            { title: '欧元区CPI与通胀走势数据',
               url: 'https://ec.europa.eu/eurostat',
               source: 'Eurostat' }
         ],
         'financial-markets': [
-            { title: '美联储维持利率不变，点阵图暗示年内或降息两次',
+            { title: '美联储议息会议决议与点阵图',
               url: 'https://www.federalreserve.gov/',
               source: 'Federal Reserve' },
-            { title: '国际金价突破2700美元/盎司，再创历史新高',
+            { title: '国际金价与大宗商品行情',
               url: 'https://www.reuters.com/markets/commodities/',
               source: 'Reuters' },
-            { title: '美元指数走弱，非美货币普遍反弹，人民币汇率小幅升值',
+            { title: '美元指数与主要货币汇率走势',
               url: 'https://www.reuters.com/markets/currencies/',
               source: 'Reuters' }
         ],
         'global-policy': [
-            { title: 'G20财长会议聚焦全球贸易、债务与供应链韧性议题',
+            { title: 'G20财长与央行行长会议议题',
               url: 'https://g20.org/',
               source: 'G20' },
-            { title: '欧盟宣布对华电动汽车反补贴调查终裁结果，商务部回应',
+            { title: '欧盟贸易政策与反补贴调查动态',
               url: 'https://ec.europa.eu/',
               source: 'European Commission' },
-            { title: 'OPEC+决定延长自愿减产至2025年底，油价小幅震荡',
+            { title: 'OPEC+产量政策会议决议',
               url: 'https://www.opec.org/',
               source: 'OPEC' }
         ]
     }
+};
+
+// ★ 静态兜底不满足时，指向「该栏目的实时信息源」——用户点进去看到的一定是最新的
+const NEWS_LIVE_HOME = {
+    domestic: 'https://finance.eastmoney.com/',
+    international: 'https://finance.sina.com.cn/7x24/'
 };
 
 function renderNews(type, category) {
@@ -623,7 +631,7 @@ function renderNews(type, category) {
 
     const dataArray = newsDatabase[type]?.[category] || [];
     if (dataArray.length === 0) {
-        list.innerHTML = '<li>暂无相关新闻</li>';
+        list.innerHTML = '<li class="news-empty">暂无相关新闻</li>';
         return;
     }
 
@@ -631,27 +639,119 @@ function renderNews(type, category) {
         const title  = typeof item === 'string' ? item  : (item.title  || '');
         const url    = typeof item === 'string' ? ''    : (item.url    || '');
         const source = typeof item === 'string' ? ''    : (item.source || '');
+        const ctime  = typeof item === 'string' ? ''    : (item.ctime  || '');
 
-        const safeTitle  = title.replace(/</g, '&lt;');
-        const sourceHtml = source ? `<span class="news-source">· ${source}</span>` : '';
+        const safeTitle  = escapeHtmlText(title);
+        const timeHtml   = ctime ? `<span class="news-time">${formatNewsTime(ctime)}</span>` : '';
+        const sourceHtml = source ? `<span class="news-source">· ${escapeHtmlText(source)}</span>` : '';
 
         if (url) {
             return `<li>
-                <a href="${url}" target="_blank" rel="noopener noreferrer">${safeTitle}</a>
+                ${timeHtml}<a href="${url}" target="_blank" rel="noopener noreferrer">${safeTitle}</a>
                 ${sourceHtml}
             </li>`;
         }
-        return `<li>${safeTitle}${sourceHtml}</li>`;
+        return `<li>${timeHtml}${safeTitle}${sourceHtml}</li>`;
     }).join('');
 }
+
+// 标题/来源转义（避免接口返回内容破坏 DOM）
+function escapeHtmlText(s) {
+    return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// 「2026-09-25 16:10:09」→ 今天显示「16:10」，非今天显示「09-25 16:10」
+function formatNewsTime(ctime) {
+    const m = String(ctime).match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    if (!m) return String(ctime).slice(0, 16);
+    const now = new Date();
+    const sameDay = (+m[1] === now.getFullYear() && +m[2] === (now.getMonth() + 1)
+                     && +m[3] === now.getDate());
+    return sameDay ? `${m[4]}:${m[5]}` : `${m[2]}-${m[3]} ${m[4]}:${m[5]}`;
+}
+
 // ================================
-// 14.5 实时新闻加载（失败保留静态数据）
+// 14.5 实时新闻加载（接口优先，失败回落静态兜底）
 // ================================
 let currentDomesticTab = 'economy';
 let currentInternationalTab = 'international-economy';
 
-// ★ 经济/金融领域关键词（与后端 /api/news 白名单同源），保证国内新闻只推经济相关
-const ECON_KW = /股市|股票|A股|基金|债券|期货|期权|央行|货币|利率|降准|降息|LPR|CPI|GDP|PPI|PMI|汇率|人民币|美元|美联储|银行|证券|券商|投资|融资|IPO|上市|财报|业绩|营收|净利|并购|重组|资本|经济|金融|财政|税务|税收|关税|贸易|进出口|出口|消费|零售|房地产|楼市|地产|创业板|科创板|北交所|港股|美股|中概|大宗商品|黄金|原油|石油|量化|公募|私募|保险|信托|外汇|证监会|交易所|上市公司|市值|分红/;
+// ★ 明显非财经噪声（旧后端可能返回，前端兜一层）
+const OFF_TOPIC_KW = /月饼|中秋|团圆|出行提示|客流|旅游|景区|天气|台风|暴雨|高考|招聘会|养老|养生|美食|体育|奥运|演唱会|电影|明星|选秀/;
+
+// 后端 categories 桶名（economy/policy/market）→ 前端 newsDatabase 选项卡键
+const NEWS_BUCKET_TO_TAB = {
+    domestic:      { economy: 'economy',               policy: 'policy',         market: 'market' },
+    international: { economy: 'international-economy', policy: 'global-policy',  market: 'financial-markets' }
+};
+
+// 噪声过滤：只剔明显非财经条目（后端已按来源分好，白名单会误杀真财经标题）
+function noiseFilter(arr) {
+    const items = (arr || []).filter(n => n && n.title);
+    if (!items.length) return items;
+    const picked = items.filter(n => !OFF_TOPIC_KW.test(n.title));
+    return picked.length ? picked : items;
+}
+
+// ★ 新后端：json.categories.{domestic|international}.{economy|policy|market}
+//   三个选项卡各用各的**互斥桶**（后端按标题关键词分好），切换选项卡内容真正不同
+function applyCategorized(json) {
+    const cats = json && json.categories;
+    if (!cats) return false;
+    let any = false;
+    for (const type of ['domestic', 'international']) {
+        const buckets = cats[type];
+        const tabMap = NEWS_BUCKET_TO_TAB[type];
+        let sideGot = false;
+        if (buckets) {
+            for (const bk of ['economy', 'policy', 'market']) {
+                const items = noiseFilter(buckets[bk]).slice(0, 6);
+                if (items.length) {
+                    newsDatabase[type][tabMap[bk]] = items;
+                    sideGot = true;
+                }
+            }
+        }
+        // 该侧分桶全空（或后端没给这一侧）→ 退回平铺数组，三栏同源
+        if (!sideGot) sideGot = applyFlat(type, json[type]);
+        any = any || sideGot;
+    }
+    return any;
+}
+
+// 旧后端兼容：只有平铺数组 → 三个选项卡同源（至少是当日实时数据）
+function applyFlat(type, arr) {
+    const items = noiseFilter(arr);
+    if (!items.length) return false;
+    const slice = items.slice(0, 6);
+    for (const tab of Object.values(NEWS_BUCKET_TO_TAB[type])) {
+        newsDatabase[type][tab] = slice;
+    }
+    return true;
+}
+
+// 在资讯栏标题旁标出「更新于 HH:MM」，让时效性肉眼可见
+function markNewsUpdated(ts) {
+    if (!ts) return;
+    // ★ 不能走 toISOString（会按 UTC 位移，东八区少 8 小时）——
+    //   直接用本地时间字段拼，才是用户看到的墙上时间
+    const d = new Date(ts * 1000);
+    const p2 = n => String(n).padStart(2, '0');
+    const hm = `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+    document.querySelectorAll('.news-column').forEach(col => {
+        const t = col.querySelector('.outside-title');
+        if (!t) return;
+        let tag = t.querySelector('.news-updated');
+        if (!tag) {
+            tag = document.createElement('span');
+            tag.className = 'news-updated';
+            t.appendChild(tag);
+        }
+        tag.textContent = '更新于 ' + hm;
+    });
+}
 
 async function loadNewsFromApi() {
     try {
@@ -659,21 +759,23 @@ async function loadNewsFromApi() {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
 
-        // 只在返回非空数组时才覆盖，否则保留静态
-        if (json.domestic && json.domestic.length > 0) {
-            // ★ 经济领域过滤 + 固定 3 条（后端 /api/news 已过滤，此处兼容未重启的旧后端）
-            const econ = json.domestic.filter(n => ECON_KW.test((n && n.title) || ''));
-            newsDatabase.domestic.economy = econ.slice(0, 3);
-        }
-        if (json.international && json.international.length > 0) {
-            newsDatabase.international['international-economy'] = json.international;
+        // ★ 优先用分桶数据（三选项卡内容各异）；旧后端只有平铺数组时三栏同源
+        let got = applyCategorized(json);
+        if (!got) {
+            got = applyFlat('domestic', json.domestic) ||
+                  applyFlat('international', json.international);
         }
 
-        renderNews('domestic', currentDomesticTab);
-        renderNews('international', currentInternationalTab);
-        console.log('✅ 实时新闻已加载');
+        if (got) {
+            renderNews('domestic', currentDomesticTab);
+            renderNews('international', currentInternationalTab);
+            markNewsUpdated(json.ts);
+            console.log('✅ 实时新闻已加载', json.source || '');
+        } else {
+            console.warn('实时新闻为空，保留静态兜底');
+        }
     } catch (e) {
-        // 静默失败，页面继续显示静态新闻
+        // 静默失败，页面继续显示静态兜底（不带年份的常青条目）
         console.warn('实时新闻获取失败，保留静态数据', e);
     }
 }
@@ -683,12 +785,17 @@ document.querySelectorAll('.news-tabs').forEach(tabsContainer => {
         tab.addEventListener('click', function() {
             tabsContainer.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
             this.classList.add('active');
+            if (type === 'domestic') currentDomesticTab = this.dataset.category;
+            else currentInternationalTab = this.dataset.category;
             renderNews(type, this.dataset.category);
         });
     });
 });
 renderNews('domestic', 'economy');
 renderNews('international', 'international-economy');
+// 异步拉实时新闻覆盖静态兜底；再定时刷新，长时间停留也能保持新鲜
+loadNewsFromApi();
+setInterval(loadNewsFromApi, 120000);
 
 // ===============================
 // 15. 职业发展
@@ -765,6 +872,8 @@ document.addEventListener('DOMContentLoaded', function() {
 //   cover      封面路径。写 '' 表示这本就是没有封面图，改用「编号 + 书名」占位。
 //              ⚠️ 2026-09-23 重排书架后改成**逐本显式指定**——否则封面路径跟着 id 走，
 //              一重排封面就整体错位。
+//              ✅ 2026-09-24 起 32 本全部有封面（原先缺封面的 4 本由
+//              scripts/fetch_book_covers.py 从豆瓣取真实封面补齐，见该脚本 COVERS 字典）。
 //   textbookId 对应 data/media/textbooks.json 里的 id；配了它，详情弹窗里才会
 //              出现「📖 阅读原文」按钮。
 // 省略 cover 时仍会按 assets/books/<两位 id>.png 自动补全（兜底，以后加新书可用）。
@@ -777,7 +886,7 @@ const BOOKS = [
 /* 01 */ { id: 1,  titleCn: '经济变迁的演化理论', titleEn: 'An Evolutionary Theory of Economic Change', author: 'Richard R. Nelson, Sidney G. Winter', tags: ['技术创新与经济增长', '英文原版 · PDF'], intro: '演化经济学的奠基之作，用惯例、搜寻、选择解释技术与产业如何变迁。', introEn: '', textbookId: 'nelson-winter-1982', cover: BOOK_COVER_DIR + 'tb-nelson-winter-1982.jpg' },
 /* 02 */ { id: 2,  titleCn: '黑箱之内：技术与经济学', titleEn: 'Inside the Black Box: Technology and Economics', author: 'Nathan Rosenberg', tags: ['技术创新与经济增长', '英文原版 · PDF'], intro: '把技术当作内生变量，讲清创新如何发生、为何不以最优方式发生。', introEn: '', textbookId: 'rosenberg-1982', cover: BOOK_COVER_DIR + 'tb-rosenberg-1982.jpg' },
 /* 03 */ { id: 3,  titleCn: '财富的杠杆：技术创造力与经济进步', titleEn: 'The Lever of Riches: Technological Creativity and Economic Progress', author: 'Joel Mokyr', tags: ['技术创新与经济增长', '英文原版 · EPUB'], intro: '跨越千年的技术史，回答为什么有的文明持续创新、有的停滞。', introEn: '', textbookId: 'mokyr-1990', cover: BOOK_COVER_DIR + 'tb-mokyr-1990.jpg' },
-/* 04 */ { id: 4,  titleCn: '雅典娜的礼物：知识经济的起源', titleEn: 'The Gifts of Athena: Historical Origins of the Knowledge Economy', author: 'Joel Mokyr', tags: ['技术创新与经济增长', '英文原版 · PDF'], intro: '提出「有用知识」与「工业启蒙」，解释知识存量如何转化为增长。', introEn: '', textbookId: 'mokyr-2002', cover: '' },
+/* 04 */ { id: 4,  titleCn: '雅典娜的礼物：知识经济的起源', titleEn: 'The Gifts of Athena: Historical Origins of the Knowledge Economy', author: 'Joel Mokyr', tags: ['技术创新与经济增长', '英文原版 · PDF'], intro: '提出「有用知识」与「工业启蒙」，解释知识存量如何转化为增长。', introEn: '', textbookId: 'mokyr-2002', cover: BOOK_COVER_DIR + 'tb-mokyr-2002.jpg' },
 /* 05 */ { id: 5, titleCn: '流动的文化', titleEn: 'Cultures in Motion', author: 'Daniel T. Rodgers, Bhavani Raman, Helmut Reimitz (eds.)', tags: ['技术创新与经济增长', '英文原版 · PDF'], intro: '从文化流动的视角看观念与制度如何在空间之间传播、杂交与变形。', introEn: '', textbookId: 'rodgers-2014', cover: BOOK_COVER_DIR + 'tb-rodgers-2014.jpg' },
 /* 06 */ { id: 6, titleCn: '技术革命与金融资本', titleEn: 'Technological Revolutions and Financial Capital: The Dynamics of Bubbles and Golden Ages', author: 'Carlota Perez', tags: ['技术创新与经济增长', '英文原版 · EPUB'], intro: '技术革命—金融泡沫—黄金时代的周期框架，理解产业与资本市场的共振。', introEn: '', textbookId: 'perez-2002', cover: BOOK_COVER_DIR + 'tb-perez-2002.jpg' },
 /* 07 */ { id: 7, titleCn: '增长经济学', titleEn: 'The Economics of Growth', author: 'Philippe Aghion, Peter Howitt', tags: ['技术创新与经济增长', '英文原版 · PDF'], intro: '把熊彼特式创新写进增长模型，系统讲清创新、竞争与增长的关系。', introEn: '', textbookId: 'aghion-howitt-2009', cover: BOOK_COVER_DIR + 'tb-aghion-howitt-2009.jpg' },
@@ -788,15 +897,15 @@ const BOOKS = [
 /* 12 */ { id: 12, titleCn: '权力与进步', titleEn: 'Power and Progress: Our Thousand-Year Struggle Over Technology and Prosperity', author: 'Daron Acemoglu, Simon Johnson', tags: ['技术创新与经济增长', '英文原版 · EPUB'], intro: '技术本身不保证共享繁荣，取决于权力结构与社会选择。', introEn: '', textbookId: 'acemoglu-2023', cover: BOOK_COVER_DIR + 'tb-acemoglu-2023.jpg' },
 /* 13 */ { id: 13, titleCn: '创造性破坏的力量', titleEn: 'The Power of Creative Destruction: Economic Upheaval and the Wealth of Nations', author: 'Philippe Aghion, Céline Antonin, Simon Bunel', tags: ['技术创新与经济增长', '英文原版 · EPUB'], intro: '用「创造性破坏」串起增长、不平等、竞争政策与社会流动。', introEn: '', textbookId: 'aghion-2021', cover: BOOK_COVER_DIR + 'tb-aghion-2021.jpg' },
 /* 14 */ { id: 14, titleCn: '把饼做大', titleEn: 'Grow the Pie: How Great Companies Deliver Both Purpose and Profit', author: 'Alex Edmans', tags: ['公司治理与战略', '英文原版 · PDF'], intro: '用实证回应「企业目的 vs 股东利润」之争：长期价值来自做大价值总量。', introEn: '', textbookId: 'edmans-2020', cover: BOOK_COVER_DIR + 'tb-edmans-2020.jpg' },
-/* 15 */ { id: 15, titleCn: '战略管理：利益相关者方法', titleEn: 'Strategic Management: A Stakeholder Approach', author: 'R. Edward Freeman', tags: ['公司治理与战略', '英文原版 · PDF'], intro: '利益相关者理论的源头，重构了「企业为谁而经营」的框架。', introEn: '', textbookId: 'freeman-1984', cover: '' },
+/* 15 */ { id: 15, titleCn: '战略管理：利益相关者方法', titleEn: 'Strategic Management: A Stakeholder Approach', author: 'R. Edward Freeman', tags: ['公司治理与战略', '英文原版 · PDF'], intro: '利益相关者理论的源头，重构了「企业为谁而经营」的框架。', introEn: '', textbookId: 'freeman-1984', cover: BOOK_COVER_DIR + 'tb-freeman-1984.jpg' },
 /* 16 */ { id: 16, titleCn: '应用兼并与收购', titleEn: 'Applied Mergers and Acquisitions', author: 'Robert F. Bruner', tags: ['并购重组', '英文原版 · PDF'], intro: '并购实务的系统教程：估值、交易结构、谈判、整合与失败教训。', introEn: '', textbookId: 'bruner-2004', cover: BOOK_COVER_DIR + 'tb-bruner-2004.jpg' },
 /* 17 */ { id: 17, titleCn: '兼并与收购及公司重组', titleEn: 'Mergers, Acquisitions, and Corporate Restructurings', author: 'Patrick A. Gaughan', tags: ['并购重组', '英文原版 · PDF'], intro: '并购与重组的全景教材：法律、监管、会计、估值与实证证据。', introEn: '', textbookId: 'gaughan-ma', cover: BOOK_COVER_DIR + 'tb-gaughan-ma.jpg' },
 /* 18 */ { id: 18, titleCn: '接管、重组与公司治理', titleEn: 'Takeovers, Restructuring, and Corporate Governance', author: 'J. Fred Weston, Mark L. Mitchell, J. Harold Mulherin', tags: ['并购重组', '英文原版 · PDF'], intro: '从公司治理视角讲接管与重组，是美国并购研究的经典参考。', introEn: '', textbookId: 'weston-takeovers', cover: BOOK_COVER_DIR + 'tb-weston-takeovers.jpg' },
-/* 19 */ { id: 19, titleCn: '兼并与收购及其他重组活动', titleEn: 'Mergers, Acquisitions, and Other Restructuring Activities', author: 'Donald M. DePamphilis', tags: ['并购重组', '英文原版 · PDF'], intro: '以流程为主线讲并购全生命周期，案例与实务工具最全的一本。', introEn: '', textbookId: 'depamphilis-ma', cover: '' },
+/* 19 */ { id: 19, titleCn: '兼并与收购及其他重组活动', titleEn: 'Mergers, Acquisitions, and Other Restructuring Activities', author: 'Donald M. DePamphilis', tags: ['并购重组', '英文原版 · PDF'], intro: '以流程为主线讲并购全生命周期，案例与实务工具最全的一本。', introEn: '', textbookId: 'depamphilis-ma', cover: BOOK_COVER_DIR + 'tb-depamphilis-ma.jpg' },
 /* 20 */ { id: 20, titleCn: '融资、并购与公司控制（第2版）', titleEn: '', author: '周春生', tags: ['并购重组', '中文版 · EPUB'], intro: '中文教材视角：融资决策、并购交易与公司控制权安排的中国实践。', introEn: '', textbookId: 'zhousheng-rongzi-binggou', cover: BOOK_COVER_DIR + 'tb-zhousheng-rongzi-binggou.jpg' },
 /* 21 */ { id: 21, titleCn: '有限理性模型：经济分析与公共政策', titleEn: 'Models of Bounded Rationality: Economic Analysis and Public Policy', author: 'Herbert A. Simon', tags: ['思想与决策基础', '英文原版 · PDF'], intro: '有限理性与满意化决策的论文集，行为经济学与组织理论的源头之一。', introEn: '', textbookId: 'simon-bounded-rationality', cover: BOOK_COVER_DIR + 'tb-simon-bounded-rationality.jpg' },
 /* 22 */ { id: 22, titleCn: '凯利资本增长投资准则：理论与实践', titleEn: 'The Kelly Capital Growth Investment Criterion: Theory and Practice', author: 'Leonard C. MacLean, Edward O. Thorp, William T. Ziemba (eds.)', tags: ['投资与资产管理', '英文原版 · EPUB'], intro: '把凯利公式从赌局推广到长期资产配置，讲清对数最优与下注比例的取舍。', introEn: '', textbookId: 'kelly-capital-growth', cover: BOOK_COVER_DIR + 'tb-kelly-capital-growth.jpg' },
-/* 23 */ { id: 23, titleCn: '资产定价中的机器学习', titleEn: 'Machine Learning in Asset Pricing', author: 'Stefan Nagel', tags: ['投资与资产管理', '英文原版 · PDF'], intro: '用机器学习方法做资产定价的实证入门：如何避免过拟合与「伪因子」。', introEn: '', textbookId: 'nagel-ml-asset-pricing', cover: '' },
+/* 23 */ { id: 23, titleCn: '资产定价中的机器学习', titleEn: 'Machine Learning in Asset Pricing', author: 'Stefan Nagel', tags: ['投资与资产管理', '英文原版 · PDF'], intro: '用机器学习方法做资产定价的实证入门：如何避免过拟合与「伪因子」。', introEn: '', textbookId: 'nagel-ml-asset-pricing', cover: BOOK_COVER_DIR + 'tb-nagel-ml-asset-pricing.jpg' },
 /* 24 */ { id: 24, titleCn: '面向资产管理者的机器学习', titleEn: 'Machine Learning for Asset Managers', author: 'Marcos M. López de Prado', tags: ['投资与资产管理', '英文原版 · PDF'], intro: '面向从业者的精简读本：特征提取、聚类、去噪与组合构建的实操方法。', introEn: '', textbookId: 'lopezdeprado-ml-asset-managers', cover: BOOK_COVER_DIR + 'tb-lopezdeprado-ml-asset-managers.jpg' },
 /* 25 */ { id: 25, titleCn: '第二次机器革命', titleEn: 'The Second Machine Age: Work, Progress, and Prosperity in a Time of Brilliant Technologies', author: 'Erik Brynjolfsson, Andrew McAfee', tags: ['技术创新与经济增长', '英文原版 · PDF'], intro: '英文原版（书架里另有一本法文译本）：数字化技术如何重塑生产率、就业与收入分配。', introEn: '', textbookId: 'second-machine-age-en', cover: BOOK_COVER_DIR + 'tb-second-machine-age-en.jpg' },
 /* 26 */ { id: 26, titleCn: '企业、契约与财务结构', titleEn: 'Firms, Contracts, and Financial Structure', author: 'Oliver Hart', tags: ['公司治理与战略', '英文原版 · PDF'], intro: '不完全契约与剩余控制权的经典专著，公司治理与资本结构理论的基石。', introEn: '', textbookId: 'hart-1995-firms', cover: BOOK_COVER_DIR + 'tb-hart-1995-firms.jpg' },
@@ -999,13 +1108,22 @@ function openBookDetail(id) {
     fallback.textContent = book.titleCn || ('第 ' + book.id + ' 本 · 待补充');
     if (book.cover) {
         cover.style.visibility = 'hidden';
-        cover.onload = function () { this.style.visibility = 'visible'; };
-        cover.onerror = function () { this.style.visibility = 'hidden'; };
+        // ★ 封面加载成功后必须把「垫底书名」收起来：它 position:absolute 铺满整个封面框、
+        //   且是给酒红底配的白字，压在封面图上会在深色图形处露出半截中文，看着像叠字乱码。
+        fallback.style.display = '';
+        cover.onload = function () { this.style.visibility = 'visible'; fallback.style.display = 'none'; };
+        cover.onerror = function () { this.style.visibility = 'hidden'; fallback.style.display = ''; };
         cover.src = book.cover;
+        // 同一本书反复打开时 src 没变（命中缓存），个别内核不再派发 load —— 补一次同步判断
+        if (cover.complete && cover.naturalWidth > 0) {
+            cover.style.visibility = 'visible';
+            fallback.style.display = 'none';
+        }
     } else {
         // 没有封面图：连 src 都不给，免得浏览器去请求空地址
         cover.removeAttribute('src');
         cover.style.visibility = 'hidden';
+        fallback.style.display = '';
     }
 
     document.getElementById('detailTitleCn').textContent = book.titleCn || ('第 ' + book.id + ' 本 · 待补充');
@@ -1118,6 +1236,8 @@ let _bgSim = null;
 let _bgSvgSel = null;
 let _bgRoot = null;
 let _bgInited = false;
+let _bgAutoFit = false;      // ★ 新增：布局过程中让视图自动跟随节点包围盒（自适应缩放）
+let _bgUserZoomed = false;   // ★ 新增：用户手动缩放过就不再自动改视图（尊重用户操作）
 
 // ---------- 1. 数据层：本地示例图谱（未命名） ----------
 function _bgSeededRandom(seed) {
@@ -1217,6 +1337,10 @@ function _bgEnsureSvg() {
             .on('zoom', (evt) => {
                 if (_bgRoot) _bgRoot.attr('transform', evt.transform);
             })
+            // ★ 新增：用户手动缩放/平移后，停止自动适配（程序化 transform 的 sourceEvent 为 null）
+            .on('start', (evt) => {
+                if (evt.sourceEvent) { _bgAutoFit = false; _bgUserZoomed = true; }
+            })
             // ★ 关键：拖节点时不触发缩放/平移
             .filter((evt) => {
                 if (evt.type === 'dblclick') return false;
@@ -1271,6 +1395,54 @@ function _bgResize() {
     }
 }
 
+// ---------- 3.1 视图自适应缩放（★ 新增 2026-09-24） ----------
+// 各书图谱的章层节点数差别很大（8 ~ 88），原来的视图固定 scale=1：
+//   节点多（v12 章层 88 个）会铺出面板、边缘标签被切；
+//   节点少但边密（intl_inv 13 点 65 边）力导又会缩成一小坨。
+// 这里统一按「节点包围盒（含下方标签）」把视图缩放到刚好装进面板。
+const BG_FIT_MIN  = 0.70;   // 最小缩放：再小标签就看不清了，剩下的靠用户自己拖
+const BG_FIT_MAX  = 1.35;   // 最大缩放：节点少时别放得太大
+const BG_FIT_PADX = 30;     // 左右留白（标签可能比圆点宽）
+const BG_FIT_PADY = 38;     // 上下留白（标签画在节点下方 dy = r + 14）
+
+function _bgFitTransform() {
+    if (!_bgSvgSel || !_bgZoomBehavior || !_bgSim) return null;
+    const nodes = _bgSim.nodes();
+    const { w, h } = _bgLastSize;
+    if (!nodes || !nodes.length || w < 2 || h < 2) return null;
+
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const d of nodes) {
+        if (!isFinite(d.x) || !isFinite(d.y)) continue;
+        const r = d.r || 9;
+        if (d.x - r     < x0) x0 = d.x - r;
+        if (d.x + r     > x1) x1 = d.x + r;
+        if (d.y - r     < y0) y0 = d.y - r;
+        if (d.y + r + 14 > y1) y1 = d.y + r + 14;   // 含节点下方那行标签
+    }
+    if (!isFinite(x0)) return null;
+
+    const bw = Math.max(1, x1 - x0);
+    const bh = Math.max(1, y1 - y0);
+    let k = Math.min((w - BG_FIT_PADX * 2) / bw, (h - BG_FIT_PADY * 2) / bh);
+    k = Math.max(BG_FIT_MIN, Math.min(BG_FIT_MAX, k));
+
+    const cx = (x0 + x1) / 2;
+    const cy = (y0 + y1) / 2;
+    // 先缩放 k，再把包围盒中心移到面板中心
+    return d3.zoomIdentity.translate(w / 2, h / 2).scale(k).translate(-cx, -cy);
+}
+
+function _bgApplyFit(smooth) {
+    const t = _bgFitTransform();
+    if (!t) return;
+    if (smooth) {
+        _bgSvgSel.transition().duration(450).call(_bgZoomBehavior.transform, t);
+    } else {
+        _bgSvgSel.call(_bgZoomBehavior.transform, t);
+    }
+}
+
 async function renderBookGraph(bookId) {
     if (!_bgEnsureSvg()) return;
 
@@ -1293,17 +1465,37 @@ async function renderBookGraph(bookId) {
 
     if (loadingEl) loadingEl.classList.remove('show');
     if (!data || !data.nodes) return;
+    // ★ 上面 await 期间可能已经关门/切书（clearBookGraph 会把 _bgRoot 置空），
+    //   此时再往下走会在 _bgRoot.select 上抛 TypeError —— 直接收工。
+    if (!_bgRoot) return;
 
     // 复制一份，避免污染源数据
     const nodes = data.nodes.map(n => ({ ...n }));
     const links = data.edges.map(e => ({ ...e }));
 
+    // ★ 力导参数（2026-09-24 用真浏览器对 7 张图谱的章层样本标定过，见《前端改动记录》：
+    //   原来写死 charge=-220 / distance=70 / strength=0.6，是按 ~10 个节点的图调的 ——
+    //   13 个节点 65 条边会被拉成一坨、88 个节点又会铺满整块面板。现在的目标：
+    //   在 888x340 的扁面板里，7 张图谱都能「节点全部入框 + 标签基本不叠」。）
+    const nCount  = nodes.length;
+    const density = links.length / Math.max(1, nCount);        // 平均每点连边数
+    const linkDist = density > 2 ? 110 : (density > 1 ? 90 : 70);
+    const linkStr  = density > 2 ? 0.25 : (density > 1 ? 0.4 : 0.6);
+    // 面板扁而宽：纵向收敛力给强一些，把点云压成横条，缩放后字号才不会太小
+    const squash  = nCount > 70 ? 2.4 : (nCount > 40 ? 2.0 : 1.7);
+    const boundX  = 0.05;
+
+    _bgAutoFit = true;          // 布局过程中视图自动跟着节点包围盒
+    _bgUserZoomed = false;
+
     _bgSim = d3.forceSimulation(nodes)
         .force('link',    d3.forceLink(links).id(d => d.id)
-                            .distance(l => l.weak ? 90 : 70)
-                            .strength(l => l.weak ? 0.15 : 0.6))
-        .force('charge',  d3.forceManyBody().strength(-220))
-        .force('collide', d3.forceCollide(d => d.r + 10))
+                            .distance(l => l.weak ? linkDist * 1.3 : linkDist)
+                            .strength(l => l.weak ? linkStr * 0.3 : linkStr))
+        .force('charge',  d3.forceManyBody().strength(-120))
+        .force('collide', d3.forceCollide(d => d.r + 8))
+        .force('x',       d3.forceX(0).strength(boundX))
+        .force('y',       d3.forceY(0).strength(boundX * squash))
         .force('center',  d3.forceCenter(0, 0));
 
     // ---- 连线 ----
@@ -1358,6 +1550,13 @@ async function renderBookGraph(bookId) {
             .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
             .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
         nodeMerged.attr('transform', d => `translate(${d.x},${d.y})`);
+        if (_bgAutoFit) _bgApplyFit(false);     // ★ 布局未冷却：视图实时跟随包围盒
+    });
+
+    // ★ 布局冷却后平滑停到「整张图刚好装进面板」（d3 在 alpha < alphaMin 时触发 end）
+    _bgSim.on('end', () => {
+        _bgAutoFit = false;
+        if (!_bgUserZoomed) _bgApplyFit(true);
     });
 }
 
@@ -1371,13 +1570,18 @@ function clearBookGraph() {
     _bgInited      = false;
     _bgZoomBehavior = null;
     _bgLastSize    = { w: 0, h: 0 };
+    _bgAutoFit     = false;   // ★ 复位自适应状态，下次打开重新算
+    _bgUserZoomed  = false;
     
 }
 
 // 窗口缩放时重算 SVG 尺寸（仅当详情页打开时）
 window.addEventListener('resize', () => {
     const mask = document.getElementById('bookDetailMask');
-    if (mask && mask.classList.contains('show')) _bgResize();
+    if (!mask || !mask.classList.contains('show')) return;
+    _bgResize();
+    // ★ 面板尺寸变了：没被用户手动缩放过就重新适配一次
+    if (!_bgUserZoomed && !_bgAutoFit) _bgApplyFit(false);
 });
 
 function closeBookDetail() {
@@ -1430,10 +1634,14 @@ function closeBookDetail() {
 //   tags      关键词（红色小标签）
 //   pdf       PDF 路径（相对根目录）
 //
-// ★ PDF 命名约定：
-//     按 assets/papers/{期刊}-{序号}.pdf 命名，全部 13 篇已放入（2026-09-15）
-//     例：jf-01.pdf、jfe-03.pdf、rfs-04.pdf
-//     rfs 共 5 篇；文件不存在时，点击会自动提示"待补充"，不会报错
+// ★ PDF 命名约定（2026-09-25 更新）：
+//     data/media/papers/ 下的文件名必须与本清单 pdf 字段的最后一段完全一致
+//     （前端按 assets/papers/<文件名> 请求，由后端 backend/controller/media.py
+//      的 MEDIA_MOUNTS 映射到 data/media/papers/）。源文件同时留在根目录 三大期刊论文/。
+//     现用「作者_年份_标题关键词_期刊缩写.pdf」自述式命名，看到文件名就知道是哪篇。
+//     ★ 本清单**只收录 JF / JFE / RFS 三大刊的正刊论文**（2026-09-25 起清理了全部非三大刊条目：
+//       尼日利亚 JOFIGSS、印度 IJISS、NBER / 各类工作论文都已移出，备份见 galaxy_probe/backup_papers_2026-09-25）。
+//     文件不存在时，点击会自动提示"待补充"，不会报错
 // ===============================
 
 const JOURNALS = {
@@ -1447,42 +1655,56 @@ const JOURNALS = {
         desc: '金融学历史最悠久、影响力最广的顶级期刊之一，由美国金融学会主办。' +
               '覆盖资产定价、公司金融、金融市场微观结构、行为金融等全部核心方向，' +
               '是金融学界公认的三大顶刊之一。',
+        // ★ 均不再写 source 字段：本清单只收三大刊正刊论文，
+        //   渲染时 p.source 为空会自动回退显示所属期刊名（见 renderJournal）
         papers: [
             {
-                title: 'Interest Rates and Return on Equity of Deposit Money Banks in Nigeria (1990–2024)',
-                authors: 'Ekujereonye, B., Ndugbu, M. O., & Otiwu, K. C.',
-                source: 'Journal of Finance, Governance and Strategic Studies',
-                year: 2026, volume: '9', issue: '1', pages: '',
+                title: 'Putting the Price in Asset Pricing',
+                authors: 'Cho, T., & Polk, C.',
+                year: 2024, volume: '79', issue: '6', pages: '3943–3984',
                 cited: 0,
-                tags: ['利率', '银行盈利', '尼日利亚'],
-                pdf: 'assets/papers/jf-01.pdf'
+                tags: ['资产定价', '异常价格', '现值恒等式'],
+                pdf: 'assets/papers/Cho_Polk_2024_Putting_the_Price_in_Asset_Pricing_JF.pdf'
             },
             {
-                title: 'An Empirical Study on Implementation of AI & ML in Stock Market Prediction',
-                authors: 'Venkatarathnam, N., & Goranta, L. R.',
-                source: 'Indian Journal of Information Sources and Services',
-                year: 2024, volume: '14', issue: '4', pages: '165–174',
+                title: 'The Virtue of Complexity in Return Prediction',
+                authors: 'Kelly, B., Malamud, S., & Zhou, K.',
+                year: 2024, volume: '79', issue: '1', pages: '459–503',
                 cited: 0,
-                tags: ['人工智能', '机器学习', '股票预测'],
-                pdf: 'assets/papers/jf-02.pdf'
+                tags: ['机器学习', '收益预测', '模型复杂性'],
+                pdf: 'assets/papers/Kelly_Malamud_Zhou_2024_Virtue_of_Complexity_JF.pdf'
+            },
+            {
+                title: 'Integrating Factor Models',
+                authors: 'Avramov, D., Cheng, S., Metzker, L., & Voigt, S.',
+                year: 2023, volume: '78', issue: '3', pages: '1593–1646',
+                cited: 0,
+                tags: ['因子模型', '模型不确定性', '贝叶斯整合'],
+                pdf: 'assets/papers/Avramov_etal_2023_Integrating_Factor_Models_JF.pdf'
+            },
+            {
+                title: 'Is There a Replication Crisis in Finance?',
+                authors: 'Jensen, T. I., Kelly, B. T., & Pedersen, L. H.',
+                year: 2023, volume: '78', issue: '5', pages: '2465–2518',
+                cited: 0,
+                tags: ['因子动物园', '可复制性', '贝叶斯方法'],
+                pdf: 'assets/papers/Jensen_Kelly_Pedersen_2023_Replication_Crisis_JF.pdf'
+            },
+            {
+                title: '(Re-)Imag(in)ing Price Trends',
+                authors: 'Jiang, J., Kelly, B., & Xiu, D.',
+                year: 2023, volume: '78', issue: '6', pages: '3193–3249',
+                cited: 0,
+                tags: ['机器学习', '图像识别', '价格趋势'],
+                pdf: 'assets/papers/Jiang_Kelly_Xiu_2023_ReImagining_Price_Trends_JF.pdf'
             },
             {
                 title: 'Presidential Address: Corporate Finance and Reality',
                 authors: 'Graham, J. R.',
-                source: 'The Journal of Finance',
-                year: 2022, volume: '', issue: '', pages: '',
+                year: 2022, volume: '77', issue: '4', pages: '1975–2049',
                 cited: 0,
                 tags: ['公司金融', '资本配置', '实地调研'],
-                pdf: 'assets/papers/jf-03.pdf'
-            },
-            {
-                title: 'From Prediction to Decision: AI-Augmented Risk Systems and Capital Allocation in Regulated Financial Institutions',
-                authors: 'Shivakumar, S.',
-                source: 'Working Paper (BridgeYield)',
-                year: '', volume: '', issue: '', pages: '',
-                cited: 0,
-                tags: ['AI 风控', '资本配置', '合规'],
-                pdf: 'assets/papers/jf-04.pdf'
+                pdf: 'assets/papers/Graham_2022_Presidential_Address_Corporate_Finance_and_Reality_JF.pdf'
             }
         ]
     },
@@ -1498,40 +1720,44 @@ const JOURNALS = {
               '多首发于此。',
         papers: [
             {
-                title: 'Dual Peer Effects and Cross-Stock Predictability',
-                authors: 'Avramov, D., Ge, S., Li, S., & Linton, O.',
-                source: 'Working Paper (Jan 2026)',
-                year: 2026, volume: '', issue: '', pages: '',
+                title: 'Ripples into Waves: Trade Networks, Economic Activity, and Asset Prices',
+                authors: 'Chang, J. (Jinfan), Du, H., Lou, D., & Polk, C.',
+                year: 2022, volume: '145', issue: '1', pages: '217–238',
                 cited: 0,
-                tags: ['同行效应', '横截面预测'],
-                pdf: 'assets/papers/jfe-01.pdf'
+                tags: ['贸易网络', '主权CDS', '收益可预测性'],
+                pdf: 'assets/papers/Chang_Du_Lou_Polk_2022_Ripples_into_Waves_JFE.pdf'
             },
             {
-                title: 'Agency Cost of Free Cash Flow, Capital Allocation, and Payouts',
-                authors: 'DeAngelo, H., Kahle, K., & Skinner, D. J.',
-                source: 'Working Paper (May 2025)',
-                year: 2025, volume: '', issue: '', pages: '',
+                title: 'Trading and Arbitrage in Cryptocurrency Markets',
+                authors: 'Makarov, I., & Schoar, A.',
+                year: 2020, volume: '135', issue: '2', pages: '293–319',
                 cited: 0,
-                tags: ['代理成本', '自由现金流', '股利政策'],
-                pdf: 'assets/papers/jfe-02.pdf'
+                tags: ['加密货币', '套利', '市场分割'],
+                pdf: 'assets/papers/Makarov_Schoar_2020_Trading_Arbitrage_Cryptocurrency_JFE.pdf'
             },
             {
-                title: 'Policy Uncertainty Reduces Green Innovation',
-                authors: 'Wang, M., Wurgler, J., & Zhang, H.',
-                source: 'Working Paper (Oct 2025)',
-                year: 2025, volume: '', issue: '', pages: '',
+                title: 'Momentum Crashes',
+                authors: 'Daniel, K., & Moskowitz, T. J.',
+                year: 2016, volume: '122', issue: '', pages: '221–247',
                 cited: 0,
-                tags: ['政策不确定性', '绿色创新'],
-                pdf: 'assets/papers/jfe-03.pdf'
+                tags: ['动量崩溃', '市场异象', '恐慌状态'],
+                pdf: 'assets/papers/Daniel_Moskowitz_2016_Momentum_Crashes_JFE.pdf'
             },
             {
-                title: 'The Invention of Corporate Governance',
-                authors: 'Ma, Y., & Shleifer, A.',
-                source: 'NBER Working Paper 33710',
-                year: 2025, volume: '', issue: '', pages: '',
+                title: 'Betting Against Beta',
+                authors: 'Frazzini, A., & Pedersen, L. H.',
+                year: 2014, volume: '111', issue: '1', pages: '1–25',
                 cited: 0,
-                tags: ['公司治理', '金融史'],
-                pdf: 'assets/papers/jfe-04.pdf'
+                tags: ['BAB', '杠杆约束', 'beta异象'],
+                pdf: 'assets/papers/Frazzini_Pedersen_2014_Betting_Against_Beta_JFE.pdf'
+            },
+            {
+                title: 'Time Series Momentum',
+                authors: 'Moskowitz, T. J., Ooi, Y. H., & Pedersen, L. H.',
+                year: 2012, volume: '104', issue: '2', pages: '228–250',
+                cited: 0,
+                tags: ['时序动量', '趋势跟踪', '期货'],
+                pdf: 'assets/papers/Moskowitz_Ooi_Pedersen_2012_Time_Series_Momentum_JFE.pdf'
             }
         ]
     },
@@ -1547,49 +1773,44 @@ const JOURNALS = {
               '方向持续产出高影响力成果。',
         papers: [
             {
-                title: 'Long Rates, Life Insurers, and Credit Spreads',
-                authors: 'Li, Z.',
-                source: 'Working Paper (Aug 2026)',
-                year: 2026, volume: '', issue: '', pages: '',
+                title: 'Scale or Yield? A Present-Value Identity',
+                authors: 'Cho, T., Kremens, L., Lee, D., & Polk, C.',
+                year: 2024, volume: '37', issue: '3', pages: '950–988',
                 cited: 0,
-                tags: ['长期利率', '信用利差', '保险公司'],
-                pdf: 'assets/papers/rfs-01.pdf'
+                tags: ['现值恒等式', '股息率', '收益率分解'],
+                pdf: 'assets/papers/Cho_Kremens_Lee_Polk_2024_Scale_or_Yield_RFS.pdf'
             },
             {
-                title: 'Beliefs and Portfolios: Causal Evidence',
-                authors: 'Beutel, J., & Weber, M.',
-                source: 'NBER Working Paper 34489',
-                year: 2025, volume: '', issue: '', pages: '',
+                title: 'Factor Momentum',
+                authors: 'Arnott, R. D., Kalesnik, V., & Linnainmaa, J. T.',
+                year: 2023, volume: '36', issue: '8', pages: '3034–3070',
                 cited: 0,
-                tags: ['信念', '资产组合'],
-                pdf: 'assets/papers/rfs-02.pdf'
+                tags: ['因子动量', '横截面动量', '行业动量'],
+                pdf: 'assets/papers/Arnott_Kalesnik_Linnainmaa_2023_Factor_Momentum_RFS.pdf'
             },
             {
-                title: 'Government Intervention in the Financial Market',
-                authors: 'Wang, J.',
-                source: 'NBER Working Paper 33827',
-                year: 2025, volume: '', issue: '', pages: '',
+                title: 'Man vs. Machine Learning: The Term Structure of Earnings Expectations and Conditional Biases',
+                authors: 'van Binsbergen, J. H., Han, X., & Lopez-Lira, A.',
+                year: 2023, volume: '36', issue: '6', pages: '2361–2396',
                 cited: 0,
-                tags: ['政府干预', '金融市场'],
-                pdf: 'assets/papers/rfs-03.pdf'
+                tags: ['机器学习', '盈利预期', '分析师偏差'],
+                pdf: 'assets/papers/vanBinsbergen_Han_LopezLira_2023_Man_versus_Machine_Learning_RFS.pdf'
             },
             {
-                title: 'In Safe Hands: The Financial and Real Impact of Investor Composition Over the Credit Cycle',
-                authors: 'Coppola, A.',
-                source: 'Working Paper (Jun 2024)',
-                year: 2024, volume: '', issue: '', pages: '',
+                title: 'Comomentum: Inferring Arbitrage Activity from Return Correlations',
+                authors: 'Lou, D., & Polk, C.',
+                year: 2022, volume: '35', issue: '7', pages: '3272–3302',
                 cited: 0,
-                tags: ['投资者结构', '信用周期', '债券'],
-                pdf: 'assets/papers/rfs-04.pdf'
+                tags: ['套利活动', '动量', '拥挤交易'],
+                pdf: 'assets/papers/Lou_Polk_2022_Comomentum_RFS.pdf'
             },
             {
-                title: 'Effects of Credit Expansions on Stock Market Booms and Busts',
-                authors: 'Hansman, C., Hong, H., Jiang, W., Liu, Y.-J., & Meng, J.-J.',
-                source: 'NBER Working Paper 24586',
-                year: 2018, volume: '', issue: '', pages: '',
+                title: 'A Flow-Based Explanation for Return Predictability',
+                authors: 'Lou, D.',
+                year: 2012, volume: '25', issue: '12', pages: '3457–3489',
                 cited: 0,
-                tags: ['信贷扩张', '股市泡沫'],
-                pdf: 'assets/papers/rfs-05.pdf'
+                tags: ['资金流', '价格压力', '收益可预测性'],
+                pdf: 'assets/papers/Lou_2012_Flow_Based_Explanation_Return_Predictability_RFS.pdf'
             }
         ]
     }

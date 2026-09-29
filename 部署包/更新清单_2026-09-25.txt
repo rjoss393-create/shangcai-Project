@@ -1,0 +1,179 @@
+部署更新包_2026-09-25.zip  ·  更新清单.txt
+==============================================================================
+基线：版本库提交 95cda5b（= 09-24 交付后的状态；09-23 / 09-24 两个包的覆盖结果已含在其中）；本次 = 该状态 → 当前工作区（2026-09-25 的全部改动：前端交付包合并 + 论文区整理 + 四门课程图谱 + 新闻双源改造 + KaTeX 本地化 + 行情提速）
+生成时间：2026-09-25 21:23:53
+
+用法：解压后整体覆盖到服务器项目根目录，保持目录结构（不要把文件挑出来手拷）。⚠️ 覆盖前先删 backend/cache/v12_all-MiniLM-L6-v2/（v12 图谱数据换了），并删掉 data/media/papers/ 下 13 个旧命名的 PDF（jf-01..04 / jfe-01..04 / rfs-01..05），详见 更新说明.md 第 0 节与第 3 节。
+
+【替换】 15 个
+------------------------------------------------------------------------------
+  backend/controller/graph_ids.py
+      体积 2,594 字节  SHA256 bb095daa53a29bbb04b88c0535386189804691669da5144d625975f67bc4c507
+  backend/controller/media.py
+      体积 42,580 字节  SHA256 7194ff69d2f8ef94446e41a3f18f2f1f5f2b0d9716a977c6b4d228984656256a
+  backend/controller/router.py
+      体积 5,309 字节  SHA256 c14b24ef0218367016748e2cf64c59544727c0237575a25b36ef0921db02c902
+  backend/service/data_service.py
+      体积 8,877 字节  SHA256 d1362b7e11bbd9b7ac3c96796b860b486e0a24cc258cc53538853326b1573396
+  backend/tests/test_data_service.py
+      体积 5,704 字节  SHA256 ed9d32938993c4d0984a58a094c54b6f5fe32698d41b4a2f53ab4cd434055e32
+  backend/tests/test_media_api.py
+      体积 26,058 字节  SHA256 3530b9e6c61243668294cb5479ad7fc9e122aa3ff6c8cbd0d773438e13bc7356
+  backend/tests/test_router.py
+      体积 6,423 字节  SHA256 1475d78bfd9e8f308964958ce5df16a2d54c5322f19e8848a7cda5215b5f5bbc
+  data/layered/v12_layered.json
+      体积 27,266,890 字节  SHA256 02df85d3859ed6bebc9ccd8e96984feaf05b3b36003bd2beb0b8085931bf6e5b
+  main.py
+      体积 8,805 字节  SHA256 8c802b8592184365543ae12fe082cf5b29727cda73fd06f3d8416b9a9b822238
+  前端/SUFE-Knowledge-Galaxy/css/course-galaxy.css
+      体积 19,311 字节  SHA256 7a70f90a54bcaccdc7a71602d2d3ef50764ca4f2222b0aca36d72b7b82ea6e18
+  前端/SUFE-Knowledge-Galaxy/css/knowledge-galaxy.css
+      体积 30,136 字节  SHA256 baf85c02de4f3109308ad1f8eee0b3bf88302f70856ab8b191a41f19b2ccca99
+  前端/SUFE-Knowledge-Galaxy/css/style.css
+      体积 126,128 字节  SHA256 bf9a01bb32b5b32294da5e9ee34dd3f5b77e8a194cc81af7fb2b2d2225489367
+  前端/SUFE-Knowledge-Galaxy/index.html
+      体积 44,899 字节  SHA256 97bf71362a5087a5386131ce996fa03b4281d7da62424c4931eb43239810a8dd
+  前端/SUFE-Knowledge-Galaxy/js/knowledge-galaxy.js
+      体积 143,589 字节  SHA256 7553cfac97d7feb1e1fc48b6410e3dab24021f5c657b9dd86e566d793f63a008
+  前端/SUFE-Knowledge-Galaxy/js/main.js
+      体积 125,067 字节  SHA256 9e217325e1ac1bd618c2fd6f999c40e35aede4f9720af82d02640eb6b4a5856b
+
+【替换（可选）】 3 个
+------------------------------------------------------------------------------
+  scripts/import_v12_galaxy.py
+      体积 8,116 字节  SHA256 a2323e0916988538eeecb3b71ed7ab150c01cafe51482defc19563d1a21b65c8
+  scripts/import_v6_galaxy.py
+      体积 8,178 字节  SHA256 7c7a4110ef3317c8c98354972dc4ac58bb16d2ab291c6dbf91c3829be6c0f250
+  文档/记录/前端改动记录.md
+      体积 146,813 字节  SHA256 abbcab256425b99b0850c62e0f0ace72ac5ce827183751681f8d92c9a23e79ff
+
+【新增】 47 个
+------------------------------------------------------------------------------
+  data/media/books/tb-depamphilis-ma.jpg
+      体积 42,130 字节  SHA256 b10b313fc2abc8b291ce479e7d05fb715c2b11a4c8f0dc5a54f59ffe1f03cb30
+  data/media/books/tb-freeman-1984.jpg
+      体积 29,668 字节  SHA256 1eeffe9d2bf5029588bc97d0a4257f8dc83762a4790ba07fc193ff20fe9fb675
+  data/media/books/tb-mokyr-2002.jpg
+      体积 53,366 字节  SHA256 dd08b53bcd5ff2d7dcd21b82eed0a011b98ff914c0c8798af4e61b721eba4ff3
+  data/media/books/tb-nagel-ml-asset-pricing.jpg
+      体积 31,317 字节  SHA256 666d034f24d2c959f12e6f64dea63f7fae1635e22afc68a8abcce04ade630456
+  data/media/graphs/course_graph_esg_practice.json
+      体积 870,145 字节  SHA256 908eccc83bb754bae1618fe0e9f3a844e04975355f672788557fd180ef6224ec
+  data/media/graphs/course_graph_esg_theory.json
+      体积 899,864 字节  SHA256 58503f577c85062a11f153760e10f5411fe72537b209c814219c794918c44cf0
+  data/media/graphs/course_graph_python.json
+      体积 1,649,738 字节  SHA256 1b9f03d87ff57eafff3ebf01a908b915c63dcbd74115db538c799e0ce3a6aa3b
+  data/media/graphs/course_graph_xi_economic_thought.json
+      体积 180,305 字节  SHA256 5c3ed8e8c859312ccf4e1508fb0c7b96ff9f81e0c3931b2396e033c4162b1296
+  data/media/papers/Arnott_Kalesnik_Linnainmaa_2023_Factor_Momentum_RFS.pdf
+      体积 1,062,658 字节  SHA256 be4dd00e9556c2a6f269d10d6dd5de8bd14e4324f7cfd09f5785ffb133015dae
+  data/media/papers/Avramov_etal_2023_Integrating_Factor_Models_JF.pdf
+      体积 2,396,828 字节  SHA256 24681bcd35f41d1486bd1d3e47bafd2031bf18df81d5e4346c5a3f9ef905bcb1
+  data/media/papers/Chang_Du_Lou_Polk_2022_Ripples_into_Waves_JFE.pdf
+      体积 2,093,771 字节  SHA256 20c87586062065997b0c3c6f18b9009c4167248e89d4886299de4d44dd8a8ec6
+  data/media/papers/Cho_Kremens_Lee_Polk_2024_Scale_or_Yield_RFS.pdf
+      体积 743,413 字节  SHA256 e33f85d9b46691bd583d978997ac9a88504e15a4b56a096ce7b9941f8abdb8b3
+  data/media/papers/Cho_Polk_2024_Putting_the_Price_in_Asset_Pricing_JF.pdf
+      体积 2,561,394 字节  SHA256 800b6270a7dee9b83bdd07bf3f0edbfb3b9ca7c60a98d80f9765738ab661c470
+  data/media/papers/Daniel_Moskowitz_2016_Momentum_Crashes_JFE.pdf
+      体积 3,402,992 字节  SHA256 e262c26de63add1e9eadf70a3c440157f572f64e1f75a2948f7426f84aa60075
+  data/media/papers/Frazzini_Pedersen_2014_Betting_Against_Beta_JFE.pdf
+      体积 1,390,879 字节  SHA256 9b46e20ee641514bc991efca32599d720285fc569f38019631f0f6e870cdd30e
+  data/media/papers/Graham_2022_Presidential_Address_Corporate_Finance_and_Reality_JF.pdf
+      体积 3,995,483 字节  SHA256 6d042534f3e11dd715ad99cbdb1a43ab6fd0f4235932a8e9ab466aba27cacbd0
+  data/media/papers/Jensen_Kelly_Pedersen_2023_Replication_Crisis_JF.pdf
+      体积 1,937,638 字节  SHA256 8607f45e3a31480d481725ec4328bb60259735cbf94343ddb788070586d18a46
+  data/media/papers/Jiang_Kelly_Xiu_2023_ReImagining_Price_Trends_JF.pdf
+      体积 1,931,469 字节  SHA256 534c580c875e9266b6c2e76b83f5877c311bf0a0b793e9039111dc1c4fa73f5f
+  data/media/papers/Kelly_Malamud_Zhou_2024_Virtue_of_Complexity_JF.pdf
+      体积 1,984,449 字节  SHA256 19e8483df1e8bee731e5d19f23a9de25a01dea94a7e7a24b3bf52759cf571f91
+  data/media/papers/Lou_2012_Flow_Based_Explanation_Return_Predictability_RFS.pdf
+      体积 623,880 字节  SHA256 0aef6a0c17847936f8a74237effc759d1f72b17a38f877d147abbdebde66aa8b
+  data/media/papers/Lou_Polk_2022_Comomentum_RFS.pdf
+      体积 381,346 字节  SHA256 4df2138bfffac01e8c4cc07dfb60da254a104e9ffb25d571142d6732905076fd
+  data/media/papers/Makarov_Schoar_2020_Trading_Arbitrage_Cryptocurrency_JFE.pdf
+      体积 1,299,766 字节  SHA256 c697e236f50b01724174e6ad2235222f323dbc243302e88a8fac81092a491c8a
+  data/media/papers/Moskowitz_Ooi_Pedersen_2012_Time_Series_Momentum_JFE.pdf
+      体积 976,459 字节  SHA256 7682f8e97eb4b77591dc85e36731ff51ed031970cdde81678108734db9478379
+  data/media/papers/vanBinsbergen_Han_LopezLira_2023_Man_versus_Machine_Learning_RFS.pdf
+      体积 910,152 字节  SHA256 0b89a2723319765edca6fdbec9f7d64343f9f2d10bf2b705f1ee1f1b722e509c
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_AMS-Regular.woff2
+      体积 28,076 字节  SHA256 0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Caligraphic-Bold.woff2
+      体积 6,912 字节  SHA256 de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Caligraphic-Regular.woff2
+      体积 6,908 字节  SHA256 5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Fraktur-Bold.woff2
+      体积 11,348 字节  SHA256 74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Fraktur-Regular.woff2
+      体积 11,316 字节  SHA256 51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Main-Bold.woff2
+      体积 25,324 字节  SHA256 0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Main-BoldItalic.woff2
+      体积 16,780 字节  SHA256 99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Main-Italic.woff2
+      体积 16,988 字节  SHA256 97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Main-Regular.woff2
+      体积 26,272 字节  SHA256 c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Math-BoldItalic.woff2
+      体积 16,400 字节  SHA256 dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Math-Italic.woff2
+      体积 16,440 字节  SHA256 7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_SansSerif-Bold.woff2
+      体积 12,216 字节  SHA256 e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_SansSerif-Italic.woff2
+      体积 12,028 字节  SHA256 00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_SansSerif-Regular.woff2
+      体积 10,344 字节  SHA256 68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Script-Regular.woff2
+      体积 9,644 字节  SHA256 036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Size1-Regular.woff2
+      体积 5,468 字节  SHA256 6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Size2-Regular.woff2
+      体积 5,208 字节  SHA256 d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Size3-Regular.woff2
+      体积 3,624 字节  SHA256 73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Size4-Regular.woff2
+      体积 4,928 字节  SHA256 a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0
+  前端/SUFE-Knowledge-Galaxy/css/fonts/KaTeX_Typewriter-Regular.woff2
+      体积 13,568 字节  SHA256 71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b
+  前端/SUFE-Knowledge-Galaxy/css/katex.min.css
+      体积 23,335 字节  SHA256 717bc9ae7853b61f0f76455dddf0ecd4f527a783f42de2ac24684899c1c46258
+  前端/SUFE-Knowledge-Galaxy/js/katex.min.js
+      体积 275,414 字节  SHA256 e6bfe5deebd4c7ccd272055bab63bd3ab2c73b907b6e6a22d352740a81381fd4
+  前端/SUFE-Knowledge-Galaxy/js/kg-formula.js
+      体积 17,738 字节  SHA256 4ad0343065946e2a863a261b5dd85d94dc6359bfbd9b593ecaead072f95f8005
+
+【新增（可选）】 1 个
+------------------------------------------------------------------------------
+  scripts/fetch_book_covers.py
+      体积 5,165 字节  SHA256 ab4ea6b05a60f176800ec16068098bcd7c3c98f3e446cee2aff4d557c0e3b282
+
+【说明】 1 个
+------------------------------------------------------------------------------
+  更新说明.md
+      体积 36,137 字节  SHA256 72b323b4034689bd798367d5860f82063df68aebc8fc450959c2813cfc831a3a
+
+==============================================================================
+==============================================================================
+包内不含（都不需要更新、不用重传）：
+  data/media/textbooks/（32 个 / 494 MiB，09-23 已交付，本次未改动）
+  data/media/videos/（约 4.8 GB，09-22 已在服务器上，本次未改动）
+  data/media/books/01–35.png、tb-*.jpg 里未列出的 28 张（均未改动）
+  data/media/comics/（09-24 已交付，本次未改动）
+  data/layered/ 其余 6 个图谱（ma/corp_fin/intl_inv/invest/econ/v6 均未改动）
+  .git/ .workbuddy/ 书/ 知识点小漫画/ 数据/ newcssSUFE-Knowledge-Galaxy/ 三大期刊论文/
+  backend/cache/（运行期缓存，且本次必须清掉 v12 那一份）
+  根目录散件：requirements.txt 测试环境说明.md controller.txt 启动网页.bat
+
+★ 包只管「新增 / 替换」，不会删除服务器上的文件。以下 13 个文件需要手工删掉：
+  data/media/papers/jf-0{1,2,3,4}.pdf  jfe-0{1,2,3,4}.pdf  rfs-0{1,2,3,4,5}.pdf
+  （它们不是 JF/JFE/RFS 三大刊；删掉只是清理，不影响功能，见更新说明.md 第 6 节）
+
+更新后自检：
+  curl -s http://127.0.0.1:8000/health            # → {"status":"ok","agent":true}
+  curl -s http://127.0.0.1:8000/api/kline?secid=sh000001 | grep -o '"klines"' | head -1
+  curl -s -X POST http://127.0.0.1:8000/api/graph/load -H 'Content-Type: application/json' -d '{"graph_id":"v12"}' | grep -o '"nodes":\[[^]]*\]' | head -c 40
+  curl -s -o /dev/null -w '%{http_code} %{size_download}\n' http://127.0.0.1:8000/js/katex.min.js   # → 200 275414
+  ls data/media/papers/ | wc -l                  # → 16（先手工删掉 13 个旧命名 PDF）
+  cd backend && python -m pytest -q               # → 156 passed
