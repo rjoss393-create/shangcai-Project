@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>演示入口 · 跳转中…</title>
+<!-- 8000 后端（真实账号系统）的演示入口：预置 demo 账号的会话后进入知识星系。
+     demo 账号：demo / demo123（后端重启后 token 会失效，重新登录即可）。 -->
+</head>
+<body>
+<p style="font-family:sans-serif;padding:2em">正在进入演示模式…</p>
+<script>
+(function () {
+    var TOKEN = 'nCCzRA4eHlYfPQFlV3Irpcy4HNKAA6WUV2zEdqzIPlc';
+    var USER = {"id":"demo","username":"demo","nickname":"演示账号","role":"user","status":"active"};
+    localStorage.setItem('sufe_auth_token', TOKEN);
+    localStorage.setItem('sufe_auth_user', JSON.stringify(USER));
+    location.replace('index.html#paper');
+})();
+</script>
+</body>
+</html>

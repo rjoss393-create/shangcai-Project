@@ -1,0 +1,592 @@
+{
+  "graph_id": "v12tpl",
+  "title": "知识星系数据模板（最小可运行样例）",
+  "schema": "layered-knowledge-graph",
+  "version": "1.0",
+  "source": [],
+  "nodes": [
+    {
+      "id": "kp_domain_001",
+      "label": "宏观金融",
+      "name": "宏观金融",
+      "type": "domain",
+      "level": "domain",
+      "layer": "domain",
+      "domain": "宏观金融",
+      "page": null,
+      "media": null,
+      "parents": []
+    },
+    {
+      "id": "kp_domain_002",
+      "label": "微观金融",
+      "name": "微观金融",
+      "type": "domain",
+      "level": "domain",
+      "layer": "domain",
+      "domain": "微观金融",
+      "page": null,
+      "media": null,
+      "parents": []
+    },
+    {
+      "id": "kp_macro_001",
+      "label": "金融学",
+      "name": "金融学",
+      "type": "macro",
+      "level": "macro",
+      "layer": "macro",
+      "parent_id": "kp_domain_001",
+      "parents": [
+        "kp_domain_001"
+      ],
+      "domain": "宏观金融",
+      "source_origin": "original",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_macro_002",
+      "label": "公司金融",
+      "name": "公司金融",
+      "type": "macro",
+      "level": "macro",
+      "layer": "macro",
+      "parent_id": "kp_domain_002",
+      "parents": [
+        "kp_domain_002"
+      ],
+      "domain": "微观金融",
+      "source_origin": "original",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_meso_001",
+      "label": "货币与信用",
+      "name": "货币与信用",
+      "type": "meso",
+      "level": "meso",
+      "layer": "meso",
+      "parent_id": "kp_macro_001",
+      "parents": [
+        "kp_macro_001"
+      ],
+      "domain": "宏观金融",
+      "source_origin": "original",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_meso_002",
+      "label": "资本结构",
+      "name": "资本结构",
+      "type": "meso",
+      "level": "meso",
+      "layer": "meso",
+      "parent_id": "kp_macro_002",
+      "parents": [
+        "kp_macro_002"
+      ],
+      "domain": "微观金融",
+      "source_origin": "original",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_micro_0001",
+      "label": "货币起源与本质",
+      "name": "货币起源与本质",
+      "type": "micro",
+      "level": "micro",
+      "layer": "micro",
+      "parent_id": "kp_meso_001",
+      "parents": [
+        "kp_meso_001"
+      ],
+      "domain": "宏观金融",
+      "domains": [
+        "宏观金融"
+      ],
+      "disciplines": [
+        "金融学",
+        "经济史"
+      ],
+      "description": "货币起源于商品交换发展的内在矛盾，是固定充当一般等价物的特殊商品。",
+      "difficulty": 1,
+      "importance": 0.86,
+      "is_seed": true,
+      "core": true,
+      "is_external": false,
+      "cluster_id": 39,
+      "cluster_name": "货币-信用-银行-违约链",
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "货币起源",
+          "一般等价物",
+          "价值形式"
+        ]
+      },
+      "sub_nodes": {
+        "formulas": [],
+        "cases": [],
+        "people": [],
+        "history": [
+          "货币起源说"
+        ],
+        "debates": []
+      },
+      "source_origin": "original",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_micro_0002",
+      "label": "货币职能",
+      "name": "货币职能",
+      "type": "micro",
+      "level": "micro",
+      "layer": "micro",
+      "parent_id": "kp_meso_001",
+      "parents": [
+        "kp_meso_001"
+      ],
+      "domain": "宏观金融",
+      "domains": [
+        "宏观金融"
+      ],
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "价值尺度",
+          "流通手段",
+          "贮藏手段"
+        ]
+      },
+      "source_origin": "original",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_micro_0003",
+      "label": "资本结构",
+      "name": "资本结构",
+      "type": "micro",
+      "level": "micro",
+      "layer": "micro",
+      "parent_id": "kp_meso_002",
+      "parents": [
+        "kp_meso_002"
+      ],
+      "domain": "微观金融",
+      "domains": [
+        "微观金融"
+      ],
+      "disciplines": [
+        "公司金融"
+      ],
+      "difficulty": 2,
+      "importance": 0.72,
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "负债率",
+          "融资决策"
+        ]
+      },
+      "source_origin": "original",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_micro_0004",
+      "label": "MM定理",
+      "name": "MM定理",
+      "type": "micro",
+      "level": "micro",
+      "layer": "micro",
+      "parent_id": "kp_meso_002",
+      "parents": [
+        "kp_meso_002"
+      ],
+      "domain": "微观金融",
+      "domains": [
+        "微观金融"
+      ],
+      "disciplines": [
+        "公司金融"
+      ],
+      "difficulty": 4,
+      "importance": 0.91,
+      "core": true,
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "无税MM",
+          "有税MM",
+          "资本成本"
+        ]
+      },
+      "sub_nodes": {
+        "formulas": [
+          "VL = VU + Tc × D"
+        ],
+        "cases": [
+          "某公司加杠杆后的估值变化"
+        ],
+        "people": [
+          "Modigliani",
+          "Miller"
+        ],
+        "history": [],
+        "debates": [
+          "MM定理的现实适用性"
+        ]
+      },
+      "source_origin": "original",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_micro_0005",
+      "label": "权衡理论",
+      "name": "权衡理论",
+      "type": "micro",
+      "level": "micro",
+      "layer": "micro",
+      "parent_id": "kp_meso_002",
+      "parents": [
+        "kp_meso_002"
+      ],
+      "domain": "微观金融",
+      "domains": [
+        "微观金融"
+      ],
+      "disciplines": [
+        "公司金融",
+        "公司治理"
+      ],
+      "difficulty": 3,
+      "importance": 0.64,
+      "is_external": true,
+      "source_discipline": "公司治理",
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "税盾收益",
+          "财务困境成本"
+        ]
+      },
+      "source_origin": "extended",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_l4_0001",
+      "label": "货币起源与本质的解释",
+      "name": "货币起源与本质的解释",
+      "type": "explanation",
+      "level": "explanation",
+      "layer": "explanation",
+      "parent_id": "kp_micro_0001",
+      "parents": [
+        "kp_micro_0001"
+      ],
+      "role": "explanation",
+      "content": "货币起源于商品交换发展的内在矛盾，是固定充当一般等价物的特殊商品。其本质体现为价值尺度与交换媒介的统一，反映商品生产者之间的社会生产关系。",
+      "source_origin": "generated",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_l4_0002",
+      "label": "货币职能的解释",
+      "name": "货币职能的解释",
+      "type": "explanation",
+      "level": "explanation",
+      "layer": "explanation",
+      "parent_id": "kp_micro_0002",
+      "parents": [
+        "kp_micro_0002"
+      ],
+      "role": "explanation",
+      "content": "货币具有价值尺度、流通手段、贮藏手段、支付手段和世界货币五种职能，其中价值尺度与流通手段是基本职能。",
+      "source_origin": "generated",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_l4_0003",
+      "label": "资本结构的解释",
+      "name": "资本结构的解释",
+      "type": "explanation",
+      "level": "explanation",
+      "layer": "explanation",
+      "parent_id": "kp_micro_0003",
+      "parents": [
+        "kp_micro_0003"
+      ],
+      "role": "explanation",
+      "content": "资本结构指企业各种长期资金来源的构成与比例关系，核心是债务融资与权益融资的取舍，通常用资产负债率或负债权益比衡量。",
+      "source_origin": "generated",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_l4_0004",
+      "label": "MM定理的解释",
+      "name": "MM定理的解释",
+      "type": "explanation",
+      "level": "explanation",
+      "layer": "explanation",
+      "parent_id": "kp_micro_0004",
+      "parents": [
+        "kp_micro_0004"
+      ],
+      "role": "explanation",
+      "content": "MM定理指出，在无税、无摩擦的完美市场假设下，企业价值与资本结构无关；引入公司所得税后，负债因税盾效应提升企业价值。",
+      "source_origin": "generated",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_l4_0005",
+      "label": "权衡理论的解释",
+      "name": "权衡理论的解释",
+      "type": "explanation",
+      "level": "explanation",
+      "layer": "explanation",
+      "parent_id": "kp_micro_0005",
+      "parents": [
+        "kp_micro_0005"
+      ],
+      "role": "explanation",
+      "content": "权衡理论认为最优资本结构存在于负债税盾收益与财务困境成本相等的点上，因此企业不会无限加杠杆。",
+      "source_origin": "generated",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_detail_0001",
+      "label": "有税MM定理公式",
+      "name": "有税MM定理公式",
+      "type": "detail",
+      "level": "detail",
+      "layer": "detail",
+      "parent_id": "kp_micro_0004",
+      "parents": [
+        "kp_micro_0004"
+      ],
+      "detail_type": "formula",
+      "content": "VL = VU + Tc × D。其中 VL 为有杠杆企业价值，VU 为无杠杆企业价值，Tc 为公司所得税率，D 为债务市值。",
+      "source_origin": "generated",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_detail_0002",
+      "label": "某公司加杠杆估值案例",
+      "name": "某公司加杠杆估值案例",
+      "type": "detail",
+      "level": "detail",
+      "layer": "detail",
+      "parent_id": "kp_micro_0004",
+      "parents": [
+        "kp_micro_0004"
+      ],
+      "detail_type": "case",
+      "content": "某公司无杠杆价值 100 亿元，所得税率 25%，发行 40 亿元永续债，按有税MM定理估值约为 110 亿元。",
+      "source_origin": "generated",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_detail_0003",
+      "label": "MM定理的现实适用性争议",
+      "name": "MM定理的现实适用性争议",
+      "type": "detail",
+      "level": "detail",
+      "layer": "detail",
+      "parent_id": "kp_micro_0004",
+      "parents": [
+        "kp_micro_0004"
+      ],
+      "detail_type": "debate",
+      "content": "批评者认为 MM 定理的完美市场假设脱离现实，税盾收益常被财务困境成本抵消，因此其政策含义有限。",
+      "source_origin": "generated",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_detail_0004",
+      "label": "莫迪利亚尼与米勒",
+      "name": "莫迪利亚尼与米勒",
+      "type": "detail",
+      "level": "detail",
+      "layer": "detail",
+      "parent_id": "kp_micro_0004",
+      "parents": [
+        "kp_micro_0004"
+      ],
+      "detail_type": "person",
+      "content": "弗兰科·莫迪利亚尼与默顿·米勒于 1958 年提出资本结构无关命题，米勒因此获得 1990 年诺贝尔经济学奖。",
+      "source_origin": "generated",
+      "page": null,
+      "media": null
+    },
+    {
+      "id": "kp_detail_0005",
+      "label": "货币起源说的演变",
+      "name": "货币起源说的演变",
+      "type": "detail",
+      "level": "detail",
+      "layer": "detail",
+      "parent_id": "kp_micro_0001",
+      "parents": [
+        "kp_micro_0001"
+      ],
+      "detail_type": "history",
+      "content": "从物物交换的困难到一般等价物的自发形成，货币起源说经历了商品货币论、国家货币论与信用货币论三个阶段。",
+      "source_origin": "generated",
+      "page": null,
+      "media": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "kp_domain_001",
+      "target": "kp_macro_001",
+      "relation": "包含",
+      "layer": "hier",
+      "description": "宏观金融包含金融学",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_domain_002",
+      "target": "kp_macro_002",
+      "relation": "包含",
+      "layer": "hier",
+      "description": "微观金融包含公司金融",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_macro_001",
+      "target": "kp_meso_001",
+      "relation": "包含",
+      "layer": "hier",
+      "description": "金融学包含货币与信用",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_macro_002",
+      "target": "kp_meso_002",
+      "relation": "包含",
+      "layer": "hier",
+      "description": "公司金融包含资本结构",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_meso_001",
+      "target": "kp_micro_0001",
+      "relation": "包含",
+      "layer": "hier",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_meso_001",
+      "target": "kp_micro_0002",
+      "relation": "包含",
+      "layer": "hier",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_meso_002",
+      "target": "kp_micro_0003",
+      "relation": "包含",
+      "layer": "hier",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_meso_002",
+      "target": "kp_micro_0004",
+      "relation": "包含",
+      "layer": "hier",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_meso_002",
+      "target": "kp_micro_0005",
+      "relation": "包含",
+      "layer": "hier",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_micro_0001",
+      "target": "kp_micro_0002",
+      "relation": "前置",
+      "layer": "micro",
+      "relation_note": "先理解货币为什么出现，再谈它承担什么职能",
+      "confidence": 0.9,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_micro_0002",
+      "target": "kp_micro_0003",
+      "relation": "应用",
+      "layer": "micro",
+      "description": "货币与信用理论用于解释企业融资中的债务选择",
+      "confidence": 0.7,
+      "source_origin": "extended"
+    },
+    {
+      "source": "kp_micro_0005",
+      "target": "kp_micro_0003",
+      "relation": "影响",
+      "layer": "micro",
+      "relation_note": "财务困境成本改变最优负债率",
+      "confidence": 0.8,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_micro_0004",
+      "target": "kp_micro_0003",
+      "relation": "度量",
+      "layer": "micro",
+      "relation_note": "用负债率与税盾规模量化资本结构的影响",
+      "confidence": 0.75,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_micro_0004",
+      "target": "kp_micro_0005",
+      "relation": "映射",
+      "layer": "micro",
+      "relation_note": "同一问题（资本结构是否影响价值）的两种理论表述",
+      "confidence": 0.8,
+      "source_origin": "original"
+    }
+  ],
+  "source_metadata": {
+    "total_nodes": 21,
+    "total_edges": 14,
+    "level_distribution": {
+      "domain": 2,
+      "macro": 2,
+      "meso": 2,
+      "micro": 5,
+      "explanation": 5,
+      "detail": 5
+    },
+    "updated_at": "2026-10-17"
+  }
+}

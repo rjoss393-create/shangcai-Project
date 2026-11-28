@@ -1,0 +1,63 @@
+部署更新包_2026-10-10.zip  ·  更新清单.txt
+==============================================================================
+基线：版本库提交 95cda5b 的文件树 + 部署更新包_2026-09-{22,23,24,25,29,30}.zip 覆盖后的状态；本次 = 该状态 → 当前工作区（2026-10-10 单件修复：境外指数（恒生/纳指/道指）「单日」成交量柱从左到右一根比一根高。用户判断正确——那不是每分钟成交量，而是腾讯分时接口第 3 列给出的**累计成交量**（实测纳指/道指 391 根严格单调不减：0 → 6,095,485,623）。修法：新增 _dediff_volume() 把累计值差分成区间增量，且**必须放在 _subsample_rows 抽稀之后**（抽稀点相邻相减 = 该约 5 分钟区间的总成交量，与 A 股 5 分钟线同口径）。连带修好前 4 天仿真量柱：其参照量原取自当日量的中位数，以前取到的是累计值（几十亿）导致量柱虚高几十倍。只有境外三指数中招——A 股走新浪 5 分钟线（每根本就是区间量），恒生/纳指/道指仅在「东财不可达」时走腾讯兜底。本次改 2 个后端文件、前端 0 改、数据 0 改，单测 178 passed（上一版 176））
+生成时间：2026-10-10 18:32:41
+
+用法：解压后整体覆盖到服务器项目根目录，保持目录结构（不要把文件挑出来手拷）。本次全部是「替换」、没有新增、不需要清任何 backend/cache/ 目录、没有必须做的手工步骤。本次前端一行未改。若服务器还没装 09-30 那版，本包的文件已包含 09-30 的全部改动，直接装本包即可。详见 更新说明.md 第 0 节与 4.1 第 2 条（那里有一键检查「当日量柱是否还在单调递增」的脚本）。
+
+【替换】 2 个
+------------------------------------------------------------------------------
+  backend/controller/media.py
+      体积 73,036 字节  SHA256 0b0ccf476093dfa483760713da3ae0a016d3aec6aa32e733647984e5293212dd
+  backend/tests/test_media_api.py
+      体积 55,335 字节  SHA256 52b6bd4bb6b3a8c6cc4cd3fa1afa0f7b3f34ad1a54183d0a288183016d351059
+
+【说明】 1 个
+------------------------------------------------------------------------------
+  更新说明.md
+      体积 14,747 字节  SHA256 ff7c9b49e4d14c31b4148cf9dbca0e7591d9f33f1a7c2bf4f69434eb6edaf161
+
+==============================================================================
+==============================================================================
+包内不含（都不需要更新、不用重传）：
+  data/layered/*.json（11 个图谱数据，一字未动）
+  data/media/（videos / papers / books / textbooks / comics / graphs 全部一字未动）
+  backend/cache/（运行期缓存，本次不用清）
+  backend/{agent,src}/、run_rag.py（Agent 层未改动）
+  前端全部文件（index.html、js/*、css/* 本次一行未改）
+  .git/ .workbuddy/ 书/ 知识点小漫画/ 数据/ newcssSUFE-Knowledge-Galaxy/
+  三大期刊论文/ 修改指数图/ 对接材料/
+  根目录散件：requirements.txt 测试环境说明.md controller.txt 启动网页.bat
+  backend/config.json（含明文密钥，绝不打包；服务器上已有自己的那份）
+
+★ 包只管「替换 / 新增」，不会删除服务器上的文件。本次没有需要删除的文件。
+  （data/media/papers/ 下 13 个旧命名论文 PDF 是 09-25 之前的历史遗留，若之前已清则忽略）
+
+★ 本包的文件已包含 09-30 那版（时间轴不造假）的全部改动，若服务器尚未装 09-30，直接装本包即可。
+
+更新后自检：
+  curl -s http://127.0.0.1:8000/health            # → {"status":"ok","agent":true}
+  # ★★ 最重要的一条：境外指数「当日成交量」不得是单调递增（本次修的就是这个）
+  #   python - <<'PY'
+  #   import json, urllib.request
+  #   for sec in ('rt_hkHSI','gb_ixic','gb_dji'):
+  #       b=urllib.request.urlopen(f'http://127.0.0.1:8000/api/kline?secid={sec}',timeout=30).read()
+  #       kl=json.loads(b)['data']['klines']; per={}
+  #       for r in kl:
+  #           p=r.split(','); per.setdefault(p[0].split(' ')[0],[]).append(float(p[5]))
+  #       day=sorted(per)[-1]; v=per[day]
+  #       inc=sum(1 for i in range(1,len(v)) if v[i]>=v[i-1])
+  #       print(f'  {sec:<10} 当日 {day} n={len(v):<4} 递增项 {inc}/{len(v)-1}  ' + ('!! 单调递增（没修好）' if inc==len(v)-1 else 'ok 起伏正常'))
+  #   PY
+  # 期望 → 三行全 ok。本机 2026-10-10 实测：恒生 32/67、纳指 35/65、道指 30/65
+  #   ★ 反例（没修好）：恒生 67/67、纳指 65/65、道指 65/65
+  #   ⚠️ 该自检只有走「腾讯兜底源」时才真正考验到本次修复；走东财时量本来就正常，也会 ok。看到 ok 即可。
+  #
+  # ★ 时间轴仍正确（09-30 修的那条，本次未动，顺手复查）
+  #   断言：没有任何 kline 日期 > today。本机实测 8 个指数全部 ok
+  for s in sh000001 sz399001 sz399006 sh000688 bj899050 rt_hkHSI gb_ixic gb_dji; do curl -s -o /dev/null -w "$s %{http_code} %{time_total}s\n" "http://127.0.0.1:8000/api/kline?secid=$s"; done
+  # 期望 → 8 行全 200；根数 A股 240 / 恒生 330~340 / 纳指·道指 330~390（随当日行情累积）
+  # ★ 图谱数据未受影响：v12 应为 33377 nodes / 59635 edges
+  curl -s -X POST -H 'Content-Type: application/json' -d '{"graph_id":"v12"}' http://127.0.0.1:8000/api/graph/load | grep -o '"nodes":\[[^]]*' | head -c 60
+  grep -c 'src="http\|href="http\|src="//\|href="//' 前端/SUFE-Knowledge-Galaxy/index.html      # → 0
+  cd backend && python -m pytest -q               # → 178 passed（上一版 176）

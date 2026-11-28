@@ -335,18 +335,17 @@ class TestOverseasIndexKlines:
         assert media_module._two_point_klines(None) == []
         assert media_module._two_point_klines({"value": float("nan"), "prevClose": 1.0}) == []
 
-    def test_relabel_newest_session_to_today(self):
-        """最新交易日的时间戳日期改成今天（北京时间），历史日不动。
+    def test_relabel_newest_session_is_disabled(self):
+        """★ 回归（2026-09-30 用户报"图上出现 9/30 12:42"）：该函数已废弃并禁用。
 
-        前端按浏览器本地日期找「今天」；港股/美股自然日与北京时间常差一天。
+        它会把最新交易日改写成"今天"，在北京时间上午造假出一个尚未发生的交易日。
+        任何人再调用它都必须立刻失败。
         """
+        import pytest
+
         raw = ["2026-09-24 09:35,1,2,3,4,5", "2026-09-25 09:35,1,2,3,4,5"]
-        out = media_module._relabel_newest_session(raw, "2026-09-25")
-        # 最新日已是今天 → 原样返回
-        assert out == raw
-        out = media_module._relabel_newest_session(raw, "2026-09-26")
-        assert out[0] == "2026-09-24 09:35,1,2,3,4,5"   # 历史日保持
-        assert out[1].startswith("2026-09-26 ")         # 最新日改写为今天
+        with pytest.raises(RuntimeError, match="已废弃"):
+            media_module._relabel_newest_session(raw, "2026-09-30")
 
     def test_same_instrument_guards_wrong_secid(self):
         """东财 secid 若拿到别的品种（如把纳指100当纳指综合），靠快照比对拦下"""
@@ -447,8 +446,9 @@ class TestOverseasIndexKlines:
         async def no_em(secid, lmt=240):
             raise RuntimeError("东财不可达")
 
-        async def minute(code: str) -> list:
-            return [f"09{30 + i:02d} {24500 + i}.5 100" for i in range(10)]
+        async def minute(code: str) -> tuple:
+            # 2026-09-30：返回 (分钟数组, 真实交易日) —— 交易日必须来自接口，不是本机日期
+            return [f"09{30 + i:02d} {24500 + i}.5 100" for i in range(10)], "2026-09-23"
 
         async def daily(code: str) -> list:
             return [[f"2026-09-{d:02d}", "24000", "24500", "24600", "23900", "1"]
@@ -462,14 +462,15 @@ class TestOverseasIndexKlines:
         assert r.status_code == 200
         klines = r.json()["data"]["klines"]
         assert len(klines) == 50                       # 4 个交易日 × 10 点 + 10 根当日分钟线
-        assert klines[0].startswith("2026-09-17 09:30:00")    # 丢掉 09-23（= 当日分时那一会话）
+        assert klines[0].startswith("2026-09-17 09:30:00")    # 09-23（= 当日会话）已排除
         assert klines[9].startswith("2026-09-17 09:39:00")    # 每天铺满同一时间网格
         assert klines[9].split(",")[2] == "24500.0"           # 末点 = 该日真实收盘
         assert klines[10].startswith("2026-09-18 09:30:00")
         assert klines[30].startswith("2026-09-22 09:30:00")
-        assert klines[40].startswith("2026-09-29 09:30:00")   # 当日分时第一根（真实，非插值）
+        assert klines[40].startswith("2026-09-23 09:30:00")   # 当日分时第一根（真实，非插值）
         assert klines[-1].split(",")[2] == "24509.5"
         assert len({k.split(",")[0][:10] for k in klines}) == 5   # ★ 五日视图 5 个不同日期
+        assert klines[-1].startswith("2026-09-23")               # ★ 末根日期 = 接口给的交易日
         # ★ 每天点数一致 → 分类轴宽度均匀，不会出现「前 4 天挤成一条竖缝」
         per_day = {}
         for k in klines:
@@ -480,12 +481,11 @@ class TestOverseasIndexKlines:
         """补日K失败时，当日分钟线必须照常返回（不能因为补料失败而整层丢掉）"""
         async def realtime(code: str) -> str:
             return 'var hq_str_rt_hkHSI="恒生指数,HSI,24523.500,24761.129,24537.140,24275.560,24510.090,0,0";'
-
         async def no_em(secid, lmt=240):
             raise RuntimeError("东财不可达")
 
-        async def minute(code: str) -> list:
-            return [f"09{30 + i:02d} {24500 + i}.5 100" for i in range(10)]
+        async def minute(code: str) -> tuple:
+            return [f"09{30 + i:02d} {24500 + i}.5 100" for i in range(10)], "2026-09-23"
 
         async def boom(code: str) -> list:
             raise RuntimeError("腾讯日K不可用")
@@ -498,21 +498,23 @@ class TestOverseasIndexKlines:
         assert r.status_code == 200
         klines = r.json()["data"]["klines"]
         assert len(klines) == 11                       # 昨收锚点 + 10 根分钟线
+        assert klines[0].startswith("2026-09-22")      # 锚点日期 = 真实交易日 - 1
         assert klines[-1].split(",")[2] == "24509.5"
 
     # ---- 前 4 个交易日日K（2026-09-29：境外指数「五日」补齐 5 个日期）----
 
     def test_tx_lead_daily_rows_uses_ohlc_and_drops_newest(self):
-        """前 4 个交易日按真实开/高/低/收铺到同一时间网格；日K最后一根（=当日分时那一会话）丢掉"""
+        """前 4 个交易日按真实开/高/低/收铺到同一时间网格；当日会话由调用方 _exclude_day 排除"""
         daily = [[f"2026-09-{d:02d}", "1", str(100 + d), "1", "1", "1"]
                  for d in (16, 17, 18, 19, 22, 23)]
+        lead_daily = media_module._exclude_day(daily, "2026-09-23")   # 排除当日会话
         times = ["09:30:00", "10:00:00", "11:00:00", "15:00:00"]
-        out = media_module._tx_lead_daily_rows(daily, times)
+        out = media_module._tx_lead_daily_rows(lead_daily, times)
         assert len(out) == 4 * 4                              # 4 个交易日 × 4 个点
         assert out[0].startswith("2026-09-17 09:30:00")       # 09-16 被 4 天窗口挤出
         assert out[3].startswith("2026-09-17 15:00:00")       # 每天铺满同一时间网格
         assert out[3].split(",")[2] == "117.0"                # 末点 = 该日真实收盘
-        assert out[-1].startswith("2026-09-22 15:00:00")      # 09-23 是当日分时那一会话，被丢掉
+        assert out[-1].startswith("2026-09-22 15:00:00")      # 09-23 是当日会话，已排除
         assert out[-1].split(",")[2] == "122.0"
         assert len({r.split(" ")[0] for r in out}) == 4
         assert media_module._tx_lead_daily_rows(
@@ -527,6 +529,40 @@ class TestOverseasIndexKlines:
         assert media_module._tx_lead_daily_rows(two, []) == []        # 没有时间网格 → 空
         assert media_module._tx_lead_daily_rows(two, times) != []     # 两根日K → 1 天有料
 
+    def test_eastmoney_branch_never_labels_future_session(self, client, monkeypatch):
+        """★ 回归（2026-09-30 主症）：东财分支（第 ① 层）**不得**出现未来交易日。
+
+        东财美股时间戳是北京时间（美东 09-29 15:55 → 北京 09-30 03:55）。
+        曾经用 `_relabel_newest_session()` 把最新会话改写成 `date.today()`，
+        于是在北京时间上午，图上冒出"尚未发生的交易日 09-30"。
+        现在必须保持数据源给的真实交易日（此处应为 09-29）。
+        """
+        # 模拟东财返回：一个美股会话跨北京零点（09-30 03:xx 属于美东 09-29 盘）
+        async def realtime(code: str) -> str:
+            return 'var hq_str_gb_ixic="纳斯达克,26000.00,0.01,2026-09-29,3.3365,0,0,0";'
+
+        async def em(secid, lmt=240):
+            # 北京时间 09-29 22:30 → 09-30 04:00（美东 09-29 一个完整会话）
+            rows = []
+            for day, start, mins in (("2026-09-29", 22 * 60 + 30, 90),
+                                     ("2026-09-30", 0, 240)):
+                for i in range(mins):
+                    t = start + i
+                    rows.append(f"2026-09-{29 if day.endswith('29') else '30'} "
+                                f"{t // 60:02d}:{t % 60:02d},26000.0,26000.0,26000.0,26000.0,1,0,0,0,0,0")
+            return rows
+
+        monkeypatch.setattr(media_module, "_fetch_sina_realtime", realtime)
+        monkeypatch.setattr(media_module, "_em_kline_raw", em)
+        r = client.get("/api/kline", params={"secid": "gb_ixic"})
+        assert r.status_code == 200
+        klines = r.json()["data"]["klines"]
+        days = {k.split(" ")[0] for k in klines}
+        today = datetime.date.today().isoformat()
+        assert not [d for d in days if d > today], f"出现未来交易日: {sorted(days)}"
+        # 该会话的交易日应为 09-29（美东），不是 09-30（北京自然日）
+        assert days == {"2026-09-29"}, f"会话日应为美东交易日 09-29，实际 {sorted(days)}"
+
     def test_subsample_rows_keeps_ends_and_caps_count(self):
         """当日分时抽稀：保留首尾、点数不超过 target+1（保证与历史日点数可比）"""
         rows = [f"2026-09-29 09:{i:02d}:00,1,1,1,1,1" for i in range(60)]
@@ -534,6 +570,56 @@ class TestOverseasIndexKlines:
         assert out[0] == rows[0] and out[-1] == rows[-1]      # 首尾必须保留
         assert 10 < len(out) <= 11
         assert media_module._subsample_rows(rows, 100) == rows  # 不足上限 → 原样不动
+
+    def test_dediff_volume_turns_cumulative_into_per_bar(self):
+        """★ 回归（2026-10-10）：腾讯分时的量是**累计成交量**，必须差分成区间增量。
+
+        用户报"后三个指数（恒生/纳指/道指）单日成交量从左到右依次增加"——
+        实测纳指 391 根**严格单调不减**（首根 0 → 末根 6095485623），
+        直接画柱就是一条递增台阶。A 股走新浪 5 分钟线（每根本就是区间量），
+        所以只有境外的这三个指数中招。
+        """
+        rows = [
+            "2026-10-09 09:30:00,100,100,100,100,1000",
+            "2026-10-09 09:35:00,101,101,101,101,2500",
+            "2026-10-09 09:40:00,102,102,102,102,4000",
+        ]
+        out = media_module._dediff_volume(rows)
+        # 第一根保留原累计值（= 开盘集合竞价量），其后为区间增量
+        assert [r.split(",")[5] for r in out] == ["1000", "1500", "1500"]
+        # 价格与时间戳一分不动
+        assert [r.split(",")[0] for r in out] == [r.split(",")[0] for r in rows]
+        assert out[0].split(",")[1:5] == ["100", "100", "100", "100"]
+        # 脏数据：累计量回退 → 该根当 0，不画负柱
+        drop = media_module._dediff_volume([
+            "2026-10-09 09:30:00,1,1,1,1,5000",
+            "2026-10-09 09:35:00,1,1,1,1,100",     # 回退
+            "2026-10-09 09:40:00,1,1,1,1,900",
+        ])
+        assert [r.split(",")[5] for r in drop] == ["5000", "0", "800"]
+        # 空输入 / 列数不足的行 → 原样，不炸
+        assert media_module._dediff_volume([]) == []
+        assert media_module._dediff_volume(["x,y"]) == ["x,y"]
+
+    def test_intraday_volume_not_monotonic_after_dediff(self):
+        """★ 回归（2026-10-10）：整条链路（分时 → 抽稀 → 差分）算出的当日量
+        **不得是单调不减序列** —— 那正是"从左到右依次增加"的 bug 形态。"""
+        cum, vals = 0, []
+        for i in range(60):                     # 累计量递增，但每分钟增量高低起伏
+            cum += 10 + (i * 7) % 43
+            vals.append(cum)
+        minutes = [f"09{i:02d} 100.0 {v}" for i, v in zip(range(60), vals)]
+
+        rows = media_module._minute_to_klines(minutes, "2026-10-09")
+        cum_seq = [float(r.split(",")[5]) for r in rows]
+        assert all(b >= a for a, b in zip(cum_seq, cum_seq[1:])), "分时原样就是累计量（病灶）"
+
+        out = media_module._dediff_volume(media_module._subsample_rows(rows, 10))
+        vol = [float(r.split(",")[5]) for r in out]
+        assert len(vol) > 5
+        assert not all(b >= a for a, b in zip(vol, vol[1:])), \
+            "差分后不该再单调不减（否则图上量柱还是从左到右依次增高）"
+        assert all(v >= 0 for v in vol), "量柱不得为负"
 
     def test_tx_lead_daily_rows_never_breaks_ohlc_bounds(self):
         """★ 回归：历史日的示意曲线**不得顶穿真实高/低**，也不得画出水平平台。
@@ -553,14 +639,17 @@ class TestOverseasIndexKlines:
                  ["2026-09-28", "24554.58", "24642.51", "24767.22", "24554.58", "1"],
                  ["2026-09-29", "24648.64", "24523.57", "24648.64", "24446.78", "1"]]
         times = [f"{9 + i // 60:02d}:{i % 60:02d}:00" for i in range(64)]
-        out = media_module._tx_lead_daily_rows(daily, times, seed_key="rt_hkHSI")
-        assert len(out) == 4 * 64                            # 最后一根日K = 当日会话，丢掉
+        # 2026-09-30 起：裁剪由调用方用 _exclude_day 完成，本函数只管「取最近 n 根」。
+        # 这里模拟真实调用：当日会话 = 09-29，故先排除它，再取前 4 根做示意曲线。
+        lead_daily = media_module._exclude_day(daily, "2026-09-29")
+        out = media_module._tx_lead_daily_rows(lead_daily, times, seed_key="rt_hkHSI")
+        assert len(out) == 4 * 64                            # 前 4 个交易日，各 64 点
         by_day = {}
         for r in out:
             d, rest = r.split(" ", 1)
             by_day.setdefault(d, []).append(float(rest.split(",")[1]))
         want = {b[0]: (float(b[1]), float(b[2]), max(float(b[3]), float(b[1]), float(b[2])),
-                       min(float(b[4]), float(b[1]), float(b[2]))) for b in daily[:-1][-4:]}
+                       min(float(b[4]), float(b[1]), float(b[2]))) for b in lead_daily[-4:]}
         for d, vals in by_day.items():
             o, c, h, l = want[d]
             assert vals[0] == o and vals[-1] == c            # 开盘/收盘分毫不动
@@ -614,7 +703,11 @@ class TestOverseasIndexKlines:
         assert media_module._scale_to_room(0.0, 50.0, hi, lo, amp) == 0
 
     def test_fetch_tx_minute_uses_us_endpoint_for_us_codes(self, monkeypatch):
-        """★ 美股必须走 usMinute/query：走 minute/query 只会得到 1 个点 → 单日变直线"""
+        """★ 美股必须走 usMinute/query：走 minute/query 只会得到 1 个点 → 单日变直线
+
+        同时验证 2026-09-30 新增：返回值第二项是**响应里的真实交易日**（`date` 字段），
+        上层必须用它打时间戳，不能用本机日期。
+        """
         seen = []
 
         class FakeResp:
@@ -640,17 +733,78 @@ class TestOverseasIndexKlines:
             async def get(self, url, params=None, headers=None):
                 seen.append((url, (params or {}).get("code")))
                 code = (params or {}).get("code", "")
-                return FakeResp({"data": {code: {"data": {"data": ["0930 1.0 0", "0931 2.0 1"]}}}})
+                return FakeResp({"data": {code: {"data": {
+                    "date": "20260929",                       # ← 接口给的真实交易日
+                    "data": ["0930 1.0 0", "0931 2.0 1"]}}}})
 
         monkeypatch.setattr(media_module.httpx, "AsyncClient", FakeClient)
         import asyncio
 
         us = asyncio.run(media_module._fetch_tx_minute("usIXIC"))
         hk = asyncio.run(media_module._fetch_tx_minute("hkHSI"))
-        assert us == ["0930 1.0 0", "0931 2.0 1"]
-        assert hk == ["0930 1.0 0", "0931 2.0 1"]
+        assert us == (["0930 1.0 0", "0931 2.0 1"], "2026-09-29")
+        assert hk == (["0930 1.0 0", "0931 2.0 1"], "2026-09-29")
         assert seen[0] == (media_module._TX_US_MINUTE_URL, "usIXIC")
         assert seen[1] == (media_module._TX_MINUTE_URL, "hkHSI")
+
+    def test_fetch_tx_minute_returns_blank_day_on_bad_date(self, monkeypatch):
+        """接口没给 date / 格式不对 → 交易日返回空串（让上层显式决定，不臆造）"""
+        class FakeResp:
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {"data": {"usIXIC": {"data": {"data": ["0930 1.0 0"]}}}}
+
+        class FakeClient:
+            def __init__(self, *a, **kw):
+                pass
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *a):
+                return False
+
+            async def get(self, url, params=None, headers=None):
+                return FakeResp()
+
+        monkeypatch.setattr(media_module.httpx, "AsyncClient", FakeClient)
+        import asyncio
+
+        bars, day = asyncio.run(media_module._fetch_tx_minute("usIXIC"))
+        assert bars == ["0930 1.0 0"]
+        assert day == ""
+
+    def test_exclude_day_removes_matching_symbol(self):
+        """★ 回归：排除「与当日分时同会话」的日K，必须按**真实日期**精确排除。
+
+        2026-09-30 用户报"图上出现 9/30 12:42"：根因之一就是原实现写死丢掉日K最后一根，
+        而日K最新一根未必是分时对应的交易日 → 真实日期被挤掉、并被改名成"今天"。
+        """
+        daily = [["2026-09-25", "1", "1", "1", "1", "1"],
+                 ["2026-09-28", "1", "1", "1", "1", "1"],
+                 ["2026-09-29", "1", "1", "1", "1", "1"]]
+        kept = media_module._exclude_day(daily, "2026-09-29")
+        assert [b[0] for b in kept] == ["2026-09-25", "2026-09-28"]   # 精确命中
+        # 日期不在日K里 → 原样保留（不误删）
+        assert media_module._exclude_day(daily, "2026-09-30") == daily
+        # 日期为空 / 删完不足 2 根 → 原样保留
+        assert media_module._exclude_day(daily, "") == daily
+        assert media_module._exclude_day(daily[:2], "2026-09-28") == daily[:2]
+
+    def test_minute_klines_use_given_session_day_not_today(self):
+        """★ 回归（本轮主症）：分钟线的时间戳必须是**传入的交易日**，不得掺入本机日期。
+
+        用户看到的"9/30 12:42"实为 09-29 美东 12:42 的真实行情被贴上了 09-30 标签。
+        """
+        minutes = ["0930 100.0 0", "1242 101.5 10", "1600 102.0 20"]
+        rows = media_module._minute_to_klines(minutes, "2026-09-29")
+        assert all(r.startswith("2026-09-29 ") for r in rows)
+        assert rows[1] == "2026-09-29 12:42:00,101.5,101.5,101.5,101.5,10"
+        # 绝不允许出现本机日期
+        assert not any(r.startswith(datetime.date.today().isoformat() + " ") for r in rows) \
+            or datetime.date.today().isoformat() == "2026-09-29"
 
     # ---- 统一会话网格（2026-09-28：美股也要出 5 天密集曲线，见 media.py 注释块）----
 
@@ -750,7 +904,7 @@ class TestOverseasIndexKlines:
         assert "klt=5" in seen["url"] and "lmt=400" in seen["url"]
 
     def test_route_returns_dense_uniform_curve_when_em_available(self, client, monkeypatch):
-        """东财可达 → 美股返回多会话密集 5 分钟线（会话重对齐 + 最新会话改写为今天）"""
+        """东财可达 → 美股返回多会话密集 5 分钟线（会话重对齐 + **保持真实交易日**）"""
         async def realtime(code: str) -> str:
             return 'var hq_str_gb_ixic="纳斯达克,120,0.01,2026-09-28,0,0,0,0";'
 
@@ -782,10 +936,14 @@ class TestOverseasIndexKlines:
         assert klines[6] == "2026-09-22 15:00:00,1,106,1,1,9"
         assert klines[7] == "2026-09-23 09:30:00,1,107,1,1,9"
         assert klines[13] == "2026-09-23 15:00:00,1,113,1,1,9"
-        # 最新会话整体改写为今天（北京时间），末根 = 现价
+        # ★ 2026-09-30 修：最新会话**保持美东真实交易日 09-24**，
+        #   不再改写成"今天"（旧行为会造出北京时间当天的假交易日，用户报的 bug 即此）
+        assert klines[14] == "2026-09-24 09:30:00,1,114,1,1,9"
+        assert klines[20] == "2026-09-24 15:00:00,1,120,1,1,9"
+        # 兜底断言：任何一侧都不许出现未来交易日
+        days = {k.split(" ")[0] for k in klines}
         today = datetime.date.today().isoformat()
-        assert klines[14] == f"{today} 09:30:00,1,114,1,1,9"
-        assert klines[20] == f"{today} 15:00:00,1,120,1,1,9"
+        assert not [d for d in days if d > today], f"出现未来交易日: {sorted(days)}"
 
 
 class TestKlineCache:

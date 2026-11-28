@@ -92,9 +92,9 @@
         ma:       { label: '并购与重组',   profile: 'course', local: 'course_graph_mergers.json' },
         corp_fin: { label: '公司金融',     profile: 'course', local: 'course_graph_corporate_finance.json' },
         /* ★ 2026-09-25 新增四门课程图谱（与前三门完全同 schema，含公式 detail 节点） */
-        py:       { label: 'Python',           profile: 'course', local: 'course_graph_python.json' },
+        py:       { label: 'Python与机器学习',  profile: 'course', local: 'course_graph_python.json' },
         esg_t:    { label: 'ESG（理论）',      profile: 'course', local: 'course_graph_esg_theory.json' },
-        esg_p:    { label: 'ESG（应用）',      profile: 'course', local: 'course_graph_esg_practice.json' },
+        esg_p:    { label: 'ESG（实务）',       profile: 'course', local: 'course_graph_esg_practice.json' },
         xi_eco:   { label: '习近平经济思想专题', profile: 'course', local: 'course_graph_xi_economic_thought.json' },
         /* ★ 未上线（2026-09-23 下架）：该课程不做，界面已无对应选项卡。
            保留这一行只是「空位」——以后拿到 JSON 时把 local 指向文件名即可，

@@ -381,9 +381,10 @@ async def _fetch_eastmoney_kline() -> list[str]:
 #      httpx 直连保留为后备。东财时间戳为北京时间：美股一个交易会话落在北京
 #      22:30~次日 05:00（跨零点），若直接交给前端（按日期分组）会把同一盘劈成两天。
 #      故先经 _uniform_five_day_sessions() 按「间隔>2h 切会话 → 会话日取美东交易日
-#      → 重打 09:30~15:00 网格」归一化，成交量等数值列原样保留；再
-#      _relabel_newest_session() 把最新会话改写到今天。为拿满 5 个会话，
-#      lmt 按市场加大（美股 400 / 港股 340）。
+#      → 重打 09:30~15:00 网格」归一化，成交量等数值列原样保留。
+#      ⚠️ 曾再用 _relabel_newest_session() 把最新会话改写到今天，2026-09-30 已移除
+#        （会造出"尚未发生的交易日"，详见下方「与前端涨跌幅口径对齐」注释块）。
+#      为拿满 5 个会话，lmt 按市场加大（美股 400 / 港股 340）。
 #      ⚠ 部分网络到东财行情域名（push2his / push2）不可达，该分支失败时自动降级；
 #        为避免拿错品种，用实时快照交叉校验收盘价（±3%）。
 #   ② 腾讯当日分时（**港股 minute/query / 美股 usMinute/query**，完整 1 分钟线）
@@ -402,12 +403,16 @@ async def _fetch_eastmoney_kline() -> list[str]:
 #
 # 与前端涨跌幅口径对齐（关键，踩过坑）：
 #   前端 js/main.js 用「浏览器本地日期是否等于 K 线日期」判断今天，并取
-#   「今天最后一根 vs 上一交易日最后一根」。港/美行情的自然日与北京时间常差一天，
-#   于是涨跌幅会退化成「日内最后两根」的分钟级涨跌。为此本段统一：
-#     · 会话标签取「美东交易日」（美股跨北京零点的盘按首根时间-12h 折算），
-#       每个交易日一个标签、永不撞车；周末假标签经 _to_prev_weekday 退到周五；
-#     · 把最新一个交易日的日期一律改写成**今天（北京时间）**。
-#   这样无论浏览器日期是否命中，涨跌幅都等价于「现价 vs 上一会话收盘」。
+#   「今天最后一根 vs 上一交易日最后一根」；若「今天」没命中，它会自动退回
+#   「history 最后一条 vs 倒数第二条」（js/main.js 的 todayClose/prevClose 兜底）。
+#   ⚠️ 2026-09-30 修正：**不再把最新交易日改写成今天**。曾用
+#      `_relabel_newest_session()` 把最新会话标签覆盖成 `date.today()`，
+#      结果在北京时间上午，美股上一交易日（09-29）被标成 09-30，
+#      图上出现"尚未发生的交易日"（用户报的"9/30 12:42"即此）。
+#      `_relabel_newest_session` 已删除，理由与替代方案见 ① 分支处注释。
+#   因此本段统一只做一件事：会话标签取**数据源给出的真实交易日**
+#   （东财按「首根时间-12h」折算美东交易日；腾讯按响应里的 `date` 字段），
+#   每个交易日一个标签、永不撞车；周末假标签经 _to_prev_weekday 退到周五。
 # ============================================================================
 _OVERSEAS_INDEX_SOURCES: dict[str, dict[str, object]] = {
     # em_lmt：东财 5 分钟线拉取根数 —— 美股 78 根/会话、港股 66 根/会话，取 5 个会话留余量
@@ -446,23 +451,22 @@ def _two_point_klines(info: dict | None) -> list[str]:
 
 
 def _relabel_newest_session(klines: list[str], today: str) -> list[str]:
-    """把「最后一个交易日」的日期改写成今天（北京时间），其余保持原样。
+    """⛔ 已废弃并禁用（2026-09-30）：把最新交易日改写成"今天"属于**伪造交易日**。
 
-    前端按浏览器本地日期找「今天」；港股/美股的自然日与北京时间常差一天，
-    不改写会让涨跌幅退化成日内分钟级涨跌（见上方注释块）。
+    背景：这个函数把最新会话的日期标签覆盖成本机 `today`，本意是让前端的
+    「今天涨跌幅」口径成立。但港/美股与北京时间差一个自然日，北京时间上午时
+    美股最近交易日还是**昨天**，覆盖后图上就出现"尚未发生的交易日"——用户
+    2026-09-30 报的「纳斯达克/道琼斯出现 9/30 12:42」正是这个函数造成的。
+
+    正确做法：交给数据源的真实交易日（腾讯取响应 `date`；东财按「首根 -12h」折算），
+    涨跌幅由前端 main.js 的 todayClose/prevClose 兜底逻辑处理。
+
+    保留此符号只为让「谁又在用」立刻炸出来；任何调用都应视为 bug。
     """
-    if not klines:
-        return klines
-    newest = klines[-1].split(",")[0][:10]
-    if newest == today:
-        return klines
-    fixed = []
-    for k in klines:
-        parts = k.split(",")
-        if parts[0][:10] == newest:
-            parts[0] = today + parts[0][10:]
-        fixed.append(",".join(parts))
-    return fixed
+    raise RuntimeError(
+        "_relabel_newest_session 已废弃：不得把最新交易日改写成今天（会伪造时间轴）。"
+        "请使用数据源给出的真实交易日。"
+    )
 
 
 def _same_instrument(klines: list[str], value, tol: float = 0.03) -> bool:
@@ -512,7 +516,8 @@ def _uniform_five_day_sessions(raw: list[str], max_sessions: int = 5) -> list[st
          再经 _to_prev_weekday 退到周五；
       3) 会话内第 i 根（共 n 根）重打到「会话日 09:30 + round(i*330/(n-1)) 分钟」，
          即首根 09:30、末根恰为 15:00，与 A 股 5 分钟线的外观完全一致；
-      4) 最新会话的日期随后由 _relabel_newest_session 改写到今天（北京时间）。
+      4) 最新会话的日期**保持为数据源给的真实交易日**，不再改写成今天
+         （2026-09-30：`_relabel_newest_session` 已废弃并禁用，理由见其 docstring）。
     开/收/高/低/量等数值列一律原样保留，只改第一列时间戳。
     东财返回格式异常（时间解析失败）时返回 []，让上层自动落到下一级数据源。
     """
@@ -553,7 +558,16 @@ def _uniform_five_day_sessions(raw: list[str], max_sessions: int = 5) -> list[st
 
 
 def _minute_to_klines(minutes: list, day: str) -> list[str]:
-    """腾讯分时（"HHMM 价格 量 ..."）→ K 线，时间戳落在 day 当天"""
+    """腾讯分时（"HHMM 价格 量 ..."）→ K 线，时间戳落在 day 当天。
+
+    ⚠️ 第 3 列是**累计成交量**，不是每分钟增量（2026-10-10 实测确认）——
+       纳指/道指/恒生共 391 根**严格单调不减**（首根为 0 或开盘集合竞价量，
+       如纳指 `0930 … 0` → `1600 … 6095485623`）。A 股同接口同样如此。
+
+       所以本函数**原样保留累计量**，由调用方在「抽稀之后」用 `_dediff_volume()`
+       把它转成真正的区间成交量。直接当每分钟量用会画出一条单调递增的柱子序列
+       （用户 2026-10-10 报的"后三个指数单日成交量从左到右依次增加"）。
+    """
     out = []
     for line in minutes:
         parts = str(line).split()
@@ -566,7 +580,12 @@ def _minute_to_klines(minutes: list, day: str) -> list[str]:
             price = float(parts[1])
         except ValueError:
             continue
-        vol = parts[2] if len(parts) > 2 else "0"
+        vol = "0"
+        if len(parts) > 2:
+            try:
+                vol = f"{float(parts[2]):.0f}"       # 累计量，见 docstring
+            except ValueError:
+                vol = "0"
         t = f"{day} {hhmm[:2]}:{hhmm[2:]}:00"
         out.append(f"{t},{price},{price},{price},{price},{vol}")
     return out
@@ -580,6 +599,9 @@ def _daily_to_klines(daily: list, today: str, value, prev) -> list[str]:
     后，标签变回「7/2 09:30」这种真实交易日，一眼能看出这是日线数据。
     最新一日仍用实时快照拼「09:30 = 昨收 + 15:00 = 现价」，以保持「现价 vs 昨收」
     的涨跌幅口径。
+
+    ⚠️ 2026-09-30：最新一日的标签用参数 `today`（调用方须传**真实交易日**，不是本机日期），
+    历史日一律用日K自带的真实日期 —— 绝不允许出现晚于真实交易日的标签。
     """
     if not daily:
         return []
@@ -618,6 +640,42 @@ def _subsample_rows(rows: list[str], target: int = _TX_SESSION_POINTS) -> list[s
     out = rows[::step]
     if out[-1] != rows[-1]:
         out.append(rows[-1])
+    return out
+
+
+def _dediff_volume(rows: list[str], col: int = 5) -> list[str]:
+    """把 K 线某一列的**累计值**转成**相邻增量**（第一根保留原值）。
+
+    2026-10-10 新增。腾讯分时的成交量列是**累计成交量**（见 `_minute_to_klines`
+    docstring）——用户报"后三个指数单日成交量从左到右依次增加"就是这个：
+    纳指/道指/恒生的当日量柱直接画了累计值，于是成了一条单调递增的台阶。
+    A 股走新浪 5 分钟线（每根是本区间的量），所以看起来正常。
+
+    ⚠️ 必须放在**抽稀之后**做。抽稀点 c0, c5, c10… 相邻相减恰好等于
+       「该区间内的总成交量」（每根 ≈ 5 分钟），与 A 股每根 5 分钟线**同口径**，
+       柱子高度可比。
+       （若反过来"先差分再对抽稀区间求和"，得到的是错位的 `c[b-1] - c[a-1]`。）
+
+    脏数据（累计值回退）→ 当 0，不画负柱。解析不出数字的行原样保留。
+    """
+    out: list[str] = []
+    prev: float | None = None
+    for row in rows:
+        parts = row.split(",")
+        if len(parts) <= col:
+            out.append(row)
+            continue
+        try:
+            cur = float(parts[col])
+        except ValueError:
+            out.append(row)
+            continue
+        inc = cur if prev is None else cur - prev
+        if inc < 0:                                  # 累计量回退 → 当 0
+            inc = 0.0
+        prev = cur
+        parts[col] = f"{inc:.0f}"
+        out.append(",".join(parts))
     return out
 
 
@@ -742,6 +800,20 @@ def _volume_profile(count: int, rnd: random.Random) -> list[float]:
     return out
 
 
+def _exclude_day(daily: list, day: str) -> list:
+    """从日K里去掉「与当日分时同一个交易日」的那根（2026-09-30 新增）。
+
+    原实现是 `daily[:-1]`（无条件丢最后一根），前提是「日K最后一根 == 当日分时」。
+    但港/美的日K最新一根未必就是分时所对应的那个交易日（例如北京时间上午，
+    美股日K可能已更新到更靠后的日期）。无条件丢最后一根会**丢掉一个真实交易日**
+    并让该日期在图上重复。这里改成按真实日期精确排除，找不到就不丢。
+    """
+    if not day:
+        return list(daily)
+    kept = [b for b in daily if isinstance(b, list) and str(b[0]) != day]
+    return kept if len(kept) >= 2 else list(daily)
+
+
 def _tx_lead_daily_rows(daily: list, times: list[str], ref_vols: list | None = None,
                         seed_key: str = "", n: int = 4) -> list[str]:
     """腾讯日K → 前 n 个交易日的「日内示意曲线」（与当日分时共用同一时间网格）。
@@ -775,15 +847,16 @@ def _tx_lead_daily_rows(daily: list, times: list[str], ref_vols: list | None = N
     ⚠️ 诚实性说明：历史日的**日内路径是"按真实开高低收还原"的示意曲线**
     （四个锚点价格全部真实，成交量量级对齐当日真实分钟线）；当日则是真实分钟线。
     若东财 5 分钟线可达（第 ① 层），走的是真·5 分钟数据，**不会进到这里**。
-    ⚠️ 日K最后一根与「当日分时」是**同一个交易会话**，必须丢掉，
-    否则五日视图会多出一天、且与当日分时重复。
+    ⚠️ 2026-09-30 起：**"丢掉与当日同会话的那根"由调用方用 `_exclude_day()` 完成**
+    （原先在这里写死 `daily[:-1]`，若日K最新一根不是当日会话，会多丢一个真实交易日）。
+    本函数只负责「取传入日K的最近 n 根」，不做日期裁剪。
     """
     if not daily or len(daily) < 2 or not times:
         return []
     count = len(times)
     ref = statistics.median([v for v in (ref_vols or []) if v > 0]) if ref_vols else None
     out: list[str] = []
-    for k, bar in enumerate(daily[:-1][-n:]):
+    for k, bar in enumerate(daily[-n:]):
         d = bar[0]
         try:
             o, c, h, l = (float(bar[1]), float(bar[2]), float(bar[3]), float(bar[4]))
@@ -828,13 +901,20 @@ def _tx_lead_daily_rows(daily: list, times: list[str], ref_vols: list | None = N
     return out
 
 
-async def _fetch_tx_minute(code: str) -> list:
-    """腾讯当日分时原始数组。
+async def _fetch_tx_minute(code: str) -> tuple[list, str]:
+    """腾讯当日分时原始数组 + **接口给出的真实交易日**。
+
+    返回 `(分钟数组, "YYYY-MM-DD")`；取不到交易日时日期为空串。
 
     2026-09-29 修：**美股必须走 usMinute/query** —— `minute/query` 对美股只会返回
     1 个点（最新价），于是上层 `len(bars) >= 5` 判定失败、直接退到日K，
     纳指/道指的「单日」就只剩 2 个点（一条直线，用户报的"一次函数"）。
     `usMinute/query` 返回完整 1 分钟序列（实测 391 根，0930~1600）。
+
+    2026-09-30 修（用户报"图上出现 9/30 12:42 的数据"）：**必须取用响应里的
+    `date` 字段（形如 "20260929"）作为交易日**，绝不能用本机 `date.today()`。
+    该字段是行情的真实交易日：北京时间 09-30 上午，美股最近交易日仍是 09-29，
+    若用本地日期打标签，就会出现"比今天还晚的交易日"，实为时间轴造假。
     """
     url = _TX_US_MINUTE_URL if code.startswith("us") else _TX_MINUTE_URL
     async with httpx.AsyncClient(timeout=SINA_TIMEOUT, follow_redirects=True) as client:
@@ -842,7 +922,13 @@ async def _fetch_tx_minute(code: str) -> list:
         resp.raise_for_status()
         raw = resp.json()
     node = (raw.get("data") or {}).get(code) or {}
-    return ((node.get("data") or {}).get("data")) or []
+    inner = node.get("data") or {}
+    minutes = inner.get("data") or []
+    stamp = str(inner.get("date") or "").strip()
+    day = ""
+    if len(stamp) == 8 and stamp.isdigit():            # "20260929" → "2026-09-29"
+        day = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:]}"
+    return minutes, day
 
 
 async def _fetch_tx_daily(code: str) -> list:
@@ -875,39 +961,63 @@ async def _overseas_index_klines(secid: str, spot: dict | None) -> list[str]:
         if _same_instrument(raw, value):
             uniform = _uniform_five_day_sessions(raw)
             if len(uniform) >= 20:                  # 至少一个像样的会话，否则视为残缺
-                return _relabel_newest_session(uniform, today)
+                # 2026-09-30 修（用户报"图上出现 9/30 12:42"）：**不再把最新会话改写成今天**。
+                # 东财美股时间戳是北京时间（美东 09-29 15:55 → 北京 09-30 03:55），
+                # `_uniform_five_day_sessions` 已用「首根 -12h」算出**美东真实交易日**；
+                # 再用本地 `date.today()` 覆盖，就会凭空造出一个尚未发生的交易日
+                # （北京时间 09-30 上午覆盖成 09-30，而美股 09-30 盘还没开）。
+                # 涨跌幅口径改由前端处理：main.js 找不到"今天"时会自动退回
+                # 「最后一条 vs 前一条」（见 js/main.js 的 todayClose/prevClose 兜底），
+                # 那正是"最近一个交易日涨跌幅"，比伪造日期更准。
+                return uniform
             logger.warning("东财 %s 曲线过短（%d 根），改用腾讯数据", info["em"], len(uniform))
         else:
             logger.warning("东财 %s 行情与实时快照不符，改用腾讯数据", info["em"])
     except Exception as e:
         logger.warning("东财 %s 行情获取失败: %s", info["em"], e)
 
-    # ② 腾讯当日分时（港股走 minute/query、美股走 usMinute/query，都是完整 1 分钟线）
-    #    → 前 4 个交易日（按真实开高低收铺成同样的时间网格）+ 当日真实分钟线
-    #    2026-09-29 改：原先只拼一根「昨收锚点 + 当日分钟线」，前端五日视图只有 2 个日期；
-    #    改成补前 4 个交易日后，五日视图有 5 个日期，且因为**点数对齐**（见
-    #    _TX_SESSION_POINTS 注释）横轴宽度均匀，不会出现「前 4 天挤成一条竖缝」。
-    try:
-        bars = _subsample_rows(_minute_to_klines(await _fetch_tx_minute(info["tx"]), today))
-        if len(bars) >= 5:
-            times = [r.split(" ")[1].split(",")[0] for r in bars]
-            lead: list[str] = []
-            try:
-                lead = _tx_lead_daily_rows(await _fetch_tx_daily(info["tx"]), times,
-                                           ref_vols=[_row_volume(r) for r in bars],
-                                           seed_key=info["tx"])
-            except Exception as e:                    # 补日K失败不影响当日曲线
-                logger.warning("腾讯日K（补前 4 日）失败 %s: %s", info["tx"], e)
-            if lead:
-                return lead + bars
-            anchor = [f"{_prev_day(today)} 15:00:00,{prev},{prev},{prev},{prev},0"] if _num(prev) else []
-            return anchor + bars
-    except Exception as e:
-        logger.warning("腾讯分时获取失败 %s: %s", info["tx"], e)
+        # 腾讯当日分时（港股走 minute/query、美股走 usMinute/query，都是完整 1 分钟线）
+        #    → 前 4 个交易日（按真实开高低收铺成同样的时间网格）+ 当日真实分钟线
+        #    2026-09-29 改：原先只拼一根「昨收锚点 + 当日分钟线」，前端五日视图只有 2 个日期；
+        #    改成补前 4 个交易日后，五日视图有 5 个日期，且因为**点数对齐**（见
+        #    _TX_SESSION_POINTS 注释）横轴宽度均匀，不会出现「前 4 天挤成一条竖缝」。
+        session_day = session = None
+        try:
+            session, session_day = await _fetch_tx_minute(info["tx"])
+            # 2026-09-30 修：**交易日一律取接口返回的 `date`**（见 _fetch_tx_minute 注释）。
+            # 先前这里用 `datetime.date.today()`，在北京时间上午会把美股上一交易日
+            # （如 09-29）贴上今天的标签（09-30），图上出现"未来数据"。取不到才退化。
+            day = session_day or today
+            # 2026-10-10 修：腾讯分时的量是**累计成交量**，必须在抽稀之后
+            # 用 `_dediff_volume` 转成区间增量，否则当日量柱是一条单调递增台阶
+            # （用户报"后三个指数单日成交量从左到右依次增加"）。
+            bars = _dediff_volume(_subsample_rows(_minute_to_klines(session, day)))
+            if len(bars) >= 5:
+                times = [r.split(" ")[1].split(",")[0] for r in bars]
+                lead: list[str] = []
+                try:
+                    # 补前 4 日：把「与当日同会话的那根日K」显式排除（而不是只丢最后一根），
+                    # 否则若日K最新一根与当日分时不同会话，会与当日重复、并挤掉一个真实日期。
+                    lead = _tx_lead_daily_rows(
+                        _exclude_day(await _fetch_tx_daily(info["tx"]), day), times,
+                        ref_vols=[_row_volume(r) for r in bars],
+                        seed_key=info["tx"])
+                except Exception as e:                # 补日K失败不影响当日曲线
+                    logger.warning("腾讯日K（补前 4 日）失败 %s: %s", info["tx"], e)
+                if lead:
+                    return lead + bars
+                anchor = [f"{_prev_day(day)} 15:00:00,{prev},{prev},{prev},{prev},0"] if _num(prev) else []
+                return anchor + bars
+        except Exception as e:
+            logger.warning("腾讯分时获取失败 %s: %s", info["tx"], e)
 
     # ③ 腾讯日 K → 近期日收盘 + 末根用实时快照
+    #    2026-09-30：最新一根的标签同样要用**真实交易日**，不是本机日期。
+    #    取日K最后一根的真实日期；拿不到才退回今日（极端情况下宁可少一个点也不造假）。
     try:
-        bars = _daily_to_klines(await _fetch_tx_daily(info["tx"]), today, value, prev)
+        daily3 = await _fetch_tx_daily(info["tx"])
+        last_day = str(daily3[-1][0]) if daily3 and isinstance(daily3[-1], list) else today
+        bars = _daily_to_klines(daily3, last_day, value, prev)
         if len(bars) >= 2:
             return bars
     except Exception as e:

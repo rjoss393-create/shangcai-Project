@@ -1705,7 +1705,287 @@ const JOURNALS = {
                 cited: 0,
                 tags: ['公司金融', '资本配置', '实地调研'],
                 pdf: 'assets/papers/Graham_2022_Presidential_Address_Corporate_Finance_and_Reality_JF.pdf'
-            }
+            },
+            {
+                title: "What Drives Investors’ Portfolio Choices? Separating Risk Preferences from Frictions",
+                authors: "Choukhmane, T., & de Silva, T.",
+                year: 2026, volume: '81', issue: '1', pages: '5–48',
+                cited: 0,
+                tags: ['投资组合选择', '风险偏好', '参与摩擦', '退休储蓄'],
+                pdf: 'assets/papers/Choukhmane_DeSilva_2026_Portfolio_Choices_Risk_Frictions_JF.pdf'
+            },
+            {
+                title: "Asset Pricing and Risk-Sharing Implications of Alternative Pension Plan Systems",
+                authors: "Coimbra, N., Gomes, F., Michaelides, A., & Shen, J.",
+                year: 2026, volume: '81', issue: '1', pages: '143–188',
+                cited: 0,
+                tags: ['养老金', '资产定价', '风险分担', '不完全市场'],
+                pdf: 'assets/papers/Coimbra_Gomes_Michaelides_etal_2026_Alternative_Pension_Plans_JF.pdf'
+            },
+            {
+                title: "Subtle Discrimination",
+                authors: "Pikulina, E. S., & Ferreira, D.",
+                year: 2026, volume: '81', issue: '1', pages: '329–370',
+                cited: 0,
+                tags: ['隐性歧视', '晋升激励', '技能投资', '企业绩效'],
+                pdf: 'assets/papers/Pikulina_Ferreira_2026_Subtle_Discrimination_JF.pdf'
+            },
+            {
+                title: "Going Public and the Internal Organization of the Firm",
+                authors: "Bias, D., Lochner, B., Obernberger, S., & Sevilir, M.",
+                year: 2026, volume: '81', issue: '1', pages: '459–506',
+                cited: 0,
+                tags: ['首次公开募股', '企业层级', '组织变革', '人力资本'],
+                pdf: 'assets/papers/Bias_Lochner_Obernberger_etal_2026_Going_Public_Firm_Organization_JF.pdf'
+            },
+            {
+                title: "Second Chance: Life with Less Student Debt",
+                authors: "Di Maggio, M., Kalda, A., & Yao, V.",
+                year: 2026, volume: '81', issue: '1', pages: '507–550',
+                cited: 0,
+                tags: ['学生贷款', '债务减免', '债务违约', '经济流动性'],
+                pdf: 'assets/papers/DiMaggio_Kalda_Yao_2026_Second_Chance_Student_Debt_JF.pdf'
+            },
+            {
+                title: "Carbon Pricing versus Green Finance",
+                authors: "Pedersen, L. H.",
+                year: 2026, volume: '81', issue: '2', pages: '561–602',
+                cited: 0,
+                tags: ['碳定价', '绿色金融', '可持续金融', '气候变化'],
+                pdf: 'assets/papers/Pedersen_2026_Carbon_Pricing_Green_Finance_JF.pdf'
+            },
+            {
+                title: "Corporate ESG Profiles and Investor Horizons",
+                authors: "Starks, L. T., Venkat, P., & Zhu, Q.",
+                year: 2026, volume: '81', issue: '2', pages: '603–642',
+                cited: 0,
+                tags: ['ESG投资', '机构投资者', '投资期限', '套利限制'],
+                pdf: 'assets/papers/Starks_Venkat_Zhu_2026_ESG_Investor_Horizons_JF.pdf'
+            },
+            {
+                title: "Bank Monitoring with On-Site Inspections",
+                authors: "Heitz, A. R., Martin, C., & Ufier, A.",
+                year: 2026, volume: '81', issue: '2', pages: '687–738',
+                cited: 0,
+                tags: ['银行监管', '现场检查', '信贷供给', '不良贷款'],
+                pdf: 'assets/papers/Heitz_Martin_Ufier_2026_Bank_Monitoring_Inspections_JF.pdf'
+            },
+            {
+                title: "The Benefits of Access: Evidence from Private Meetings with Portfolio Firms",
+                authors: "Becht, M., Franks, J., & Wagner, H. F.",
+                year: 2026, volume: '81', issue: '2', pages: '739–790',
+                cited: 0,
+                tags: ['机构投资者', '私人会谈', '软信息', '公司治理'],
+                pdf: 'assets/papers/Becht_Franks_Wagner_2026_Private_Meetings_Portfolio_Firms_JF.pdf'
+            },
+            {
+                title: "Institutional Investor Attention",
+                authors: "Kwan, A., Liu, Y., & Matthies, B.",
+                year: 2026, volume: '81', issue: '2', pages: '791–828',
+                cited: 0,
+                tags: ['投资者关注', '基金配置', '财经新闻', '基金业绩'],
+                pdf: 'assets/papers/Kwan_Liu_Matthies_2026_Institutional_Investor_Attention_JF.pdf'
+            },
+            {
+                title: "Monetary Policy, Inflation, and Crises: Evidence from History and Administrative Data",
+                authors: "Jiménez, G., Kuvshinov, D., Peydró, J.-L., & Richter, B.",
+                year: 2026, volume: '81', issue: '2', pages: '923–970',
+                cited: 0,
+                tags: ['货币政策', '银行危机', '信贷周期', '资产价格'],
+                pdf: 'assets/papers/Jimenez_Kuvshinov_Peydro_etal_2026_Monetary_Policy_Inflation_Crises_JF.pdf'
+            },
+            {
+                title: "Monetary Policy and Wealth Effects: The Role of Risk and Heterogeneity",
+                authors: "Caramp, N., & Silva, D. H.",
+                year: 2026, volume: '81', issue: '2', pages: '1011–1052',
+                cited: 0,
+                tags: ['货币政策', '财富效应', '风险溢价', '异质性主体'],
+                pdf: 'assets/papers/Caramp_Silva_2026_Monetary_Policy_Wealth_Effects_JF.pdf'
+            },
+            {
+                title: "FinTech Lending and Cashless Payments",
+                authors: "Ghosh, P., Vallee, B., & Zeng, Y.",
+                year: 2026, volume: '81', issue: '2', pages: '1053–1102',
+                cited: 0,
+                tags: ['金融科技', '无现金支付', '信贷可得性', '违约风险'],
+                pdf: 'assets/papers/Ghosh_Vallee_Zeng_2026_FinTech_Lending_Cashless_Payments_JF.pdf'
+            },
+            {
+                title: "Competition Enforcement and Accounting for Intangible Capital",
+                authors: "Kepler, J. D., McClure, C. G., & Stewart, C. R.",
+                year: 2026, volume: '81', issue: '3', pages: '1217–1264',
+                cited: 0,
+                tags: ['反垄断', '无形资产', '并购审查', '市场势力'],
+                pdf: 'assets/papers/Kepler_McClure_Stewart_2026_Competition_Enforcement_Intangible_Capital_JF.pdf'
+            },
+            {
+                title: "The (Missing) Relation between Acquisition Announcement Returns and Value Creation",
+                authors: "Ben-David, I., Bhattacharya, U., Huang, R., & Jacobsen, S.",
+                year: 2026, volume: '81', issue: '3', pages: '1265–1320',
+                cited: 0,
+                tags: ['并购公告', '异常收益', '价值创造', '信息含量'],
+                pdf: 'assets/papers/BenDavid_Bhattacharya_Huang_etal_2026_Acquisition_Returns_Value_Creation_JF.pdf'
+            },
+            {
+                title: "The Voting Premium",
+                authors: "Levit, D., Malenko, N., & Maug, E.",
+                year: 2026, volume: '81', issue: '3', pages: '1321–1376',
+                cited: 0,
+                tags: ['投票权', '控股股东', '公司治理', '股东冲突'],
+                pdf: 'assets/papers/Levit_Malenko_Maug_2026_Voting_Premium_JF.pdf'
+            },
+            {
+                title: "Leader-Follower Dynamics in Shareholder Activism",
+                authors: "Cetemen, D., Cisternas, G., Kolb, A., & Viswanathan, S.",
+                year: 2026, volume: '81', issue: '3', pages: '1377–1436',
+                cited: 0,
+                tags: ['股东积极主义', '信息交易', '搭便车', '价格效率'],
+                pdf: 'assets/papers/Cetemen_Cisternas_Kolb_etal_2026_Leader_Follower_Activism_JF.pdf'
+            },
+            {
+                title: "Size, Returns, and Value: Do Private Equity Firms Allocate Capital According to Manager Skill?",
+                authors: "Braun, R., Dorau, N., Jenkinson, T., & Urban, D.",
+                year: 2026, volume: '81', issue: '3', pages: '1661–1700',
+                cited: 0,
+                tags: ['私募股权', '资本配置', '经理人技能', '基金规模'],
+                pdf: 'assets/papers/Braun_Dorau_Jenkinson_etal_2026_Private_Equity_Capital_Skill_JF.pdf'
+            },
+            {
+                title: "The Effect of Advisors’ Incentives on Clients’ Investments",
+                authors: "Battiston, D., Blanes i Vidal, J., Hortala-Vallve, R., & Lou, D.",
+                year: 2026, volume: '81', issue: '3', pages: '1701–1740',
+                cited: 0,
+                tags: ['投资顾问', '激励扭曲', '监管改革', '投资组合效率'],
+                pdf: 'assets/papers/Battiston_BlanesiVidal_HortalaVallve_etal_2026_Advisors_Incentives_Client_Investments_JF.pdf'
+            },
+            {
+                title: "Model Ambiguity versus Model Misspecification in Dynamic Portfolio Choice",
+                authors: "Maenhout, P. J., Xing, H., & Balter, A. G.",
+                year: 2026, volume: '81', issue: '3', pages: '1741–1796',
+                cited: 0,
+                tags: ['模型模糊性', '模型误设', '动态组合', '稳健控制'],
+                pdf: 'assets/papers/Maenhout_Xing_Balter_2026_Model_Ambiguity_Misspecification_JF.pdf'
+            },
+            {
+                title: "Partisan Entrepreneurship",
+                authors: "Engelberg, J., Guzman, J., Lu, R., & Mullins, W.",
+                year: 2026, volume: '81', issue: '4', pages: '1841–1892',
+                cited: 0,
+                tags: ['政治倾向', '创业活动', '企业家精神', '政党更替'],
+                pdf: 'assets/papers/Engelberg_Guzman_Lu_etal_2026_Partisan_Entrepreneurship_JF.pdf'
+            },
+            {
+                title: "Why Have CEO Pay Levels Become Less Diverse?",
+                authors: "Jochem, T., Ormazabal, G., & Rajamani, A.",
+                year: 2026, volume: '81', issue: '4', pages: '1893–1950',
+                cited: 0,
+                tags: ['CEO薪酬', '薪酬基准', '同行比较', '公司治理'],
+                pdf: 'assets/papers/Jochem_Ormazabal_Rajamani_2026_CEO_Pay_Diversity_JF.pdf'
+            },
+            {
+                title: "Bank Competition Amid Digital Disruption: Implications for Financial Inclusion",
+                authors: "Jiang, E. X., Yu, G. Y., & Zhang, J.",
+                year: 2026, volume: '81', issue: '4', pages: '1951–2004',
+                cited: 0,
+                tags: ['银行竞争', '数字金融', '移动银行', '金融包容'],
+                pdf: 'assets/papers/Jiang_Yu_Zhang_2026_Bank_Competition_Digital_Disruption_JF.pdf'
+            },
+            {
+                title: "The Debt-Equity Spread",
+                authors: "Chen, H., Chen, Z., & Li, J.",
+                year: 2026, volume: '81', issue: '4', pages: '2005–2062',
+                cited: 0,
+                tags: ['债务股权价差', '市场分割', '资产错误定价', '股票债券收益'],
+                pdf: 'assets/papers/Chen_Chen_Li_2026_Debt_Equity_Spread_JF.pdf'
+            },
+            {
+                title: "Detecting Informed Trading Risk from Undercutting Activity",
+                authors: "Barardehi, Y. H., Dixon, P., & Liu, Q.",
+                year: 2026, volume: '81', issue: '4', pages: '2109–2164',
+                cited: 0,
+                tags: ['知情交易', '流动性风险', '订单流', '信息不对称'],
+                pdf: 'assets/papers/Barardehi_Dixon_Liu_2026_Informed_Trading_Undercutting_JF.pdf'
+            },
+            {
+                title: "Quote Competition in Corporate Bonds",
+                authors: "Hendershott, T., Li, D., Livdan, D., et al.",
+                year: 2026, volume: '81', issue: '4', pages: '2165–2216',
+                cited: 0,
+                tags: ['公司债券', '报价竞争', '交易成本', '做市商'],
+                pdf: 'assets/papers/Hendershott_Li_Livdan_etal_2026_Quote_Competition_Corporate_Bonds_JF.pdf'
+            },
+            {
+                title: "Consumption in Asset Returns",
+                authors: "Bryzgalova, S., Huang, J., & Julliard, C.",
+                year: 2026, volume: '81', issue: '4', pages: '2271–2330',
+                cited: 0,
+                tags: ['消费风险', '资产收益', '风险溢价', '递归效用'],
+                pdf: 'assets/papers/Bryzgalova_Huang_Julliard_2026_Consumption_Asset_Returns_JF.pdf'
+            },
+            {
+                title: "Hedger of Last Resort: Evidence from Brazilian FX Interventions, Local Credit, and Global Financial Cycles",
+                authors: "Gonzalez, R. B., Khametshin, D., Peydró, J.-L., & Polo, A.",
+                year: 2026, volume: '81', issue: '4', pages: '2331–2370',
+                cited: 0,
+                tags: ['外汇干预', '本地信贷', '金融传染', '全球金融周期'],
+                pdf: 'assets/papers/Gonzalez_Khametshin_Peydro_etal_2026_FX_Interventions_Local_Credit_JF.pdf'
+            },
+            {
+                title: "Cash Heterogeneity and the Payout Channel of Monetary Policy",
+                authors: "Pazarbaşı, A.",
+                year: 2026, volume: '81', issue: '4', pages: '2371–2418',
+                cited: 0,
+                tags: ['现金持有', '股票回购', '货币政策传导', '资产价格'],
+                pdf: 'assets/papers/Pazarbasi_2026_Cash_Heterogeneity_Payout_Channel_JF.pdf'
+            },
+            {
+                title: "Can Small Businesses Survive Chapter 11?",
+                authors: "Hotchkiss, E., Iverson, B., & Zheng, X.",
+                year: 2026, volume: '81', issue: '5', pages: '2493–2542',
+                cited: 0,
+                tags: ['破产重整', '小微企业', '债权人保护', '企业存续'],
+                pdf: 'assets/papers/Hotchkiss_Iverson_Zheng_2026_Small_Businesses_Chapter_11_JF.pdf'
+            },
+            {
+                title: "Board Dynamics over the Startup Life Cycle",
+                authors: "Ewens, M., & Malenko, N.",
+                year: 2026, volume: '81', issue: '5', pages: '2543–2594',
+                cited: 0,
+                tags: ['创业企业', '董事会', '风险投资', '公司治理'],
+                pdf: 'assets/papers/Ewens_Malenko_2026_Startup_Board_Dynamics_JF.pdf'
+            },
+            {
+                title: "Learning in the Limit: Income Inference from Credit Extensions",
+                authors: "Yin, X.",
+                year: 2026, volume: '81', issue: '5', pages: '2729–2772',
+                cited: 0,
+                tags: ['信用额度', '收入预期', '消费支出', '信贷供给'],
+                pdf: 'assets/papers/Yin_2026_Income_Inference_Credit_Extensions_JF.pdf'
+            },
+            {
+                title: "Twin Defaults and Bank Capital Requirements",
+                authors: "Mendicino, C., Nikolov, K., Rubio-Ramirez, J., et al.",
+                year: 2026, volume: '81', issue: '5', pages: '2887–2932',
+                cited: 0,
+                tags: ['银行资本', '双重违约', '金融稳定', '宏观审慎'],
+                pdf: 'assets/papers/Mendicino_Nikolov_RubioRamirez_etal_2026_Twin_Defaults_Bank_Capital_JF.pdf'
+            },
+            {
+                title: "The Rising Tide Lifts Some Interest Rates: Climate Change, Natural Disasters, and Loan Pricing",
+                authors: "Correa, R., He, A., Herpfer, C., & Lel, U.",
+                year: 2026, volume: '81', issue: '5', pages: '2933–2984',
+                cited: 0,
+                tags: ['气候变化', '自然灾害', '贷款定价', '信用风险'],
+                pdf: 'assets/papers/Correa_He_Herpfer_etal_2026_Climate_Disaster_Loan_Pricing_JF.pdf'
+            },
+            {
+                title: "Climate Change, Demand Uncertainty, and Firms’ Investments: Evidence from Planned Power Plants",
+                authors: "Lin, C., Schmid, T., & Weisbach, M. S.",
+                year: 2026, volume: '81', issue: '5', pages: '2985–3034',
+                cited: 0,
+                tags: ['气候变化', '需求不确定性', '企业投资', '电力行业'],
+                pdf: 'assets/papers/Lin_Schmid_Weisbach_2026_Climate_Change_Investment_Uncertainty_JF.pdf'
+            },
         ]
     },
 
@@ -1758,7 +2038,959 @@ const JOURNALS = {
                 cited: 0,
                 tags: ['时序动量', '趋势跟踪', '期货'],
                 pdf: 'assets/papers/Moskowitz_Ooi_Pedersen_2012_Time_Series_Momentum_JFE.pdf'
-            }
+            },
+            {
+                title: "Implicit extrapolation and the beliefs channel of investment demand",
+                authors: "Liu, H., & Palmer, C.",
+                year: 2026, volume: '175', issue: '1', pages: '104172',
+                cited: 0,
+                tags: ['外推预期', '信念渠道', '房地产投资', '预期调查'],
+                pdf: 'assets/papers/Liu_Palmer_2026_Implicit_Extrapolation_Beliefs_Channel_JFE.pdf'
+            },
+            {
+                title: "Demand disagreement",
+                authors: "Heyerdahl-Larsen, C., & Illeditsch, P.",
+                year: 2026, volume: '175', issue: '1', pages: '104191',
+                cited: 0,
+                tags: ['异质信念', '债券风险溢价', '收益率波动', '期限结构'],
+                pdf: 'assets/papers/Heyerdahl_Larsen_Illeditsch_2026_Demand_Disagreement_JFE.pdf'
+            },
+            {
+                title: "Policy uncertainty reduces green innovation",
+                authors: "Wang, M., Wurgler, J., & Zhang, H.",
+                year: 2026, volume: '175', issue: '1', pages: '104189',
+                cited: 0,
+                tags: ['政策不确定性', '绿色创新', '企业研发', '环境补贴'],
+                pdf: 'assets/papers/Wang_Wurgler_Zhang_2026_Policy_Uncertainty_Green_Innovation_JFE.pdf'
+            },
+            {
+                title: "The canary in the coal decline: Appalachian household finance and the transition from fossil fuels",
+                authors: "Blonz, J., Roth Tran, B., & Troland, E.",
+                year: 2026, volume: '175', issue: '1', pages: '104167',
+                cited: 0,
+                tags: ['家庭金融', '信用评分', '能源转型', '财务困境'],
+                pdf: 'assets/papers/Blonz_RothTran_Troland_2026_Canary_Coal_Decline_JFE.pdf'
+            },
+            {
+                title: "Institutions' return expectations across assets and time",
+                authors: "Dahlquist, M., & Ibert, M.",
+                year: 2026, volume: '175', issue: '1', pages: '104188',
+                cited: 0,
+                tags: ['主观风险溢价', '机构投资者', '预期异质性', '资产配置'],
+                pdf: 'assets/papers/Dahlquist_Ibert_2026_Institutions_Return_Expectations_JFE.pdf'
+            },
+            {
+                title: "Policy news and stock market volatility",
+                authors: "Baker, S. R., Bloom, N., Davis, S. J., & Kost, K.",
+                year: 2026, volume: '175', issue: '1', pages: '104187',
+                cited: 0,
+                tags: ['政策新闻', '股市波动率', '文本分析', 'EMV指数'],
+                pdf: 'assets/papers/Baker_Bloom_Davis_Kost_2026_Policy_News_Market_Volatility_JFE.pdf'
+            },
+            {
+                title: "Discount factors and monetary policy: Evidence from dual-listed stocks",
+                authors: "Vandeweyer, Q., Yang, M., & Yannelis, C.",
+                year: 2026, volume: '175', issue: '1', pages: '104190',
+                cited: 0,
+                tags: ['货币政策传导', '折现率渠道', '双重上市股票', '价格比率'],
+                pdf: 'assets/papers/Vandeweyer_Yang_Yannelis_2026_Discount_Factors_Monetary_Policy_JFE.pdf'
+            },
+            {
+                title: "Securing technological leadership? The cost of export controls on firms",
+                authors: "Crosignani, M., Han, L., Macchiavelli, M., & Silva, A. F.",
+                year: 2026, volume: '175', issue: '1', pages: '104192',
+                cited: 0,
+                tags: ['出口管制', '地缘政治风险', '供应链重构', '企业价值'],
+                pdf: 'assets/papers/Crosignani_Han_Macchiavelli_Silva_2026_Cost_Export_Controls_JFE.pdf'
+            },
+            {
+                title: "How costly are cultural biases? Evidence from FinTech",
+                authors: "D'Acunto, F., Ghosh, P., & Rossi, A. G.",
+                year: 2026, volume: '175', issue: '1', pages: '104202',
+                cited: 0,
+                tags: ['文化偏误', 'P2P借贷', '智能投顾', '族群歧视'],
+                pdf: 'assets/papers/DAcunto_Ghosh_Rossi_2026_Cultural_Biases_FinTech_JFE.pdf'
+            },
+            {
+                title: "Investing in misallocation",
+                authors: "Kılıç, M., & Tüzel, Ş.",
+                year: 2026, volume: '176', issue: '2', pages: '104208',
+                cited: 0,
+                tags: ['资本错配', '边际资本产出', '企业投资', '内生增长'],
+                pdf: 'assets/papers/Kilic_Tuzel_2026_Investing_Misallocation_JFE.pdf'
+            },
+            {
+                title: "Richer earnings dynamics, consumption and portfolio choice over the life cycle",
+                authors: "Gálvez, J., & Paz-Pardo, G.",
+                year: 2026, volume: '176', issue: '2', pages: '104206',
+                cited: 0,
+                tags: ['收入风险', '生命周期', '投资组合选择', '股市参与'],
+                pdf: 'assets/papers/Galvez_PazPardo_2026_Earnings_Dynamics_Portfolio_Choice_JFE.pdf'
+            },
+            {
+                title: "Bank consolidation and uniform pricing",
+                authors: "Granja, J., & Paixão, N.",
+                year: 2026, volume: '176', issue: '2', pages: '104204',
+                cited: 0,
+                tags: ['银行并购', '统一定价', '存款利率', '反垄断'],
+                pdf: 'assets/papers/Granja_Paixao_2026_Bank_Consolidation_Uniform_Pricing_JFE.pdf'
+            },
+            {
+                title: "Public goods under financial distress",
+                authors: "Janas, P.",
+                year: 2026, volume: '176', issue: '2', pages: '104205',
+                cited: 0,
+                tags: ['地方公共品', '市政债券', '大萧条', '财政紧缩'],
+                pdf: 'assets/papers/Janas_2026_Public_Goods_Financial_Distress_JFE.pdf'
+            },
+            {
+                title: "Manufacturing risk-free government debt",
+                authors: "Jiang, Z., Lustig, H., Van Nieuwerburgh, S., & Xiaolan, M. Z.",
+                year: 2026, volume: '176', issue: '2', pages: '104203',
+                cited: 0,
+                tags: ['主权债务', '无风险利率', '财政盈余', '宏观风险'],
+                pdf: 'assets/papers/Jiang_Lustig_VanNieuwerburgh_Xiaolan_2026_Risk_Free_Government_Debt_JFE.pdf'
+            },
+            {
+                title: "Sequential credit markets",
+                authors: "Axelson, U., & Makarov, I.",
+                year: 2026, volume: '176', issue: '2', pages: '104216',
+                cited: 0,
+                tags: ['顺序搜索', '逆向选择', '信贷市场', '中介租金'],
+                pdf: 'assets/papers/Axelson_Makarov_2026_Sequential_Credit_Markets_JFE.pdf'
+            },
+            {
+                title: "Appropriated growth",
+                authors: "Chen, Y., Li, X., Thakor, R. T., & Ward, C.",
+                year: 2026, volume: '176', issue: '2', pages: '104207',
+                cited: 0,
+                tags: ['无形资产投资', '劳动力流动', '代理摩擦', '知识溢出'],
+                pdf: 'assets/papers/Chen_Li_Thakor_Ward_2026_Appropriated_Growth_JFE.pdf'
+            },
+            {
+                title: "Social media as a bank run catalyst",
+                authors: "Cookson, J. A., Fox, C., Gil-Bazo, J., et al.",
+                year: 2026, volume: '176', issue: '2', pages: '104218',
+                cited: 0,
+                tags: ['银行挤兑', '社交媒体', '存款外流', '硅谷银行'],
+                pdf: 'assets/papers/Cookson_Fox_GilBazo_etal_2026_Social_Media_Bank_Run_JFE.pdf'
+            },
+            {
+                title: "Do teams alleviate or exacerbate overreaction in beliefs?",
+                authors: "Barahona, R., Cassella, S., Jansen, K. A. E., & Pezone, V.",
+                year: 2026, volume: '176', issue: '2', pages: '104219',
+                cited: 0,
+                tags: ['信念过度反应', '团队协作', '随机实验', '基金经理'],
+                pdf: 'assets/papers/Barahona_Cassella_Jansen_Pezone_2026_Teams_Overreaction_Beliefs_JFE.pdf'
+            },
+            {
+                title: "The benchmark greenium",
+                authors: "D'Amico, S., Klausmann, J., & Pancost, N. A.",
+                year: 2026, volume: '176', issue: '2', pages: '104217',
+                cited: 0,
+                tags: ['绿色溢价', '绿色债券', 'ESG投资', '期限结构模型'],
+                pdf: 'assets/papers/DAmico_Klausmann_Pancost_2026_Benchmark_Greenium_JFE.pdf'
+            },
+            {
+                title: "Windfall income shocks with finite planning horizons",
+                authors: "Boutros, M.",
+                year: 2026, volume: '176', issue: '2', pages: '104174',
+                cited: 0,
+                tags: ['意外收入', '有限规划视界', '有限理性', '边际消费倾向'],
+                pdf: 'assets/papers/Boutros_2026_Windfall_Income_Shocks_JFE.pdf'
+            },
+            {
+                title: "Regional Banks, Aggregate Effects",
+                authors: "Maingi, Q.",
+                year: 2026, volume: '176', issue: '2', pages: '104226',
+                cited: 0,
+                tags: ['区域银行', '空间模型', '存款再配置', '总量产出'],
+                pdf: 'assets/papers/Maingi_2026_Regional_Banks_Aggregate_Effects_JFE.pdf'
+            },
+            {
+                title: "Prospect theory in the field: Revealed preferences from mutual fund flows",
+                authors: "Han, B., Sui, P., & Yang, W.",
+                year: 2026, volume: '176', issue: '2', pages: '104221',
+                cited: 0,
+                tags: ['前景理论', '基金资金流', '显示性偏好', '离散选择'],
+                pdf: 'assets/papers/Han_Sui_Yang_2026_Prospect_Theory_Mutual_Fund_Flows_JFE.pdf'
+            },
+            {
+                title: "Government bond risk and return in the US and China",
+                authors: "Carpenter, J. N., Lu, F., & Whitelaw, R. F.",
+                year: 2026, volume: '176', issue: '2', pages: '104224',
+                cited: 0,
+                tags: ['债券风险溢价', '利率风险', '期限结构', '中美比较'],
+                pdf: 'assets/papers/Carpenter_Lu_Whitelaw_2026_Government_Bond_Risk_Return_JFE.pdf'
+            },
+            {
+                title: "Intermediation frictions in equity markets",
+                authors: "Seegmiller, B.",
+                year: 2026, volume: '176', issue: '2', pages: '104223',
+                cited: 0,
+                tags: ['中介摩擦', '风险承受力', '资产定价', '经销商银行'],
+                pdf: 'assets/papers/Seegmiller_2026_Intermediation_Frictions_Equity_Markets_JFE.pdf'
+            },
+            {
+                title: "Deep surrogates for finance: With an application to option pricing",
+                authors: "Chen, H., Didisheim, A., & Scheidegger, S.",
+                year: 2026, volume: '177', issue: '3', pages: '104222',
+                cited: 0,
+                tags: ['深度神经网络', '期权定价', '代理模型', '尾部风险'],
+                pdf: 'assets/papers/Chen_Didisheim_Scheidegger_2026_Deep_Surrogates_Option_Pricing_JFE.pdf'
+            },
+            {
+                title: "The secular decline in interest rates and the rise of shadow banks",
+                authors: "Sarto, A., & Wang, O.",
+                year: 2026, volume: '177', issue: '3', pages: '104228',
+                cited: 0,
+                tags: ['影子银行', '低利率', '净息差', '抵押贷款'],
+                pdf: 'assets/papers/Sarto_Wang_2026_Secular_Decline_Shadow_Banks_JFE.pdf'
+            },
+            {
+                title: "Index rebalancing and stock market composition: Do indexes time the market?",
+                authors: "Sammon, M., & Shim, J. J.",
+                year: 2026, volume: '177', issue: '3', pages: '104229',
+                cited: 0,
+                tags: ['指数再平衡', '指数基金', '市场择时', '交易成本'],
+                pdf: 'assets/papers/Sammon_Shim_2026_Index_Rebalancing_Market_Timing_JFE.pdf'
+            },
+            {
+                title: "Constrained by law: The impact of fiduciary duties on portfolios and prices in US equity markets",
+                authors: "Cassella, S., Rizzo, A. E., Spalt, O. G., & Zimmerer, L.",
+                year: 2026, volume: '177', issue: '3', pages: '104227',
+                cited: 0,
+                tags: ['信托责任', '机构投资者', '需求效应', '股票价格'],
+                pdf: 'assets/papers/Cassella_Rizzo_Spalt_Zimmerer_2026_Fiduciary_Duties_Equity_JFE.pdf'
+            },
+            {
+                title: "The incentives of SPAC sponsors",
+                authors: "Feng, F., Nohel, T., Tian, X., et al.",
+                year: 2026, volume: '177', issue: '3', pages: '104220',
+                cited: 0,
+                tags: ['特殊目的收购公司', '发起人激励', '结构估计', '契约摩擦'],
+                pdf: 'assets/papers/Feng_Nohel_Tian_etal_2026_Incentives_SPAC_Sponsors_JFE.pdf'
+            },
+            {
+                title: "Investments that make our homes greener: The role of regulation",
+                authors: "Clara, N., Cocco, J. F., Naaraayanan, S. L., & Sharma, V.",
+                year: 2026, volume: '177', issue: '3', pages: '104236',
+                cited: 0,
+                tags: ['住房节能改造', '监管干预', '租赁市场', '能源效率'],
+                pdf: 'assets/papers/Clara_Cocco_Naaraayanan_Sharma_2026_Greener_Homes_Regulation_JFE.pdf'
+            },
+            {
+                title: "Retail option traders and the implied volatility surface",
+                authors: "Eaton, G. W., Green, T. C., Roseman, B. S., & Wu, Y.",
+                year: 2026, volume: '177', issue: '3', pages: '104238',
+                cited: 0,
+                tags: ['散户期权交易', '隐含波动率曲面', '交易中断', '需求冲击'],
+                pdf: 'assets/papers/Eaton_Green_Roseman_Wu_2026_Retail_Option_Traders_Volatility_JFE.pdf'
+            },
+            {
+                title: "Committing to trade: A theory of intermediation",
+                authors: "Sannino, F.",
+                year: 2026, volume: '178', issue: '4', pages: '104249',
+                cited: 0,
+                tags: ['柠檬市场', '逆向选择', '金融中介', '场外市场'],
+                pdf: 'assets/papers/Sannino_2026_Committing_Trade_Intermediation_JFE.pdf'
+            },
+            {
+                title: "Duration-based stock valuation: Reassessing stock market performance and volatility",
+                authors: "van Binsbergen, J. H.",
+                year: 2026, volume: '178', issue: '4', pages: '104248',
+                cited: 0,
+                tags: ['股权久期', '股权溢价', '超额波动', '长期停滞'],
+                pdf: 'assets/papers/vanBinsbergen_2026_Duration_Based_Stock_Valuation_JFE.pdf'
+            },
+            {
+                title: "Hidden alpha",
+                authors: "Ammann, M., Cochardt, A., Cohen, L., & Heller, S.",
+                year: 2026, volume: '178', issue: '4', pages: '104225',
+                cited: 0,
+                tags: ['内幕交易', '隐藏社交网络', '基金经理', '私有信息'],
+                pdf: 'assets/papers/Ammann_Cochardt_Cohen_Heller_2026_Hidden_Alpha_JFE.pdf'
+            },
+            {
+                title: "Housing affordability and parental income support: The role of mortgage co-signing",
+                authors: "Allen, J., Carmichael, K., Clark, R., et al.",
+                year: 2026, volume: '178', issue: '4', pages: '104239',
+                cited: 0,
+                tags: ['住房可负担性', '按揭共同签署', '代际支持', '借贷约束'],
+                pdf: 'assets/papers/Allen_Carmichael_Clark_etal_2026_Housing_Affordability_CoSigning_JFE.pdf'
+            },
+            {
+                title: "How do income-driven repayment plans benefit student debt borrowers?",
+                authors: "Catherine, S., Ebrahimian, M., & Yannelis, C.",
+                year: 2026, volume: '178', issue: '4', pages: '104253',
+                cited: 0,
+                tags: ['学生贷款', '收入驱动还款', '生命周期模型', '消费平滑'],
+                pdf: 'assets/papers/Catherine_Ebrahimian_Yannelis_2026_Income_Driven_Repayment_JFE.pdf'
+            },
+            {
+                title: "Hurdle rate buffers and bargaining power in asset acquisition",
+                authors: "Barry, J. W., Carlin, B. I., Crane, A. D., & Graham, J. R.",
+                year: 2026, volume: '178', issue: '4', pages: '104240',
+                cited: 0,
+                tags: ['门槛收益率', '议价能力', '并购', 'CFO调查'],
+                pdf: 'assets/papers/Barry_Carlin_Crane_Graham_2026_Hurdle_Rate_Buffers_JFE.pdf'
+            },
+            {
+                title: "Learning by lending securities",
+                authors: "Nurisso, G. C.",
+                year: 2026, volume: '178', issue: '4', pages: '104237',
+                cited: 0,
+                tags: ['证券借贷', '卖空约束', '价格效率', '指数基金'],
+                pdf: 'assets/papers/Nurisso_2026_Learning_Lending_Securities_JFE.pdf'
+            },
+            {
+                title: "Picking partners: Manager selection in private markets",
+                authors: "Goyal, A., Wahal, S., & Yavuz, M. D.",
+                year: 2026, volume: '178', issue: '4', pages: '104250',
+                cited: 0,
+                tags: ['私募股权', '管理人选择', '机构投资者', '业绩追逐'],
+                pdf: 'assets/papers/Goyal_Wahal_Yavuz_2026_Picking_Partners_Manager_Selection_JFE.pdf'
+            },
+            {
+                title: "Innovation spillovers across U.S. tech clusters",
+                authors: "Giroud, X., Liu, E., & Mueller, H.",
+                year: 2026, volume: '179', issue: '5', pages: '104264',
+                cited: 0,
+                tags: ['创新溢出', '科技集群', '企业网络', '空间模型'],
+                pdf: 'assets/papers/Giroud_Liu_Mueller_2026_Innovation_Spillovers_Tech_Clusters_JFE.pdf'
+            },
+            {
+                title: "Intervening against the Fed",
+                authors: "Rodnyansky, A., Timmer, Y., & Yago, N.",
+                year: 2026, volume: '179', issue: '5', pages: '104265',
+                cited: 0,
+                tags: ['外汇干预', '货币政策溢出', '美元债务', '资产负债表渠道'],
+                pdf: 'assets/papers/Rodnyansky_Timmer_Yago_2026_Intervening_Against_Fed_JFE.pdf'
+            },
+            {
+                title: "Liquidity characteristics of market anomalies and institutional trading",
+                authors: "Cao, C., Liang, B., Yao, T., & Zhang, A.",
+                year: 2026, volume: '179', issue: '5', pages: '104254',
+                cited: 0,
+                tags: ['市场异象', '流动性特征', '机构交易', '市场效率'],
+                pdf: 'assets/papers/Cao_Liang_Yao_Zhang_2026_Liquidity_Market_Anomalies_JFE.pdf'
+            },
+            {
+                title: "Partial homeownership: A quantitative analysis",
+                authors: "Brandsaas, E. E., & Kvaerner, J. S.",
+                year: 2026, volume: '179', issue: '5', pages: '104256',
+                cited: 0,
+                tags: ['部分产权住房', '生命周期模型', '住房负担能力', '违约风险'],
+                pdf: 'assets/papers/Brandsaas_Kvaerner_2026_Partial_Homeownership_JFE.pdf'
+            },
+            {
+                title: "Which investors drive anomaly returns and how?",
+                authors: "Li, Y., Sokolinski, S., & Tamoni, A.",
+                year: 2026, volume: '179', issue: '5', pages: '104257',
+                cited: 0,
+                tags: ['异象收益', '投资者结构', '基本面交易', '散户投资者'],
+                pdf: 'assets/papers/Li_Sokolinski_Tamoni_2026_Anomaly_Returns_Investors_JFE.pdf'
+            },
+            {
+                title: "Market feedback: Evidence from the horse’s mouth",
+                authors: "Goldstein, I., Liu, B., & Yang, L.",
+                year: 2026, volume: '180', issue: '6', pages: '104255',
+                cited: 0,
+                tags: ['市场反馈', '企业调查', '股价学习', '真实效应'],
+                pdf: 'assets/papers/Goldstein_Liu_Yang_2026_Market_Feedback_JFE.pdf'
+            },
+            {
+                title: "Dual peer effects and cross-stock predictability",
+                authors: "Avramov, D., Ge, S., Li, S., & Linton, O.",
+                year: 2026, volume: '180', issue: '6', pages: '104274',
+                cited: 0,
+                tags: ['同伴效应', '截面收益预测', '机器学习', '盈利意外'],
+                pdf: 'assets/papers/Avramov_Ge_Li_Linton_2026_Dual_Peer_Effects_JFE.pdf'
+            },
+            {
+                title: "Face-to-face social interactions and local informational advantage",
+                authors: "Lee, R. Y.",
+                year: 2026, volume: '180', issue: '6', pages: '104280',
+                cited: 0,
+                tags: ['面对面交流', '本地信息优势', '共同基金', '软信息'],
+                pdf: 'assets/papers/Lee_2026_Face_To_Face_Social_Interactions_JFE.pdf'
+            },
+            {
+                title: "Past is prologue: Inference from the cross section of returns around an event",
+                authors: "Cohn, J. B., Johnson, T. L., Liu, Z., & Wardlaw, M. I.",
+                year: 2026, volume: '180', issue: '6', pages: '104278',
+                cited: 0,
+                tags: ['事件研究', '截面收益', '混杂事件', '统计推断'],
+                pdf: 'assets/papers/Cohn_Johnson_Liu_Wardlaw_2026_Past_Is_Prologue_JFE.pdf'
+            },
+            {
+                title: "Operational shorting and ETF liquidity provision",
+                authors: "Evans, R. B., Moussawi, R., Pagano, M. S., & Sedunov, J.",
+                year: 2026, volume: '180', issue: '6', pages: '104241',
+                cited: 0,
+                tags: ['ETF基金', '操作型卖空', '流动性提供', '做市商'],
+                pdf: 'assets/papers/Evans_Moussawi_Pagano_Sedunov_2026_Operational_Shorting_JFE.pdf'
+            },
+            {
+                title: "Did pandemic relief fraud inflate house prices?",
+                authors: "Griffin, J. M., Kruger, S., & Mahajan, P.",
+                year: 2026, volume: '180', issue: '6', pages: '104275',
+                cited: 0,
+                tags: ['疫情救助欺诈', '房价', 'PPP贷款', '消费外溢'],
+                pdf: 'assets/papers/Griffin_Kruger_Mahajan_2026_Pandemic_Relief_Fraud_JFE.pdf'
+            },
+            {
+                title: "Foundational processes and growth",
+                authors: "Tham, W. W., Baslandze, S., Sojli, E., & Liu, L.",
+                year: 2026, volume: '180', issue: '6', pages: '104276',
+                cited: 0,
+                tags: ['基础工艺创新', '产品创新', '企业增长', '专利文本'],
+                pdf: 'assets/papers/Tham_Baslandze_Sojli_Liu_2026_Foundational_Processes_JFE.pdf'
+            },
+            {
+                title: "Cashless payment and financial inclusion",
+                authors: "Ouyang, S.",
+                year: 2026, volume: '180', issue: '6', pages: '104277',
+                cited: 0,
+                tags: ['无现金支付', '普惠金融', '信贷可得性', '大型科技平台'],
+                pdf: 'assets/papers/Ouyang_2026_Cashless_Payment_Financial_Inclusion_JFE.pdf'
+            },
+            {
+                title: "Patents that match your standards: Firm-level evidence on competition, innovation and growth",
+                authors: "Bergeaud, A., Schmidt, J., & Zago, R.",
+                year: 2026, volume: '180', issue: '6', pages: '104281',
+                cited: 0,
+                tags: ['技术标准', '专利', '市场竞争', '研发投入'],
+                pdf: 'assets/papers/Bergeaud_Schmidt_Zago_2026_Patents_Match_Standards_JFE.pdf'
+            },
+            {
+                title: "Bonding with risk: Corporate investment and savings in risky financial assets",
+                authors: "Huang, T., & Sacchetto, S.",
+                year: 2026, volume: '181', issue: '7', pages: '104283',
+                cited: 0,
+                tags: ['风险金融资产', '预防性储蓄', '融资缺口', '企业投资'],
+                pdf: 'assets/papers/Huang_Sacchetto_2026_Bonding_With_Risk_JFE.pdf'
+            },
+            {
+                title: "Sustainable investing and market governance",
+                authors: "Chen, A., Gupta, D., & Starmans, J.",
+                year: 2026, volume: '181', issue: '7', pages: '104273',
+                cited: 0,
+                tags: ['可持续投资', '市场治理', '价格信息含量', '代理成本'],
+                pdf: 'assets/papers/Chen_Gupta_Starmans_2026_Sustainable_Investing_JFE.pdf'
+            },
+            {
+                title: "Government litigation risk and the decline in low-income mortgage lending",
+                authors: "Frame, W. S., Gerardi, K., Mayer, E. J., et al.",
+                year: 2026, volume: '181', issue: '7', pages: '104279',
+                cited: 0,
+                tags: ['政府诉讼风险', '抵押贷款', 'FHA抵押贷款保险', '信贷可得性'],
+                pdf: 'assets/papers/Frame_Gerardi_Mayer_etal_2026_Government_Litigation_Risk_JFE.pdf'
+            },
+            {
+                title: "Extrapolators and contrarians: Forecast bias and individual investor stock trading",
+                authors: "Andersen, S., Dimmock, S. G., Nielsen, K. M., & Peijnenburg, K.",
+                year: 2026, volume: '181', issue: '7', pages: '104291',
+                cited: 0,
+                tags: ['预测偏差', '个人投资者', '外推者', '反向交易'],
+                pdf: 'assets/papers/Andersen_Dimmock_Nielsen_Peijnenburg_2026_Extrapolators_Contrarians_JFE.pdf'
+            },
+            {
+                title: "Risk-averse dealers in a risk-free market—The role of trading desk risk limits",
+                authors: "Li, D., Petrasek, L., & Tian, M.",
+                year: 2026, volume: '181', issue: '7', pages: '104290',
+                cited: 0,
+                tags: ['交易商', '风险限额', '国债市场', '流动性'],
+                pdf: 'assets/papers/Li_Petrasek_Tian_2026_Risk_Averse_Dealers_JFE.pdf'
+            },
+            {
+                title: "Flying below the radar: Insider trading by executives below the top",
+                authors: "Hvide, H. K., & Nielsen, K. M.",
+                year: 2026, volume: '181', issue: '7', pages: '104282',
+                cited: 0,
+                tags: ['内部人交易', '非顶层高管', '异常收益', '披露监管'],
+                pdf: 'assets/papers/Hvide_Nielsen_2026_Flying_Below_Radar_JFE.pdf'
+            },
+            {
+                title: "Glass box machine learning and corporate bond returns",
+                authors: "Bell, S., Kakhbod, A., Lettau, M., & Nazemi, A.",
+                year: 2026, volume: '181', issue: '7', pages: '104294',
+                cited: 0,
+                tags: ['可解释机器学习', '公司债收益', '资产定价', '非线性关系'],
+                pdf: 'assets/papers/Bell_Kakhbod_Lettau_Nazemi_2026_Glass_Box_Machine_Learning_JFE.pdf'
+            },
+            {
+                title: "Financial literacy and financial crime: A regression discontinuity approach",
+                authors: "Freed, P. G., & Hackney, J.",
+                year: 2026, volume: '181', issue: '7', pages: '104292',
+                cited: 0,
+                tags: ['金融素养', '金融犯罪', '断点回归', '金融教育'],
+                pdf: 'assets/papers/Freed_Hackney_2026_Financial_Literacy_Crime_JFE.pdf'
+            },
+            {
+                title: "The co-pricing factor zoo",
+                authors: "Dickerson, A., Julliard, C., & Mueller, P.",
+                year: 2026, volume: '182', issue: '8', pages: '104295',
+                cited: 0,
+                tags: ['因子动物园', '联合定价', '公司债', '贝叶斯模型平均'],
+                pdf: 'assets/papers/Dickerson_Julliard_Mueller_2026_Co_Pricing_Factor_Zoo_JFE.pdf'
+            },
+            {
+                title: "Monetary policy transmission through the exchange rate factor structure",
+                authors: "Loualiche, E., Pecora, A. R., Somogyi, F., & Ward, C.",
+                year: 2026, volume: '182', issue: '8', pages: '104305',
+                cited: 0,
+                tags: ['货币政策传导', '汇率因子结构', '跨境资本流动', '银行贷款'],
+                pdf: 'assets/papers/Loualiche_Pecora_Somogyi_Ward_2026_Monetary_Policy_Exchange_Rate_JFE.pdf'
+            },
+            {
+                title: "Out of sight, out of mind: Divestments and the global reallocation of pollutive assets",
+                authors: "Berg, T., Ma, L., & Streitz, D.",
+                year: 2026, volume: '182', issue: '8', pages: '104308',
+                cited: 0,
+                tags: ['撤资', '污染资产', '投资者压力', '全球再配置'],
+                pdf: 'assets/papers/Berg_Ma_Streitz_2026_Divestments_Pollutive_Assets_JFE.pdf'
+            },
+            {
+                title: "Dirty air and green investments: The impact of pollution information on portfolio allocations",
+                authors: "Fisman, R., Ghosh, P., Sarkar, A., & Zhang, J.",
+                year: 2026, volume: '182', issue: '8', pages: '104309',
+                cited: 0,
+                tags: ['空气污染信息', '绿色投资', '投资组合配置', '散户投资者'],
+                pdf: 'assets/papers/Fisman_Ghosh_Sarkar_Zhang_2026_Dirty_Air_Green_Investments_JFE.pdf'
+            },
+            {
+                title: "Government debt management and inflation with real and nominal bonds",
+                authors: "Schmid, L., Valaitis, V., & Villa, A. T.",
+                year: 2026, volume: '182', issue: '8', pages: '104293',
+                cited: 0,
+                tags: ['国债管理', '通胀', '通胀保值债券', '名义债券'],
+                pdf: 'assets/papers/Schmid_Valaitis_Villa_2026_Government_Debt_Management_JFE.pdf'
+            },
+            {
+                title: "Intellectual property protection lost and competition: An examination using large language models",
+                authors: "Acikalin, U. U., Caskurlu, T., Hoberg, G., & Phillips, G. M.",
+                year: 2026, volume: '182', issue: '8', pages: '104306',
+                cited: 0,
+                tags: ['知识产权保护', '市场竞争', '大语言模型', '专利组合'],
+                pdf: 'assets/papers/Acikalin_Caskurlu_Hoberg_Phillips_2026_IP_Protection_Lost_JFE.pdf'
+            },
+            {
+                title: "Are patents with female inventors under-cited? Evidence from text estimation",
+                authors: "Hochberg, Y. V., Kakhbod, A., Li, P., & Sachdeva, K.",
+                year: 2026, volume: '183', issue: '9', pages: '104307',
+                cited: 0,
+                tags: ['女性发明人', '专利被引', '文本估计', '性别差异'],
+                pdf: 'assets/papers/Hochberg_Kakhbod_Li_Sachdeva_2026_Female_Inventors_Patents_JFE.pdf'
+            },
+            {
+                title: "The impact of introducing a (nearly) redundant security: Evidence from Malaysian corporate bonds",
+                authors: "Berndt, A., Helwege, J., Liu, A., & Packer, F.",
+                year: 2026, volume: '183', issue: '9', pages: '104310',
+                cited: 0,
+                tags: ['冗余证券', '伊斯兰债券', '一般均衡', '投资者客户群'],
+                pdf: 'assets/papers/Berndt_Helwege_Liu_Packer_2026_Nearly_Redundant_Security_JFE.pdf'
+            },
+            {
+                title: "Firm-to-firm financial linkages and dollar risk transmission",
+                authors: "Hardy, B., Saffie, F., & Simonovska, I.",
+                year: 2026, volume: '183', issue: '9', pages: '104311',
+                cited: 0,
+                tags: ['企业间金融关联', '美元风险传导', '贸易信贷', '新兴市场'],
+                pdf: 'assets/papers/Hardy_Saffie_Simonovska_2026_Firm_Linkages_Dollar_Risk_JFE.pdf'
+            },
+            {
+                title: "Angels, entrepreneurship, and employment dynamics: Evidence from investor accreditation rules",
+                authors: "Lindsey, L., & Stein, L. C.",
+                year: 2026, volume: '183', issue: '9', pages: '104323',
+                cited: 0,
+                tags: ['天使投资', '创业', '就业动态', '合格投资者'],
+                pdf: 'assets/papers/Lindsey_Stein_2026_Angels_Entrepreneurship_Employment_JFE.pdf'
+            },
+            {
+                title: "Measuring firms’ capability to absorb external knowledge",
+                authors: "Woeppel, M., & Yavuz, M. D.",
+                year: 2026, volume: '183', issue: '9', pages: '104322',
+                cited: 0,
+                tags: ['吸收能力', '外部知识', '专利信息', '创新增长'],
+                pdf: 'assets/papers/Woeppel_Yavuz_2026_Absorb_External_Knowledge_JFE.pdf'
+            },
+            {
+                title: "Blended finance",
+                authors: "Flammer, C., Giroux, T., & Heal, G. M.",
+                year: 2026, volume: '183', issue: '9', pages: '104321',
+                cited: 0,
+                tags: ['混合融资', '优惠资本', '可持续发展', '开发性金融'],
+                pdf: 'assets/papers/Flammer_Giroux_Heal_2026_Blended_Finance_JFE.pdf'
+            },
+            {
+                title: "Asymmetric thin markets",
+                authors: "Fardeau, V.",
+                year: 2026, volume: '183', issue: '9', pages: '104319',
+                cited: 0,
+                tags: ['薄市场', '风险分担', '需求曲线', '价格冲击'],
+                pdf: 'assets/papers/Fardeau_2026_Asymmetric_Thin_Markets_JFE.pdf'
+            },
+            {
+                title: "Trade credit and relationships",
+                authors: "Benguria, F., Garcia-Marin, A., & Schmidt-Eisenlohr, T.",
+                year: 2026, volume: '183', issue: '9', pages: '104320',
+                cited: 0,
+                tags: ['贸易信贷', '长期贸易关系', '合约执行', '国际贸易'],
+                pdf: 'assets/papers/Benguria_GarciaMarin_SchmidtEisenlohr_2026_Trade_Credit_Relationships_JFE.pdf'
+            },
+            {
+                title: "Changing the board game: Horizontal spillovers of gender quotas",
+                authors: "Guiso, L., Schivardi, F., & Zaccaria, L.",
+                year: 2026, volume: '183', issue: '9', pages: '104326',
+                cited: 0,
+                tags: ['董事会性别配额', '连锁董事', '溢出效应', '公司治理'],
+                pdf: 'assets/papers/Guiso_Schivardi_Zaccaria_2026_Gender_Quotas_Spillovers_JFE.pdf'
+            },
+            {
+                title: "Forecast bias across horizons: Inflation expectations and the Treasury yields",
+                authors: "Pang, H.",
+                year: 2026, volume: '183', issue: '9', pages: '104327',
+                cited: 0,
+                tags: ['预测偏差', '通胀预期', '国债收益率', '调查预测'],
+                pdf: 'assets/papers/Pang_2026_Forecast_Bias_Inflation_JFE.pdf'
+            },
+            {
+                title: "Gambling away stability: Sports betting’s impact on vulnerable households",
+                authors: "Baker, S. R., Balthrop, J., Johnson, M. J., et al.",
+                year: 2026, volume: '183', issue: '9', pages: '104330',
+                cited: 0,
+                tags: ['体育博彩', '家庭储蓄', '债务管理', '脆弱家庭'],
+                pdf: 'assets/papers/Baker_Balthrop_Johnson_etal_2026_Sports_Betting_Households_JFE.pdf'
+            },
+            {
+                title: "Aggregate corporate savings, economic uncertainty, and future stock returns",
+                authors: "Lyu, Y.",
+                year: 2026, volume: '183', issue: '9', pages: '104329',
+                cited: 0,
+                tags: ['企业总储蓄', '经济不确定性', '股票收益预测', '预防性储蓄'],
+                pdf: 'assets/papers/Lyu_2026_Aggregate_Corporate_Savings_JFE.pdf'
+            },
+            {
+                title: "Monetary transmission and portfolio rebalancing: A cross-sectional approach",
+                authors: "Lu, X., & Wu, L.",
+                year: 2026, volume: '183', issue: '9', pages: '104324',
+                cited: 0,
+                tags: ['货币政策传导', '组合再平衡', '机构持股', 'FOMC公告'],
+                pdf: 'assets/papers/Lu_Wu_2026_Monetary_Transmission_Rebalancing_JFE.pdf'
+            },
+            {
+                title: "Board connections, firm profitability, and product market actions",
+                authors: "Gopalan, R., Li, R., & Žaldokas, A.",
+                year: 2026, volume: '183', issue: '9', pages: '104332',
+                cited: 0,
+                tags: ['董事会关联', '毛利率', '产品市场行为', '消费品价格'],
+                pdf: 'assets/papers/Gopalan_Li_Zaldokas_2026_Board_Connections_Profitability_JFE.pdf'
+            },
+            {
+                title: "Reaching for influence: Do banks use loans to establish political connections?",
+                authors: "Kaviani, M., Maleki, H., & Savor, P.",
+                year: 2026, volume: '183', issue: '9', pages: '104333',
+                cited: 0,
+                tags: ['政治关联', '银行贷款', '势均力敌选举', '监管压力'],
+                pdf: 'assets/papers/Kaviani_Maleki_Savor_2026_Political_Connections_Loans_JFE.pdf'
+            },
+            {
+                title: "Investor expertise and private investment selection",
+                authors: "Miller, S., Yimfor, E., & Zhang, Y.",
+                year: 2026, volume: '183', issue: '9', pages: '104331',
+                cited: 0,
+                tags: ['投资者专业性', '私募投资', '风险投资', '调查实验'],
+                pdf: 'assets/papers/Miller_Yimfor_Zhang_2026_Investor_Expertise_Private_JFE.pdf'
+            },
+            {
+                title: "Carbon VIX: Carbon price uncertainty and decarbonization investments",
+                authors: "Fuchs, M., Stroebel, J., & Terstegge, J.",
+                year: 2026, volume: '183', issue: '9', pages: '104328',
+                cited: 0,
+                tags: ['碳价不确定性', '碳VIX', '脱碳投资', '期权定价'],
+                pdf: 'assets/papers/Fuchs_Stroebel_Terstegge_2026_Carbon_VIX_JFE.pdf'
+            },
+            {
+                title: "Anatomy of a run: The Terra Luna crash",
+                authors: "Liu, J., Makarov, I., & Schoar, A.",
+                year: 2026, volume: '184', issue: '10', pages: '104359',
+                cited: 0,
+                tags: ['稳定币挤兑', '区块链', '算法稳定币', '链上数据'],
+                pdf: 'assets/papers/Liu_Makarov_Schoar_2026_Anatomy_Of_A_Run_JFE.pdf'
+            },
+            {
+                title: "A New Keynesian model of the term structures of equity and bond returns",
+                authors: "Lopez, P., Vazquez-Grande, F., & Lopez-Salido, D.",
+                year: 2026, volume: '184', issue: '10', pages: '104351',
+                cited: 0,
+                tags: ['新凯恩斯模型', '期限结构', '名义价格刚性', '资产定价'],
+                pdf: 'assets/papers/Lopez_VazquezGrande_LopezSalido_2026_New_Keynesian_Term_Structure_JFE.pdf'
+            },
+            {
+                title: "Can ChatGPT forecast stock price movements? Return predictability and large language models",
+                authors: "Lopez-Lira, A., & Tang, Y.",
+                year: 2026, volume: '184', issue: '10', pages: '104335',
+                cited: 0,
+                tags: ['大语言模型', '收益预测', '新闻情绪', '价格效率'],
+                pdf: 'assets/papers/LopezLira_Tang_2026_ChatGPT_Stock_Returns_JFE.pdf'
+            },
+            {
+                title: "Convenience lost",
+                authors: "Jiang, Z., Richmond, R. J., & Zhang, T.",
+                year: 2026, volume: '184', issue: '10', pages: '104347',
+                cited: 0,
+                tags: ['便利收益', '国债供给', '财政扩张', '铸币税'],
+                pdf: 'assets/papers/Jiang_Richmond_Zhang_2026_Convenience_Lost_JFE.pdf'
+            },
+            {
+                title: "Do proprietary traders provide liquidity?",
+                authors: "Bergman, N. K., Kadan, O., Michaely, R., & Moulton, P. C.",
+                year: 2026, volume: '184', issue: '10', pages: '104325',
+                cited: 0,
+                tags: ['自营交易', '流动性提供', '逆向交易', '中介资产负债表'],
+                pdf: 'assets/papers/Bergman_Kadan_Michaely_Moulton_2026_Proprietary_Traders_Liquidity_JFE.pdf'
+            },
+            {
+                title: "Institutional investor mandates, securities lending, and short-selling constraints",
+                authors: "Sikorskaya, T.",
+                year: 2026, volume: '184', issue: '10', pages: '104349',
+                cited: 0,
+                tags: ['机构投资授权', '证券借贷', '卖空约束', '指数调整'],
+                pdf: 'assets/papers/Sikorskaya_2026_Institutional_Mandates_Short_Selling_JFE.pdf'
+            },
+            {
+                title: "Macroprudential regulation and banks’ supply of liquidity services",
+                authors: "Schroth, J.",
+                year: 2026, volume: '184', issue: '10', pages: '104352',
+                cited: 0,
+                tags: ['宏观审慎监管', '流动性服务', '安全资产', '存款供给'],
+                pdf: 'assets/papers/Schroth_2026_Macroprudential_Regulation_Liquidity_JFE.pdf'
+            },
+            {
+                title: "Private equity for pension plans? Evaluating private equity performance from an investor’s perspective",
+                authors: "Korteweg, A., Panageas, S., & Systla, A.",
+                year: 2026, volume: '184', issue: '10', pages: '104336',
+                cited: 0,
+                tags: ['私募股权', '养老金计划', '风险调整绩效', '管理人准入'],
+                pdf: 'assets/papers/Korteweg_Panageas_Systla_2026_Private_Equity_Pensions_JFE.pdf'
+            },
+            {
+                title: "Segmented Dollar Funding",
+                authors: "Kloks, P., Mattille, E., & Ranaldo, A.",
+                year: 2026, volume: '184', issue: '10', pages: '104348',
+                cited: 0,
+                tags: ['美元融资分割', '抛补利率平价', '外汇掉期', '中介约束'],
+                pdf: 'assets/papers/Kloks_Mattille_Ranaldo_2026_Segmented_Dollar_Funding_JFE.pdf'
+            },
+            {
+                title: "Short versus long-run demand elasticities in asset pricing",
+                authors: "van der Beck, P.",
+                year: 2026, volume: '184', issue: '10', pages: '104337',
+                cited: 0,
+                tags: ['需求弹性', '资产定价', '长短期差异', '价格冲击'],
+                pdf: 'assets/papers/vanderBeck_2026_Demand_Elasticities_Asset_Pricing_JFE.pdf'
+            },
+            {
+                title: "Strategic communication among banks",
+                authors: "Bittner, C., Fecht, F., Pala, M., & Saidi, F.",
+                year: 2026, volume: '184', issue: '10', pages: '104338',
+                cited: 0,
+                tags: ['银行网络', '信息传递', '并购顾问', '监管数据'],
+                pdf: 'assets/papers/Bittner_Fecht_Pala_Saidi_2026_Strategic_Communication_Banks_JFE.pdf'
+            },
+            {
+                title: "Tax loss carryforwards and firms’ risk",
+                authors: "Favilukis, J., Giammarino, R., Pizarro, J., & Simutin, M.",
+                year: 2026, volume: '184', issue: '10', pages: '104356',
+                cited: 0,
+                tags: ['税收亏损结转', '股权风险', '企业波动率', '校准模型'],
+                pdf: 'assets/papers/Favilukis_Giammarino_Pizarro_Simutin_2026_Tax_Loss_Carryforwards_JFE.pdf'
+            },
+            {
+                title: "The passthrough of treasury supply to bank deposit funding",
+                authors: "Li, W., Ma, Y., & Zhao, Y.",
+                year: 2026, volume: '184', issue: '10', pages: '104334',
+                cited: 0,
+                tags: ['国债供给传导', '银行存款', '银行市场势力', '银行放贷'],
+                pdf: 'assets/papers/Li_Ma_Zhao_2026_Treasury_Supply_Bank_Deposits_JFE.pdf'
+            },
+            {
+                title: "AI and perception biases in investments: An experimental study",
+                authors: "Fedyk, A., Kakhbod, A., Li, P., & Malmendier, U.",
+                year: 2026, volume: '185', issue: '11', pages: '104350',
+                cited: 0,
+                tags: ['人工智能投顾', '感知偏差', '实验研究', '代表性不足投资者'],
+                pdf: 'assets/papers/Fedyk_Kakhbod_Li_Malmendier_2026_AI_Perception_Biases_JFE.pdf'
+            },
+            {
+                title: "Bankruptcy lawyers and credit recovery",
+                authors: "Lee, B. J.",
+                year: 2026, volume: '185', issue: '11', pages: '104380',
+                cited: 0,
+                tags: ['破产律师', '家庭信用', '广告效应', '破产申请'],
+                pdf: 'assets/papers/Lee_2026_Bankruptcy_Lawyers_Credit_Recovery_JFE.pdf'
+            },
+            {
+                title: "Charitable capital allocation: Evidence from private foundations",
+                authors: "Lu, Z., & Malliaris, S.",
+                year: 2026, volume: '185', issue: '11', pages: '104377',
+                cited: 0,
+                tags: ['慈善资本配置', '私人基金会', '受助方需求', '捐赠决策'],
+                pdf: 'assets/papers/Lu_Malliaris_2026_Charitable_Capital_Allocation_JFE.pdf'
+            },
+            {
+                title: "Chronologically consistent large language models",
+                authors: "He, S., Lv, L., Manela, A., & Wu, J.",
+                year: 2026, volume: '185', issue: '11', pages: '104374',
+                cited: 0,
+                tags: ['时序一致语言模型', '前视偏差', '训练数据泄漏', '文本分析'],
+                pdf: 'assets/papers/He_Lv_Manela_Wu_2026_Chronologically_Consistent_LLM_JFE.pdf'
+            },
+            {
+                title: "Climate regulatory risks and corporate bonds",
+                authors: "Seltzer, L., Starks, L. T., & Zhu, Q.",
+                year: 2026, volume: '185', issue: '11', pages: '104363',
+                cited: 0,
+                tags: ['气候监管风险', '公司债', '信用评级', '信用利差'],
+                pdf: 'assets/papers/Seltzer_Starks_Zhu_2026_Climate_Regulatory_Risks_JFE.pdf'
+            },
+            {
+                title: "Debt and assets",
+                authors: "Benmelech, E., Kumar, N., & Rajan, R.",
+                year: 2026, volume: '185', issue: '11', pages: '104375',
+                cited: 0,
+                tags: ['资产抵押', '无担保债务', '金融加速器', '企业融资'],
+                pdf: 'assets/papers/Benmelech_Kumar_Rajan_2026_Debt_And_Assets_JFE.pdf'
+            },
+            {
+                title: "Disagreement of disagreement",
+                authors: "Goulding, C. L., Harvey, C. R., & Kurtović, H.",
+                year: 2026, volume: '185', issue: '11', pages: '104379',
+                cited: 0,
+                tags: ['投资者分歧', '资产定价', '过度定价', '截面收益预测'],
+                pdf: 'assets/papers/Goulding_Harvey_Kurtovic_2026_Disagreement_Of_Disagreement_JFE.pdf'
+            },
+            {
+                title: "Discounting timing strategies",
+                authors: "Laarits, T.",
+                year: 2026, volume: '185', issue: '11', pages: '104364',
+                cited: 0,
+                tags: ['择时策略', '投资期限', '多因子超额收益', '长期收益'],
+                pdf: 'assets/papers/Laarits_2026_Discounting_Timing_Strategies_JFE.pdf'
+            },
+            {
+                title: "Do rights offerings reduce bargaining complexity in Chapter 11?",
+                authors: "Seth, G.",
+                year: 2026, volume: '185', issue: '11', pages: '104360',
+                cited: 0,
+                tags: ['配股发行', '破产重整', '议价摩擦', '对冲基金'],
+                pdf: 'assets/papers/Seth_2026_Rights_Offerings_Chapter_11_JFE.pdf'
+            },
+            {
+                title: "Great Recession babies: How are startups shaped by macro conditions at birth?",
+                authors: "Bias, D., & Ljungqvist, A.",
+                year: 2026, volume: '185', issue: '11', pages: '104354',
+                cited: 0,
+                tags: ['初创企业', '大衰退', '宏观印记效应', '企业生存与成长'],
+                pdf: 'assets/papers/Bias_Ljungqvist_2026_Great_Recession_Babies_JFE.pdf'
+            },
+            {
+                title: "Heterogeneous beliefs, asset prices, and business cycles",
+                authors: "Bigio, S., Silva, D., & Zilberman, E.",
+                year: 2026, volume: '185', issue: '11', pages: '104382',
+                cited: 0,
+                tags: ['异质信念', '资产价格', '经济周期', '经营杠杆'],
+                pdf: 'assets/papers/Bigio_Silva_Zilberman_2026_Heterogeneous_Beliefs_Business_Cycles_JFE.pdf'
+            },
+            {
+                title: "Machine-learning about ESG preferences: Evidence from fund flows",
+                authors: "Aragon, G. O., & Chen, S.",
+                year: 2026, volume: '185', issue: '11', pages: '104361',
+                cited: 0,
+                tags: ['环境社会治理偏好', '基金资金流', '机器学习', '显示性偏好'],
+                pdf: 'assets/papers/Aragon_Chen_2026_ESG_Preferences_Fund_Flows_JFE.pdf'
+            },
+            {
+                title: "Related exposures to distressed borrowers and bank lending",
+                authors: "Agarwal, S., Correa, R., Morais, B., et al.",
+                year: 2026, volume: '185', issue: '11', pages: '104376',
+                cited: 0,
+                tags: ['关联风险暴露', '困境借款人', '银行放贷', '信贷登记数据'],
+                pdf: 'assets/papers/Agarwal_Correa_Morais_etal_2026_Related_Exposures_Bank_Lending_JFE.pdf'
+            },
+            {
+                title: "Removing the fine print: Disclosure, standardized products, and consumer outcomes",
+                authors: "Kulkarni, S., Truffa, S., & Iberti, G.",
+                year: 2026, volume: '185', issue: '11', pages: '104353',
+                cited: 0,
+                tags: ['隐性费用', '信息披露', '产品标准化', '消费者违约'],
+                pdf: 'assets/papers/Kulkarni_Truffa_Iberti_2026_Removing_Fine_Print_JFE.pdf'
+            },
+            {
+                title: "Signaling with debt currency choice",
+                authors: "Eren, E., Malamud, S., & Zhou, H.",
+                year: 2026, volume: '185', issue: '11', pages: '104355',
+                cited: 0,
+                tags: ['债务币种选择', '信号传递', '逆向选择', '汇率风险'],
+                pdf: 'assets/papers/Eren_Malamud_Zhou_2026_Signaling_Debt_Currency_JFE.pdf'
+            },
+            {
+                title: "Sustainable organizations",
+                authors: "Geelen, T., Hajda, J., & Starmans, J.",
+                year: 2026, volume: '185', issue: '11', pages: '104357',
+                cited: 0,
+                tags: ['利益相关者治理', '绿色偏好', '控制权配置', '组织可持续性'],
+                pdf: 'assets/papers/Geelen_Hajda_Starmans_2026_Sustainable_Organizations_JFE.pdf'
+            },
+            {
+                title: "The decline of branch banking",
+                authors: "Narayanan, R. P., Ratnadiwakara, D., & Strahan, P. E.",
+                year: 2026, volume: '185', issue: '11', pages: '104383',
+                cited: 0,
+                tags: ['网点银行', '分支机构撤并', '存款利率敏感', '数字化采纳'],
+                pdf: 'assets/papers/Narayanan_Ratnadiwakara_Strahan_2026_Decline_Branch_Banking_JFE.pdf'
+            },
+            {
+                title: "The value of trademarks",
+                authors: "Desai, P., Gavrilova, E., Silva, R. C., & Soares, M.",
+                year: 2026, volume: '185', issue: '11', pages: '104358',
+                cited: 0,
+                tags: ['商标价值', '无形资产', '股票市场反应', '产品发布'],
+                pdf: 'assets/papers/Desai_Gavrilova_Silva_Soares_2026_Value_Of_Trademarks_JFE.pdf'
+            },
+            {
+                title: "True liquidity and fundamental prices: U.S. tick size pilot",
+                authors: "Allena, R., & Chordia, T.",
+                year: 2026, volume: '185', issue: '11', pages: '104362',
+                cited: 0,
+                tags: ['真实流动性', '最小报价单位', '做市商利润', '价格取整效应'],
+                pdf: 'assets/papers/Allena_Chordia_2026_True_Liquidity_Tick_Size_JFE.pdf'
+            },
+            {
+                title: "What can macro-active bond funds tell us about monetary policy change?",
+                authors: "Hong, C. Y., Pan, J., & Tian, S.",
+                year: 2026, volume: '185', issue: '11', pages: '104378',
+                cited: 0,
+                tags: ['宏观主动债券基金', '货币政策', '联邦公开市场委员会', '久期调整'],
+                pdf: 'assets/papers/Hong_Pan_Tian_2026_Macro_Active_Bond_Funds_JFE.pdf'
+            },
+            {
+                title: "Do long-term yields help to estimate short-term risk premia?",
+                authors: "Berardi, A., Brown, R., & Schaefer, S. M.",
+                year: 2026, volume: '186', issue: '12', pages: '104386',
+                cited: 0,
+                tags: ['仿射期限结构模型', '风险溢价估计', '长端收益率', '短期利率预期'],
+                pdf: 'assets/papers/Berardi_Brown_Schaefer_2026_Long_Term_Yields_Risk_Premia_JFE.pdf'
+            },
+            {
+                title: "Political Voice and (Mortgage) Market Participation: Evidence from the dilution of Voting Rights Act",
+                authors: "Park, S., Sarkar, A., & Vats, N.",
+                year: 2026, volume: '186', issue: '12', pages: '104387',
+                cited: 0,
+                tags: ['政治话语权', '抵押贷款申请', '投票权法案', '住房购买'],
+                pdf: 'assets/papers/Park_Sarkar_Vats_2026_Political_Voice_Mortgage_JFE.pdf'
+            },
         ]
     },
 
@@ -1811,7 +3043,159 @@ const JOURNALS = {
                 cited: 0,
                 tags: ['资金流', '价格压力', '收益可预测性'],
                 pdf: 'assets/papers/Lou_2012_Flow_Based_Explanation_Return_Predictability_RFS.pdf'
-            }
+            },
+            {
+                title: "Falling Behind: Has Rising Inequality Fueled the American Debt Boom?",
+                authors: "Drechsel-Grau, M., & Greimel, F.",
+                year: 2026, volume: '39', issue: '2', pages: '459–517',
+                cited: 0,
+                tags: ['收入不平等', '住房市场', '家庭债务', '社会比较'],
+                pdf: 'assets/papers/Drechsel_Grau_Greimel_2026_Falling_Behind_Inequality_Debt_RFS.pdf'
+            },
+            {
+                title: "Option Auctions",
+                authors: "Hendershott, T., Khan, S. A., & Riordan, R.",
+                year: 2026, volume: '39', issue: '3', pages: '783–834',
+                cited: 0,
+                tags: ['期权市场', '订单流付款', '价格改善', '市场结构'],
+                pdf: 'assets/papers/Hendershott_Khan_Riordan_2026_Option_Auctions_RFS.pdf'
+            },
+            {
+                title: "Getting to the Core: Inflation Risks Within and Across Asset Classes",
+                authors: "Fang, X., Liu, Y., & Roussanov, N.",
+                year: 2026, volume: '39', issue: '3', pages: '702–743',
+                cited: 0,
+                tags: ['通货膨胀风险', '资产对冲', '风险溢价', '资产定价'],
+                pdf: 'assets/papers/Fang_Liu_Roussanov_2026_Core_Inflation_Risks_RFS.pdf'
+            },
+            {
+                title: "The Impact of Bank Consolidation on Credit Supply and Performance",
+                authors: "Mayordomo, S., Pavanini, N., & Tarantino, E.",
+                year: 2026, volume: '39', issue: '4', pages: '1077–1115',
+                cited: 0,
+                tags: ['银行并购', '信贷供给', '贷款筛选', '利率'],
+                pdf: 'assets/papers/Mayordomo_Pavanini_Tarantino_2026_Bank_Consolidation_Credit_RFS.pdf'
+            },
+            {
+                title: "Cross-Selling in Bank-Household Relationships: Mechanisms and Implications for Pricing",
+                authors: "Basten, C., & Juelsrud, R.",
+                year: 2026, volume: '39', issue: '6', pages: '1751–1784',
+                cited: 0,
+                tags: ['银行交叉销售', '存款黏性', '贷款定价', '家庭金融'],
+                pdf: 'assets/papers/Basten_Juelsrud_2026_Cross_Selling_Bank_Household_RFS.pdf'
+            },
+            {
+                title: "The Gender Gap in Household Bargaining Power: A Revealed-Preference Approach",
+                authors: "Gu, R., Peng, C., & Zhang, W.",
+                year: 2026, volume: '39', issue: '6', pages: '1611–1653',
+                cited: 0,
+                tags: ['家庭议价权', '性别差异', '风险偏好', '投资决策'],
+                pdf: 'assets/papers/Gu_Peng_Zhang_2026_Gender_Gap_Bargaining_Power_RFS.pdf'
+            },
+            {
+                title: "The Coholding Puzzle: New Evidence from Transaction-Level Data",
+                authors: "Gathergood, J., & Olafsson, A.",
+                year: 2026, volume: '39', issue: '6', pages: '1877–1908',
+                cited: 0,
+                tags: ['家庭金融', '心理账户', '债务与储蓄', '消费行为'],
+                pdf: 'assets/papers/Gathergood_Olafsson_2026_Coholding_Puzzle_RFS.pdf'
+            },
+            {
+                title: "Gender Stereotypes and Entrepreneur Financing",
+                authors: "Hebert, C.",
+                year: 2026, volume: '39', issue: '7', pages: '1970–2017',
+                cited: 0,
+                tags: ['性别歧视', '创业融资', '股权融资', '风险投资'],
+                pdf: 'assets/papers/Hebert_2026_Gender_Stereotypes_Entrepreneur_Financing_RFS.pdf'
+            },
+            {
+                title: "The Broader Role of Venture Capital Due Diligence",
+                authors: "González-Uribe, J., Klingler-Vidra, R., Wang, S., & Yin, X.",
+                year: 2026, volume: '39', issue: '7', pages: '2018–2063',
+                cited: 0,
+                tags: ['风险投资', '尽职调查', '创业企业', '数字能力'],
+                pdf: 'assets/papers/GonzalezUribe_KlinglerVidra_etal_2026_Venture_Capital_Due_Diligence_RFS.pdf'
+            },
+            {
+                title: "Collateral Effects: The Role of FinTech in Small Business Lending",
+                authors: "Beaumont, P., Tang, H., & Vansteenberghe, E.",
+                year: 2026, volume: '39', issue: '7', pages: '2064–2114',
+                cited: 0,
+                tags: ['金融科技', '小企业贷款', '抵押品', '银行信贷'],
+                pdf: 'assets/papers/Beaumont_Tang_Vansteenberghe_2026_FinTech_Small_Business_Lending_RFS.pdf'
+            },
+            {
+                title: "Excess Commitment in R&D",
+                authors: "Guenzel, M., & Liu, T.",
+                year: 2026, volume: '39', issue: '7', pages: '2179–2221',
+                cited: 0,
+                tags: ['研发投资', '承诺升级', '临床试验', '创新'],
+                pdf: 'assets/papers/Guenzel_Liu_2026_Excess_Commitment_Research_Development_RFS.pdf'
+            },
+            {
+                title: "The Structure of Leveraged Buyouts and the Free-Rider Problem",
+                authors: "Burkart, M., Lee, S., & Petri, H.",
+                year: 2026, volume: '39', issue: '7', pages: '2222–2260',
+                cited: 0,
+                tags: ['杠杆收购', '搭便车问题', '收购溢价', '资本结构'],
+                pdf: 'assets/papers/Burkart_Lee_Petri_2026_Leveraged_Buyouts_Free_Rider_RFS.pdf'
+            },
+            {
+                title: "The Intangibles Song in Takeover Announcements: Good Tempo, Hollow Tune",
+                authors: "Filipović, Z. M., & Wagner, A. F.",
+                year: 2026, volume: '39', issue: '7', pages: '2261–2315',
+                cited: 0,
+                tags: ['无形资产', '并购公告', '公告收益', '文本分析'],
+                pdf: 'assets/papers/Filipovic_Wagner_2026_Intangibles_Takeover_Announcements_RFS.pdf'
+            },
+            {
+                title: "The Impact of Carcinogenic Risk Exposure on Housing Values: Estimates from Chemical Reclassifications",
+                authors: "van Binsbergen, J., Cocco, J. F., Grotteria, M., & Naaraayanan, S. L.",
+                year: 2026, volume: '39', issue: '8', pages: '2517–2548',
+                cited: 0,
+                tags: ['癌症风险', '房价', '信息披露', '显著性'],
+                pdf: 'assets/papers/vanBinsbergen_Cocco_etal_2026_Carcinogenic_Risk_Housing_Values_RFS.pdf'
+            },
+            {
+                title: "Green Investing and Political Behavior",
+                authors: "Heeb, F., Kölbel, J. F., Ramelli, S., & Vasileva, A.",
+                year: 2026, volume: '39', issue: '9', pages: '2769–2820',
+                cited: 0,
+                tags: ['绿色投资', '政治行为', '挤出效应', '气候政策'],
+                pdf: 'assets/papers/Heeb_Kolbel_etal_2026_Green_Investing_Political_Behavior_RFS.pdf'
+            },
+            {
+                title: "ESG Shocks in Global Supply Chains",
+                authors: "Bisetti, E., She, G., & Žaldokas, A.",
+                year: 2026, volume: '39', issue: '9', pages: '2821–2857',
+                cited: 0,
+                tags: ['ESG冲击', '全球供应链', '进口贸易', '投资者压力'],
+                pdf: 'assets/papers/Bisetti_She_Zaldokas_2026_ESG_Shocks_Supply_Chains_RFS.pdf'
+            },
+            {
+                title: "Smokestacks and the Swamp",
+                authors: "Bisetti, E., Lewellen, S., Sarkar, A., & Zhao, X.",
+                year: 2026, volume: '39', issue: '9', pages: '2858–2900',
+                cited: 0,
+                tags: ['政治偏好', '工业污染', '污染转移', '企业成本'],
+                pdf: 'assets/papers/Bisetti_Lewellen_etal_2026_Smokestacks_Swamp_RFS.pdf'
+            },
+            {
+                title: "Machine Learning and the Implementable Efficient Frontier",
+                authors: "Jensen, T. I., Kelly, B., Malamud, S., & Pedersen, L. H.",
+                year: 2026, volume: '39', issue: '10', pages: '3035–3078',
+                cited: 0,
+                tags: ['机器学习', '有效前沿', '交易成本', '投资组合'],
+                pdf: 'assets/papers/Jensen_Kelly_etal_2026_Machine_Learning_Efficient_Frontier_RFS.pdf'
+            },
+            {
+                title: "Is Fraud Contagious? Social Connections and the Looting of COVID Relief Programs",
+                authors: "Griffin, J. M., Kruger, S., & Mahajan, P.",
+                year: 2026, volume: '39', issue: '11', pages: '3498–3544',
+                cited: 0,
+                tags: ['欺诈传染', '社交网络', '新冠疫情救济', '金融科技贷款'],
+                pdf: 'assets/papers/Griffin_Kruger_Mahajan_2026_Fraud_Contagious_COVID_Relief_RFS.pdf'
+            },
         ]
     }
 };

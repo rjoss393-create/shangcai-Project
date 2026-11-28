@@ -20,9 +20,9 @@ GRAPH_IDS: Final[dict[str, str]] = {
     "v6": "统一知识星系（v6）",
     "v12": "统一知识星系（v12）",
     # ★ 2026-09-25：课程星系新增四门课程图谱（与 invest/ma/corp_fin 完全同 schema）
-    "py": "Python",
+    "py": "Python与机器学习",
     "esg_t": "ESG（理论）",
-    "esg_p": "ESG（应用）",
+    "esg_p": "ESG（实务）",
     "xi_eco": "习近平经济思想专题",
 }
 

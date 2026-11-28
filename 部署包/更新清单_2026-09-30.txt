@@ -1,0 +1,68 @@
+部署更新包_2026-09-30.zip  ·  更新清单.txt
+==============================================================================
+基线：版本库提交 95cda5b 的文件树 + 部署更新包_2026-09-2{2,3,4,5,9}.zip 覆盖后的状态；本次 = 该状态 → 当前工作区（2026-09-30 单件修复：境外指数走势图出现「未来交易日」——图上冒出 9/30 12:42 这类尚未发生的时间点。根因不是行情 API，而是后端四处拿本机时钟 date.today() 当「最近一个交易日」，北京时间上午把美东 09-29 的数据贴上了 09-30 的标签。修法：日期一律取数据源给出的真实交易日（腾讯分时接口 data.<code>.data.date 字段，老代码把它丢掉了）；新增 _exclude_day 按真实日期精确排除当日会话，替代写死的 daily[:-1]；_tx_lead_daily_rows 不再自行裁日期；把 _relabel_newest_session() 改成「调用即抛 RuntimeError」的守卫，从根上禁止改写交易日。本次改 2 个文件、前端 0 改、数据 0 改，单测 176 passed（上一版 172））
+生成时间：2026-09-30 11:13:35
+
+用法：解压后整体覆盖到服务器项目根目录，保持目录结构（不要把文件挑出来手拷）。本次全部是「替换」、没有新增、不需要清任何 backend/cache/ 目录、没有必须做的手工步骤。本次前端一行未改，前端交付文件与 09-29 包逐字节相同。详见 更新说明.md 第 0 节与 4.1 第 3 条（那里有一键检查「是否还有未来交易日」的脚本）。
+
+【替换】 2 个
+------------------------------------------------------------------------------
+  backend/controller/media.py
+      体积 70,383 字节  SHA256 dc2b46a579d76de9bebd576a380952613868c68ea30369243b314478085f273b
+  backend/tests/test_media_api.py
+      体积 52,496 字节  SHA256 c3272e89a3772272cadc81ab3fa5f086e9703c1de6d45405914fc28e7aa9fe82
+
+【替换（可选）】 1 个
+------------------------------------------------------------------------------
+  .gitignore
+      体积 2,731 字节  SHA256 3c511febb69701583270acccd0134eec44c0ee9bde40d3a6c4e575ce7bd20ad5
+
+【说明】 1 个
+------------------------------------------------------------------------------
+  更新说明.md
+      体积 16,394 字节  SHA256 e2dabf0ae593dc91413de51c28298a2c805dc1e2c518367bcb7628c29985a564
+
+==============================================================================
+==============================================================================
+包内不含（都不需要更新、不用重传）：
+  data/layered/*.json（11 个图谱数据，一字未动）
+  data/media/（videos / papers / books / textbooks / comics / graphs 全部一字未动）
+  backend/cache/（运行期缓存，本次不用清）
+  backend/{agent,src}/、run_rag.py（Agent 层未改动）
+  前端全部文件（index.html、js/*、css/* 与 09-29 包逐字节相同，本次一行未改）
+  .git/ .workbuddy/ 书/ 知识点小漫画/ 数据/ newcssSUFE-Knowledge-Galaxy/
+  三大期刊论文/ 修改指数图/ 对接材料/
+  根目录散件：requirements.txt 测试环境说明.md controller.txt 启动网页.bat
+  backend/config.json（含明文密钥，绝不打包；服务器上已有自己的那份）
+
+★ 包只管「替换 / 新增」，不会删除服务器上的文件。本次没有需要删除的文件。
+  （data/media/papers/ 下 13 个旧命名论文 PDF 是 09-25 之前的历史遗留，若之前已清则忽略；
+   见更新说明.md 第 6 节）
+
+★ 本次 .gitignore 属「可选」：它只服务版本库，与服务器运行无关，不放也能正常跑。
+
+更新后自检：
+  curl -s http://127.0.0.1:8000/health            # → {"status":"ok","agent":true}
+  # ★★★ 最重要的一条：图上不得出现「未来交易日」（本次修的就是这个）
+  #   跑一遍下面这段，检查所有指数、所有 K 线日期是否晚于今天；任何一行出现越界即为没修好
+  #   python - <<'PY'
+  #   import datetime,json,urllib.request
+  #   T=datetime.date.today().isoformat(); print('本机日期:',T)
+  #   for s in ('sh000001','sz399001','sz399006','sh000688','bj899050','rt_hkHSI','gb_ixic','gb_dji'):
+  #       b=urllib.request.urlopen(f'http://127.0.0.1:8000/api/kline?secid={s}',timeout=30).read()
+  #       kl=json.loads(b)['data']['klines']
+  #       d=sorted({r.split(',')[0].split(' ')[0] for r in kl})
+  #       bad=[x for x in d if x>T]
+  #       print(f'  {s:<10} n={len(kl):<5} {d[0]}~{d[-1]}  {"!! 越界 "+",".join(bad) if bad else "ok"}')
+  #   PY
+  # 期望 → 8 行全 ok。本机 2026-09-30 实测：A股 240 根 ~09-30；恒生 260 根 ~09-30；
+  #        纳指/道指 330 根 ~09-29（美东 09-29 收盘 = 北京 09-30 凌晨，所以末日是 09-29，正确）
+  #
+  # ★ 8 个指数根数（与上一版一致，本次没改 A 股逻辑）
+  for s in sh000001 sz399001 sz399006 sh000688 bj899050 rt_hkHSI gb_ixic gb_dji; do curl -s -o /dev/null -w "$s %{http_code} %{time_total}s\n" "http://127.0.0.1:8000/api/kline?secid=$s"; done
+  # 期望 → 8 行全 200；根数 A股 240 / 恒生 260 / 纳指 330 / 道指 330（美股盘中会累积到约 390）
+  # ★ 境外指数必须「5 个交易日 + 每天点数一致」：恒生 5×52、纳指/道指 5×66（本机实测）
+  # ★ 图谱数据未受影响：v12 应为 33377 nodes / 59635 edges
+  curl -s -X POST -H 'Content-Type: application/json' -d '{"graph_id":"v12"}' http://127.0.0.1:8000/api/graph/load | grep -o '"nodes":\[[^]]*' | head -c 60
+  grep -c 'src="http\|href="http\|src="//\|href="//' 前端/SUFE-Knowledge-Galaxy/index.html      # → 0
+  cd backend && python -m pytest -q               # → 176 passed（上一版 172）

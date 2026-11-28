@@ -100,6 +100,16 @@ body{
     font-family:"Times New Roman", serif;
     font-size:18px;
 }
+/* 品牌口号（2026-10-17 新增）：顶栏英文副标题下方一行小字 */
+.title-slogan{
+    margin-top:2px;
+    font-family:"Source Han Serif SC","思源宋体",serif;
+    font-size:13px;
+    letter-spacing:3px;      /* 中文口号拉开字距，更像标语 */
+    color:rgba(255,255,255,0.85);
+    white-space:nowrap;
+}
+
 
 /* 米白导航 */
 .navigation{

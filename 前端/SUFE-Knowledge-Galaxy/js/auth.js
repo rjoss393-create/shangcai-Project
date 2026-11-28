@@ -839,6 +839,11 @@
         bindLoginEvents();
         renderNavUser();
         refreshGuards();
+        /* ★ URL 带 ?guest=1 时自动进入游客模式（演示/自动化截图用） */
+        if (/[?&]guest=1/.test((typeof location !== 'undefined' && location.search) || '')) {
+            handleGuestEnter();
+            return;
+        }
         await restoreSession();
     }
 

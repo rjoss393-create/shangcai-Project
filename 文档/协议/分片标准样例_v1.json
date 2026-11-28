@@ -1,0 +1,400 @@
+{
+  "graph_id": "v13_macro_finance",
+  "title": "宏观金融分片标准样例：第一章 第1节（3 个知识点，六层齐全）",
+  "schema": "layered-knowledge-graph",
+  "version": "1.1",
+  "source": [
+    "宏观金融知识点.docx",
+    "知识星系图谱数据格式规范_v1.md",
+    "交付补充说明_与现网效果对齐_v1.md"
+  ],
+  "source_metadata": {
+    "note": "这是给第2、第3位制作者的字段级样例，不是交付件。数据取自已通过的 galaxy_v13.json 第一章第1节前3个知识点，仅把 id 换成合并用的 20001 段。",
+    "role": "sample",
+    "scope": "第一章 第1节 的前 3 个知识点（真实交付时应为 20 个）",
+    "counts": {
+      "macro": 1,
+      "meso": 1,
+      "micro": 3,
+      "explanation": 3,
+      "detail": 3,
+      "nodes": 11,
+      "edges": 12
+    },
+    "id_rules": {
+      "macro": "kp_macro_{200+章序号}，第一章 201 … 第七章 207",
+      "meso": "kp_meso_{2000+(章-1)*7+节}，第一章第1节 2001",
+      "micro": "kp_micro_{20000+K编号}，K-0001→20001，K-0980→20980",
+      "explanation": "把 micro 的数字前缀换成 kp_l4_",
+      "detail": "kp_l5_{micro数字}_{类型首字母}{序号}，类型首字母 f公式 c案例 d争议 h历史 p人物",
+      "cluster_id": "从 301 起，编号顺序与 meso 一致（避开现网已占的 0~101）"
+    },
+    "merge_notes": [
+      "不含 domain 节点：macro.parent_id 直接写 kp_domain_001，由主控统一建（§8.1）",
+      "不含 domain→macro 的包含边：合并时由主控按 parent_id 生成，片内不写悬空边",
+      "跨片的横向边不放本文件，一律写进 .cross.json，只写目标名称不写 id（§8.3）",
+      "本地预览时：临时在 nodes 顶部加一个 kp_domain_001 节点即可，合并前删掉"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "kp_macro_201",
+      "name": "宏观经济学基础",
+      "label": "宏观经济学基础",
+      "level": "macro",
+      "type": "macro",
+      "parent_id": "kp_domain_001",
+      "parents": [
+        "kp_domain_001"
+      ],
+      "domain": "宏观金融",
+      "source_origin": "original"
+    },
+    {
+      "id": "kp_meso_2001",
+      "name": "国民收入核算与经济指标",
+      "label": "国民收入核算与经济指标",
+      "level": "meso",
+      "type": "meso",
+      "parent_id": "kp_macro_201",
+      "parents": [
+        "kp_macro_201"
+      ],
+      "domain": "宏观金融",
+      "source_origin": "original"
+    },
+    {
+      "id": "kp_micro_20001",
+      "name": "国内生产总值 (GDP)",
+      "label": "国内生产总值 (GDP)",
+      "level": "micro",
+      "type": "micro",
+      "parent_id": "kp_meso_2001",
+      "parents": [
+        "kp_meso_2001"
+      ],
+      "domain": "宏观金融",
+      "domains": [
+        "宏观金融"
+      ],
+      "disciplines": [
+        "宏观经济学"
+      ],
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "GDP",
+          "国民收入核算",
+          "最终产品"
+        ]
+      },
+      "difficulty": 2,
+      "importance": 1.0,
+      "core": true,
+      "description": "",
+      "is_seed": false,
+      "cluster_id": 201,
+      "cluster_name": "国民收入核算与经济指标",
+      "source_origin": "original",
+      "cluster_ids": [
+        201
+      ],
+      "is_cross_cluster": false
+    },
+    {
+      "id": "kp_micro_20002",
+      "name": "国民生产总值 (GNP)",
+      "label": "国民生产总值 (GNP)",
+      "level": "micro",
+      "type": "micro",
+      "parent_id": "kp_meso_2001",
+      "parents": [
+        "kp_meso_2001"
+      ],
+      "domain": "宏观金融",
+      "domains": [
+        "宏观金融"
+      ],
+      "disciplines": [
+        "宏观经济学"
+      ],
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "GNP",
+          "国民收入",
+          "要素收入"
+        ]
+      },
+      "difficulty": 2,
+      "importance": 0.9,
+      "core": true,
+      "description": "",
+      "is_seed": false,
+      "cluster_id": 201,
+      "cluster_name": "国民收入核算与经济指标",
+      "source_origin": "original",
+      "cluster_ids": [
+        201
+      ],
+      "is_cross_cluster": false
+    },
+    {
+      "id": "kp_micro_20003",
+      "name": "国民可支配收入 (GNDI)",
+      "label": "国民可支配收入 (GNDI)",
+      "level": "micro",
+      "type": "micro",
+      "parent_id": "kp_meso_2001",
+      "parents": [
+        "kp_meso_2001"
+      ],
+      "domain": "宏观金融",
+      "domains": [
+        "宏观金融"
+      ],
+      "disciplines": [
+        "宏观经济学"
+      ],
+      "tags": {
+        "type": "知识点",
+        "keywords": [
+          "GNDI",
+          "可支配收入",
+          "经常转移"
+        ]
+      },
+      "difficulty": 2,
+      "importance": 0.95,
+      "core": true,
+      "description": "",
+      "is_seed": false,
+      "cluster_id": 201,
+      "cluster_name": "国民收入核算与经济指标",
+      "source_origin": "original",
+      "cluster_ids": [
+        201
+      ],
+      "is_cross_cluster": false
+    },
+    {
+      "id": "kp_l4_20001",
+      "name": "国内生产总值 (GDP)的解释",
+      "label": "国内生产总值 (GDP)的解释",
+      "level": "explanation",
+      "type": "explanation",
+      "parent_id": "kp_micro_20001",
+      "parents": [
+        "kp_micro_20001"
+      ],
+      "role": "explanation",
+      "content": "一定时期内一国境内生产的全部最终产品和服务的市场价值总和。按支出法核算为消费、投资、政府购买与净出口之和，是衡量经济活动规模与经济增长的核心指标。",
+      "source_origin": "original",
+      "cluster_id": 201,
+      "cluster_ids": [
+        201
+      ]
+    },
+    {
+      "id": "kp_l4_20002",
+      "name": "国民生产总值 (GNP)的解释",
+      "label": "国民生产总值 (GNP)的解释",
+      "level": "explanation",
+      "type": "explanation",
+      "parent_id": "kp_micro_20002",
+      "parents": [
+        "kp_micro_20002"
+      ],
+      "role": "explanation",
+      "content": "一国国民拥有的生产要素在一定时期内所生产的最终产品与服务的市场价值，等于GDP加上本国居民在国外的要素收入，再减去外国居民在本国的要素收入，反映国民收入归属。",
+      "source_origin": "original",
+      "cluster_id": 201,
+      "cluster_ids": [
+        201
+      ]
+    },
+    {
+      "id": "kp_l4_20003",
+      "name": "国民可支配收入 (GNDI)的解释",
+      "label": "国民可支配收入 (GNDI)的解释",
+      "level": "explanation",
+      "type": "explanation",
+      "parent_id": "kp_micro_20003",
+      "parents": [
+        "kp_micro_20003"
+      ],
+      "role": "explanation",
+      "content": "一国国民在初次与再分配后可用于最终消费与储蓄的总收入，等于国民总收入加上来自国外的经常转移净额，比国民总收入更准确地反映居民的实际购买力。",
+      "source_origin": "original",
+      "cluster_id": 201,
+      "cluster_ids": [
+        201
+      ]
+    },
+    {
+      "id": "kp_l5_20001_f1",
+      "name": "GDP 三面等值核算",
+      "label": "GDP 三面等值核算",
+      "level": "detail",
+      "type": "detail",
+      "parent_id": "kp_micro_20001",
+      "parents": [
+        "kp_micro_20001"
+      ],
+      "detail_type": "formula",
+      "content": "GDP 是核算期内一国常住单位生产活动最终成果的总量指标，理论上有三种等价口径：生产法按增加值加总（总产出减中间投入）、收入法按劳动者报酬、生产税净额、固定资产折旧与营业盈余加总、支出法按消费加投资加净出口加总。三者核算结果在统计口径一致时应当相等，这是国民账户体系的基石。开放经济下还需加入国际要素收支才能完整反映本国居民实际所得。",
+      "cluster_id": 201,
+      "cluster_ids": [
+        201
+      ],
+      "cluster_name": "国民收入核算与经济指标",
+      "is_cross_cluster": false,
+      "source_origin": "extension"
+    },
+    {
+      "id": "kp_l5_20002_f1",
+      "name": "GNP 与 GDP 的关系",
+      "label": "GNP 与 GDP 的关系",
+      "level": "detail",
+      "type": "detail",
+      "parent_id": "kp_micro_20002",
+      "parents": [
+        "kp_micro_20002"
+      ],
+      "detail_type": "formula",
+      "content": "GNP 以国民（居民）为核算主体，GDP 以国土（地理）为核算主体，两者差在净要素收入（本国居民在境外取得的要素收入减去外国居民在本国取得的要素收入）。当净要素收入为正时 GNP 大于 GDP。现代国民账户已逐步用国民总收入 GNI 取代 GNP 概念，二者在统计定义上完全对应，中国自 1993 年起在核算体系中以 GNI 表述。",
+      "cluster_id": 201,
+      "cluster_ids": [
+        201
+      ],
+      "cluster_name": "国民收入核算与经济指标",
+      "is_cross_cluster": false,
+      "source_origin": "extension"
+    },
+    {
+      "id": "kp_l5_20003_d1",
+      "name": "GNDI 口径之争",
+      "label": "GNDI 口径之争",
+      "level": "detail",
+      "type": "detail",
+      "parent_id": "kp_micro_20003",
+      "parents": [
+        "kp_micro_20003"
+      ],
+      "detail_type": "debate",
+      "content": "国民可支配收入 GNDI 在 GNI 基础上再加经常转移净额（如侨汇、无偿援助、对外援助），反映一国居民真正可支配的收入。学界对其核算口径存在争论：一是经常转移与资本转移的边界在实践划分并不清晰；二是跨境电子商务与数字服务贸易兴起后，要素收入归属难辨；三是跨国企业利润转移使收入法核算失真，直接削弱 GNDI 作为福利指标的代表性。",
+      "cluster_id": 201,
+      "cluster_ids": [
+        201
+      ],
+      "cluster_name": "国民收入核算与经济指标",
+      "is_cross_cluster": false,
+      "source_origin": "extension"
+    }
+  ],
+  "edges": [
+    {
+      "source": "kp_macro_201",
+      "target": "kp_meso_2001",
+      "relation": "包含",
+      "layer": "hier",
+      "relation_note": "macro 包含 meso",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_meso_2001",
+      "target": "kp_micro_20001",
+      "relation": "包含",
+      "layer": "hier",
+      "relation_note": "meso 包含 micro",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_meso_2001",
+      "target": "kp_micro_20002",
+      "relation": "包含",
+      "layer": "hier",
+      "relation_note": "meso 包含 micro",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_meso_2001",
+      "target": "kp_micro_20003",
+      "relation": "包含",
+      "layer": "hier",
+      "relation_note": "meso 包含 micro",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_micro_20001",
+      "target": "kp_l4_20001",
+      "relation": "包含",
+      "layer": "hier",
+      "relation_note": "micro 包含 explanation",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_micro_20002",
+      "target": "kp_l4_20002",
+      "relation": "包含",
+      "layer": "hier",
+      "relation_note": "micro 包含 explanation",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_micro_20003",
+      "target": "kp_l4_20003",
+      "relation": "包含",
+      "layer": "hier",
+      "relation_note": "micro 包含 explanation",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_micro_20001",
+      "target": "kp_l5_20001_f1",
+      "relation": "包含",
+      "layer": "hier",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_micro_20002",
+      "target": "kp_l5_20002_f1",
+      "relation": "包含",
+      "layer": "hier",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_micro_20003",
+      "target": "kp_l5_20003_d1",
+      "relation": "包含",
+      "layer": "hier",
+      "confidence": 1.0,
+      "source_origin": "original"
+    },
+    {
+      "source": "kp_micro_20001",
+      "target": "kp_micro_20002",
+      "relation": "前置",
+      "layer": "micro",
+      "confidence": 1.0,
+      "source_origin": "extension"
+    },
+    {
+      "source": "kp_micro_20002",
+      "target": "kp_micro_20003",
+      "relation": "前置",
+      "layer": "micro",
+      "confidence": 1.0,
+      "source_origin": "extension"
+    }
+  ]
+}

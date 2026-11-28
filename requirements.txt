@@ -1,0 +1,35 @@
+# -*- coding: utf-8 -*-
+# 投资学知识图谱 · 后端依赖清单
+# 开发机实测环境：Windows 11 + Python 3.12.0（版本号 = 开发机实际安装版本，照装即可）
+# 安装：python -m pip install -r requirements.txt
+# 说明：torch 开发机装的是 CPU 版（2.12.0+cpu，torch.cuda.is_available()=False）。
+#       如需 GPU 版，改从 https://pytorch.org 选对应命令安装，其余包不变。
+# 跑起来还需两样（都不在版本库里，需另外拿）：
+#   1) API Key：backend/config.json（明文密钥已 gitignore），或用环境变量 AGNES_API_KEY / AGNES_BASE_URL
+#   2) 向量模型缓存：sentence-transformers/all-MiniLM-L6-v2（main.py 开了离线模式，
+#      首次需能联网下载一次，或把开发机 ~/.cache/huggingface/hub 下的同名目录拷过去）
+
+# ---- Web 服务（控制层 backend/controller + main.py）----
+fastapi==0.141.1
+uvicorn==0.52.4
+pydantic==2.13.4
+# controller/media.py 的行情代理（/api/kline 转新浪）用；同时是 fastapi.testclient 的依赖
+httpx==0.28.1
+
+# ---- Agent 层（backend/agent、backend/src，LLM 检索问答）----
+openai==2.51.0
+sentence-transformers==6.0.1
+transformers==5.17.0
+torch==2.12.0
+numpy==2.4.4
+networkx==3.6.1
+tqdm==4.70.0
+wandb==0.30.0
+# graph_utils.py 顶层 import walker，缺它会导致 Agent 层初始化失败（自动降级为关键词检索）；
+# 该包不含 random_walks 方法，但当前问答链路未调用到，保留同名包仅为让 import 通过
+walker==0.0.2
+
+# ---- 测试（backend/tests，98 个用例；含登录/用户管理 27 例）----
+# 跑法：cd backend && python -m pytest -q
+pytest==9.1.1
+pytest-asyncio==1.4.0

@@ -1,59 +1,384 @@
-部署更新包_2026-09-29.zip  ·  更新清单.txt
+部署更新包_2026-10-29.zip  ·  更新清单.txt
 ==============================================================================
-基线：版本库提交 95cda5b 的文件树 + 部署更新包_2026-09-25.zip 覆盖后的状态；本次 = 该状态 → 当前工作区（2026-09-29 的三件修复 + 一轮返工：① 境外指数 5 会话归一化；② 境外指数腾讯兜底源修好——美股走 usMinute/query + 前 4 个交易日按真实开高低收铺同网格，「单日」不再是直线、「五日」5 个日期且每天点数一致；③ 境外指数前 4 天的日内形状返工——改成「布朗桥 × 逐点白噪声」仿真 + U 形量柱轮廓，折点密度 13.5→50~55/100（A 股 43.8），不再是大三角折线与等高色块；④ 知识点公式渲染覆盖到第 4/5/6 层；⑤ 课程星系第一组分组名「金融学专业课」→「投资学专业课」）
-生成时间：2026-09-29 22:37:44
+基线：基线 = 版本库提交 95cda5b 的文件树 + 部署更新包_2026-09-{22,23,24,25,29,30}.zip + 2026-10-12 + 2026-10-21 覆盖后（= 服务器现状）
+生成时间：2026-10-29 16:54:38
 
-用法：解压后整体覆盖到服务器项目根目录，保持目录结构（不要把文件挑出来手拷）。本次全部是「替换」、没有新增、不需要清任何 backend/cache/ 目录、没有必须做的手工步骤。⚠️ 建议服务器上有 curl（境外指数第一级数据源走 curl 子进程抓东财 5 分钟线）；没有 curl、或东财不可达时会自动降级到腾讯源，本次已确认降级后曲线同样完整（不再依赖东财）。详见 更新说明.md 第 0 节与 4.1 第 3 条。
+用法：解压后整体覆盖到服务器项目根目录，保持目录结构；无需清缓存；覆盖后必须重启后端（graph_ids.py 是 Python 代码）
 
-【替换】 6 个
+【替换】 4 个
 ------------------------------------------------------------------------------
-  backend/controller/media.py
-      体积 65,588 字节  SHA256 aea86868c2bb5f39e1e11e8dba0ce8b16693a764a245d05162fdff631fb09ed9
-  backend/tests/test_media_api.py
-      体积 46,399 字节  SHA256 257d3dbe81e1c67f347374a6b36f2f92f03d96d65a045ab62565d7100ba0faf0
-  前端/SUFE-Knowledge-Galaxy/css/knowledge-galaxy.css
-      体积 30,434 字节  SHA256 d4f8c2ea07d4d4d34384ddef51421f7d36a41bb90a4cbcb8555f83410c6689ea
+  backend/controller/graph_ids.py
+      体积 2,609 字节  SHA256 97d5346f56a04a873c5b9e624c77efae29aac24c45a716fe99aaebf845c612bb
   前端/SUFE-Knowledge-Galaxy/index.html
-      体积 44,899 字节  SHA256 43ae039493140d256dcab94c5b3acdc04542058e458ccebfa71623af77556b9d
-  前端/SUFE-Knowledge-Galaxy/js/kg-formula.js
-      体积 27,251 字节  SHA256 fbf5403a2b7a86dbbb5f4be91d488b0d0d354e06dcad07e7d0a44cf677a86585
+      体积 45,004 字节  SHA256 4371f553242d83bc758c086bbb3248fb5b3249eea851d2440c9794788782cf69
   前端/SUFE-Knowledge-Galaxy/js/knowledge-galaxy.js
-      体积 145,856 字节  SHA256 c0c67ac95089213e75b56821d1d3dffd19a864d9585b4d0016cc2f5c78146725
+      体积 145,863 字节  SHA256 8a15a67e6e0a2ae72a0bef442088f631f16dc81a7516451e87df22449f331cb3
+  前端/SUFE-Knowledge-Galaxy/js/main.js
+      体积 205,258 字节  SHA256 9c1741b93614dc500e79624e7a53d089f2a16114df33e49e06fc4dad50585346
 
-【替换（可选）】 1 个
+【新增】 173 个
 ------------------------------------------------------------------------------
-  文档/记录/前端改动记录.md
-      体积 160,316 字节  SHA256 a911d0ae3cf7374a0559df4c85cefd91e235484596c8180d1852a5e45bdfc963
+  data/media/papers/Acikalin_Caskurlu_Hoberg_Phillips_2026_IP_Protection_Lost_JFE.pdf
+      体积 2,411,670 字节  SHA256 2d2e67f02332240cf71e4b603051fbab6706b4ecc6b4f9aa68f2c3dff446ee04
+  data/media/papers/Agarwal_Correa_Morais_etal_2026_Related_Exposures_Bank_Lending_JFE.pdf
+      体积 1,637,568 字节  SHA256 c8a15ca36e6d40429f8aa504287ef8459d5ad403a03011035d033835177889cf
+  data/media/papers/Allen_Carmichael_Clark_etal_2026_Housing_Affordability_CoSigning_JFE.pdf
+      体积 2,562,559 字节  SHA256 980db76b04a2814c4d42cb99b358f03fa4d7b388e30592558fe72755a3b099e3
+  data/media/papers/Allena_Chordia_2026_True_Liquidity_Tick_Size_JFE.pdf
+      体积 2,508,082 字节  SHA256 dd40be5802f878dc85191d525f0a24e10e4063611881f4fb9758a6fd5d2f768a
+  data/media/papers/Ammann_Cochardt_Cohen_Heller_2026_Hidden_Alpha_JFE.pdf
+      体积 4,194,947 字节  SHA256 2baf5d59b7db5cb36f990314221b2b62de6df64f1c8da7ce31e950d9578f5db4
+  data/media/papers/Andersen_Dimmock_Nielsen_Peijnenburg_2026_Extrapolators_Contrarians_JFE.pdf
+      体积 1,862,305 字节  SHA256 2d10455cc982079163fe452e0b770236fd20b846237bc46ad83ecd3fba70e22a
+  data/media/papers/Aragon_Chen_2026_ESG_Preferences_Fund_Flows_JFE.pdf
+      体积 2,589,017 字节  SHA256 b6c461fcd3d686d51f86561b032b8d39a4b050306fa893e1ad9d4b391b98243c
+  data/media/papers/Avramov_Ge_Li_Linton_2026_Dual_Peer_Effects_JFE.pdf
+      体积 3,499,615 字节  SHA256 1060cefce9e5afe0879083dacac523128242e872cf538280ebd3c2965ccfb089
+  data/media/papers/Axelson_Makarov_2026_Sequential_Credit_Markets_JFE.pdf
+      体积 1,422,634 字节  SHA256 6145d1b6eef09ef507c3246dfbc9e59ba23b4885315c56983004176197efbc11
+  data/media/papers/Baker_Balthrop_Johnson_etal_2026_Sports_Betting_Households_JFE.pdf
+      体积 2,371,677 字节  SHA256 f3796ca529e66f46725b9c2e29fbcd8155ce8b204645093840ff4c39fe80bcb6
+  data/media/papers/Baker_Bloom_Davis_Kost_2026_Policy_News_Market_Volatility_JFE.pdf
+      体积 2,029,770 字节  SHA256 cbff97106ed61f426f571000df42378db1d3d5445087a06b617c43c25b6cde20
+  data/media/papers/Barahona_Cassella_Jansen_Pezone_2026_Teams_Overreaction_Beliefs_JFE.pdf
+      体积 2,676,850 字节  SHA256 f26426c44422fb4040b1b4b2c8ad9428c4ec3186b70942b0ef2e6663d00c804a
+  data/media/papers/Barardehi_Dixon_Liu_2026_Informed_Trading_Undercutting_JF.pdf
+      体积 2,346,930 字节  SHA256 5865eb5cfec869403957da056cc866d58d770cc68fd91bb7bbfaff34778f9893
+  data/media/papers/Barry_Carlin_Crane_Graham_2026_Hurdle_Rate_Buffers_JFE.pdf
+      体积 1,375,866 字节  SHA256 8a0e78288a401aa54d9a735a5773ada4b9ebad88bc8f58781983e620aea8a655
+  data/media/papers/Basten_Juelsrud_2026_Cross_Selling_Bank_Household_RFS.pdf
+      体积 1,470,349 字节  SHA256 3c41d5b4974f7bf1b686351507ccc37cc21b8f39f5edd97ad5a464e8d22d1ed2
+  data/media/papers/Battiston_BlanesiVidal_HortalaVallve_etal_2026_Advisors_Incentives_Client_Investments_JF.pdf
+      体积 917,785 字节  SHA256 53fe813676ba4a997f47d6fa7796e673d3c0051bc806a2000f9585cf2251508f
+  data/media/papers/Beaumont_Tang_Vansteenberghe_2026_FinTech_Small_Business_Lending_RFS.pdf
+      体积 6,475,525 字节  SHA256 7840adafb87205eb80e9850405f26de2b843b0ac263c6ad22833af692597be37
+  data/media/papers/Becht_Franks_Wagner_2026_Private_Meetings_Portfolio_Firms_JF.pdf
+      体积 3,057,663 字节  SHA256 4806dc781d139e3d29e42f20ea92e023de82cf0057c94ad2c953253c6a526107
+  data/media/papers/Bell_Kakhbod_Lettau_Nazemi_2026_Glass_Box_Machine_Learning_JFE.pdf
+      体积 6,539,576 字节  SHA256 901875ce56f59b198feec4f97f03f9d783a12f997b464cfcc5ecea978bf81ca4
+  data/media/papers/BenDavid_Bhattacharya_Huang_etal_2026_Acquisition_Returns_Value_Creation_JF.pdf
+      体积 2,180,394 字节  SHA256 0cfa073dc4a2a08e12878d1fe2a01ea9f9d3114850981db5227348d1e00f7efd
+  data/media/papers/Benguria_GarciaMarin_SchmidtEisenlohr_2026_Trade_Credit_Relationships_JFE.pdf
+      体积 1,246,560 字节  SHA256 0deadef7afedcb18d7b5a0c819fd9d9c59de3b1e852940dad7dbc89fc8249a27
+  data/media/papers/Benmelech_Kumar_Rajan_2026_Debt_And_Assets_JFE.pdf
+      体积 1,698,345 字节  SHA256 a8966b1e36bb4d5a755f40c39a1666048c22bb8c618f7fc1cca8aa1a104a0819
+  data/media/papers/Berardi_Brown_Schaefer_2026_Long_Term_Yields_Risk_Premia_JFE.pdf
+      体积 5,113,567 字节  SHA256 799dc2ddb9814060e3391292cc75e37e6f56ae1f80d9d62c577e27405a022eb1
+  data/media/papers/Berg_Ma_Streitz_2026_Divestments_Pollutive_Assets_JFE.pdf
+      体积 2,284,355 字节  SHA256 af14b706c8ee67b427e0dcb266bb01b00e79c097b12c3818f8f817e77d809d8a
+  data/media/papers/Bergeaud_Schmidt_Zago_2026_Patents_Match_Standards_JFE.pdf
+      体积 3,051,718 字节  SHA256 3246a32b1b66de72e5dcd0bacedb0bb44ca4eed3266f50407a2c9e48a3764145
+  data/media/papers/Bergman_Kadan_Michaely_Moulton_2026_Proprietary_Traders_Liquidity_JFE.pdf
+      体积 1,542,439 字节  SHA256 20b37b4f54b000ca97220a330735a52921bd083b163bc745f7bb8521566566f4
+  data/media/papers/Berndt_Helwege_Liu_Packer_2026_Nearly_Redundant_Security_JFE.pdf
+      体积 2,975,090 字节  SHA256 d48302fdd2dfdd1d9d011801514fc41e7fe0f7f4aea3af79595cc9212a144b5c
+  data/media/papers/Bias_Ljungqvist_2026_Great_Recession_Babies_JFE.pdf
+      体积 2,623,615 字节  SHA256 6a7bb043fa5040b536c7341c6d1dcb2e2a22d3b3886753cdb0cbba522d0aff90
+  data/media/papers/Bias_Lochner_Obernberger_etal_2026_Going_Public_Firm_Organization_JF.pdf
+      体积 1,352,373 字节  SHA256 741eaaa42e5a968ac292b9b738d1b9211b0d126bea70879daa613c1484bdb55a
+  data/media/papers/Bigio_Silva_Zilberman_2026_Heterogeneous_Beliefs_Business_Cycles_JFE.pdf
+      体积 2,649,676 字节  SHA256 5e216807ef8f8138a382f34a64471d20f77c4082c06d5d21bb3f9984fd87a04c
+  data/media/papers/Bisetti_Lewellen_etal_2026_Smokestacks_Swamp_RFS.pdf
+      体积 3,272,163 字节  SHA256 61a022ca71dba553ef6c54a20845c5233e215ba21e3adafce4377b9db8f5cc5a
+  data/media/papers/Bisetti_She_Zaldokas_2026_ESG_Shocks_Supply_Chains_RFS.pdf
+      体积 3,000,202 字节  SHA256 082a63b11b87848c73d8598f717a00dd65961fed94bc8ac8ef5d897f36b5dbec
+  data/media/papers/Bittner_Fecht_Pala_Saidi_2026_Strategic_Communication_Banks_JFE.pdf
+      体积 2,977,544 字节  SHA256 bc6b7d01657454bb0a65640cfa916fa3be4791775659316ef5bf718d9ebc4448
+  data/media/papers/Blonz_RothTran_Troland_2026_Canary_Coal_Decline_JFE.pdf
+      体积 2,038,151 字节  SHA256 c7a2176dea98a61be2e7583ddca7ab469dd1c2841a814641b1768d1fe4169861
+  data/media/papers/Boutros_2026_Windfall_Income_Shocks_JFE.pdf
+      体积 2,158,835 字节  SHA256 7f7388457d08a1be272f07495f82e36bdbe1aea5dd6f9cfe7d3fe9e1cb810de0
+  data/media/papers/Brandsaas_Kvaerner_2026_Partial_Homeownership_JFE.pdf
+      体积 3,295,845 字节  SHA256 c3baaef09f2280af98bdd6f2152d5e95f8223714aa4f7b4714d6dfe863e9cfc7
+  data/media/papers/Braun_Dorau_Jenkinson_etal_2026_Private_Equity_Capital_Skill_JF.pdf
+      体积 851,501 字节  SHA256 118c3ef823c036346593885f43c800c96e846bf1d7deafccf8c56f17fea61387
+  data/media/papers/Bryzgalova_Huang_Julliard_2026_Consumption_Asset_Returns_JF.pdf
+      体积 3,561,624 字节  SHA256 83d2773785f962e97be8f7f9c88df0763feec2331474c781abf8f821a4580f57
+  data/media/papers/Burkart_Lee_Petri_2026_Leveraged_Buyouts_Free_Rider_RFS.pdf
+      体积 762,481 字节  SHA256 5ea06e4e22d225dd56a99ed3dc17280ab9982faff3058d636bad06f7be6d4e19
+  data/media/papers/Cao_Liang_Yao_Zhang_2026_Liquidity_Market_Anomalies_JFE.pdf
+      体积 2,954,037 字节  SHA256 3c555d5b08d2cbbbf1f541b64a631dab9d603de20bc2e5f7d7ba817bbd3602cf
+  data/media/papers/Caramp_Silva_2026_Monetary_Policy_Wealth_Effects_JF.pdf
+      体积 2,404,161 字节  SHA256 eda92f76b673494fc4fd7ab5d1de0fdc7627e176e706dcafbd7653005a8f6e41
+  data/media/papers/Carpenter_Lu_Whitelaw_2026_Government_Bond_Risk_Return_JFE.pdf
+      体积 3,506,684 字节  SHA256 015b2d10a426ef4e161726ab6ce68e98c315f52843895bc195566a566054bbb8
+  data/media/papers/Cassella_Rizzo_Spalt_Zimmerer_2026_Fiduciary_Duties_Equity_JFE.pdf
+      体积 2,163,035 字节  SHA256 a3812891ece34a79fccc60fce5ecac9f2761dbf86b2f14c6b365b887a621247e
+  data/media/papers/Catherine_Ebrahimian_Yannelis_2026_Income_Driven_Repayment_JFE.pdf
+      体积 2,187,043 字节  SHA256 c35e46f7162bfa3e94ce182237ecfa4a4dc3ddd28969cc85cab6866e3802644a
+  data/media/papers/Cetemen_Cisternas_Kolb_etal_2026_Leader_Follower_Activism_JF.pdf
+      体积 1,276,116 字节  SHA256 55a2832d087af9392943e1b0ad56f7a1ca0eef84fa1a38d477b3657e13f83e3f
+  data/media/papers/Chen_Chen_Li_2026_Debt_Equity_Spread_JF.pdf
+      体积 1,272,567 字节  SHA256 d67afa28ab794cb18d7952797cde9127ab30f78464561b71433963582b506c6f
+  data/media/papers/Chen_Didisheim_Scheidegger_2026_Deep_Surrogates_Option_Pricing_JFE.pdf
+      体积 2,681,999 字节  SHA256 75eff9927fb261f4727c41eb2bbd309e835d24febab718b1bf0b58c32ab7513f
+  data/media/papers/Chen_Gupta_Starmans_2026_Sustainable_Investing_JFE.pdf
+      体积 1,941,998 字节  SHA256 aba607ddd74748f9403a410a027e48248ac8205569c74c3d0b93087bca3f5399
+  data/media/papers/Chen_Li_Thakor_Ward_2026_Appropriated_Growth_JFE.pdf
+      体积 2,376,635 字节  SHA256 2771490953c597afd5159ac4799c516a5e4821fcbe9cf08712b64be5a513e487
+  data/media/papers/Choukhmane_DeSilva_2026_Portfolio_Choices_Risk_Frictions_JF.pdf
+      体积 2,064,507 字节  SHA256 02cfb6fd2551ff6e043fea62de419db88f68ef136494c37b8c953795ec5cfd29
+  data/media/papers/Clara_Cocco_Naaraayanan_Sharma_2026_Greener_Homes_Regulation_JFE.pdf
+      体积 2,385,286 字节  SHA256 e996d367b15a9caa6d4c498f2d06be11ccccab048aafe4a2256140b4d9e36893
+  data/media/papers/Cohn_Johnson_Liu_Wardlaw_2026_Past_Is_Prologue_JFE.pdf
+      体积 3,882,930 字节  SHA256 c8efc022094a6c3d42b1b8ce37209c838c849a28cf4830ca5e8d20dfbd004867
+  data/media/papers/Coimbra_Gomes_Michaelides_etal_2026_Alternative_Pension_Plans_JF.pdf
+      体积 880,800 字节  SHA256 db23a63e6ea55b32219c2a9937173f883d5ca0accd6452d4b0882babebf43101
+  data/media/papers/Cookson_Fox_GilBazo_etal_2026_Social_Media_Bank_Run_JFE.pdf
+      体积 3,121,171 字节  SHA256 c0ae5531198f6639a7756d1d769df64e1c8d6af85fb7b88db59dbf94a6a8b88c
+  data/media/papers/Correa_He_Herpfer_etal_2026_Climate_Disaster_Loan_Pricing_JF.pdf
+      体积 1,896,381 字节  SHA256 463a434055ec75b2b3128ae1ad261ae5da1ef6e2c01d2d959b8d8c4e108ac208
+  data/media/papers/Crosignani_Han_Macchiavelli_Silva_2026_Cost_Export_Controls_JFE.pdf
+      体积 1,707,941 字节  SHA256 a170a67c95245b1594d9806fedf32b9b00076265662fc978d77503095c894570
+  data/media/papers/DAcunto_Ghosh_Rossi_2026_Cultural_Biases_FinTech_JFE.pdf
+      体积 7,984,133 字节  SHA256 a2e64f2d562ccb6a7467ac24c5a406790e2cfbe922186d0f1ce60e17173b8887
+  data/media/papers/DAmico_Klausmann_Pancost_2026_Benchmark_Greenium_JFE.pdf
+      体积 3,750,044 字节  SHA256 e2a4aa4fc55de5954937caed455e728afef58a5303e9d25314ac2d539723ef5f
+  data/media/papers/Dahlquist_Ibert_2026_Institutions_Return_Expectations_JFE.pdf
+      体积 4,530,584 字节  SHA256 84fe3a20c727cfad318f91d93a20f0db9e0d259bd936b461c2432d18231fd591
+  data/media/papers/Desai_Gavrilova_Silva_Soares_2026_Value_Of_Trademarks_JFE.pdf
+      体积 2,626,432 字节  SHA256 5737e59611d7094f868e3b0922d00953d1b73b2d9b01cf44d0ce610070ac94c8
+  data/media/papers/DiMaggio_Kalda_Yao_2026_Second_Chance_Student_Debt_JF.pdf
+      体积 1,425,902 字节  SHA256 90dbb77319bddc08215bf6747ebed398903b54b02ef42ad839ef32b12dcee708
+  data/media/papers/Dickerson_Julliard_Mueller_2026_Co_Pricing_Factor_Zoo_JFE.pdf
+      体积 6,448,823 字节  SHA256 7a6b366401fb52256a057160c55fe1c01e6c28d69e8469a8e2e3b53cc266e3ed
+  data/media/papers/Drechsel_Grau_Greimel_2026_Falling_Behind_Inequality_Debt_RFS.pdf
+      体积 11,536,699 字节  SHA256 94e88cc8b328a9df42887c37eaf084122a0cde281f951f474a81dfea1018878a
+  data/media/papers/Eaton_Green_Roseman_Wu_2026_Retail_Option_Traders_Volatility_JFE.pdf
+      体积 5,784,941 字节  SHA256 e23344dbf9ba44980578bd28a6bdcd3d797ed50821263e9cd9ef6032786c4aed
+  data/media/papers/Engelberg_Guzman_Lu_etal_2026_Partisan_Entrepreneurship_JF.pdf
+      体积 1,821,439 字节  SHA256 13db29e840c817a015dfc7c1802696649143d23c9b185fe6539b1c362afddb37
+  data/media/papers/Eren_Malamud_Zhou_2026_Signaling_Debt_Currency_JFE.pdf
+      体积 2,023,162 字节  SHA256 9c553f6a460cd3c0eb2afaf84725923bbe88d75011c7ee8fb839008d027dc854
+  data/media/papers/Evans_Moussawi_Pagano_Sedunov_2026_Operational_Shorting_JFE.pdf
+      体积 2,621,198 字节  SHA256 b5b5d0c03d79e82fb234d0ba1f0388a1134180e01a040c72424ab40f147be353
+  data/media/papers/Ewens_Malenko_2026_Startup_Board_Dynamics_JF.pdf
+      体积 1,520,907 字节  SHA256 53a0e38136bb2cbb83b8eb10bcaa391d1f01326b2ede4ea1f761fda206760b1f
+  data/media/papers/Fang_Liu_Roussanov_2026_Core_Inflation_Risks_RFS.pdf
+      体积 5,095,040 字节  SHA256 16e760b6379413b9ca2bdba3a193851ab6bd7c1609eaa6c6afd2b91dd1269929
+  data/media/papers/Fardeau_2026_Asymmetric_Thin_Markets_JFE.pdf
+      体积 2,459,270 字节  SHA256 1853f70ef35d0b0b0b5073a2766d845ec9981a8b84013f19e7f7d1e99573141c
+  data/media/papers/Favilukis_Giammarino_Pizarro_Simutin_2026_Tax_Loss_Carryforwards_JFE.pdf
+      体积 2,143,030 字节  SHA256 2a0407fd53c15571f5e2eb96bce9e861fa390393884c550dc1dd018af35b9145
+  data/media/papers/Fedyk_Kakhbod_Li_Malmendier_2026_AI_Perception_Biases_JFE.pdf
+      体积 2,204,099 字节  SHA256 e9ea6624ef7d82b5a0c1c8851b91f20f8293f9edd49a4fbbb7752efa648bfff9
+  data/media/papers/Feng_Nohel_Tian_etal_2026_Incentives_SPAC_Sponsors_JFE.pdf
+      体积 2,038,109 字节  SHA256 27b5e41abe0a5befccaf6b9fc6b963cef48d46fddaefbd3611d9c688b7e3ad23
+  data/media/papers/Filipovic_Wagner_2026_Intangibles_Takeover_Announcements_RFS.pdf
+      体积 4,311,446 字节  SHA256 5cea5f90e954b4fd6d9e9fd7f2cdb33cff269529ca7522b2009958a619716fb6
+  data/media/papers/Fisman_Ghosh_Sarkar_Zhang_2026_Dirty_Air_Green_Investments_JFE.pdf
+      体积 3,229,666 字节  SHA256 a35ce04642fcb62011c2a6a41985f6dd294860506d70a414f1b1d28084bac4fe
+  data/media/papers/Flammer_Giroux_Heal_2026_Blended_Finance_JFE.pdf
+      体积 1,719,136 字节  SHA256 2c31c33f2e4d46037db2e98d10c9678c0fe8290eecd561e19b98c913d7d60cbf
+  data/media/papers/Frame_Gerardi_Mayer_etal_2026_Government_Litigation_Risk_JFE.pdf
+      体积 3,290,209 字节  SHA256 a002c1a870fc296104187e42886c3808cee560f281ec41a591d60fdf4b1719fc
+  data/media/papers/Freed_Hackney_2026_Financial_Literacy_Crime_JFE.pdf
+      体积 3,458,731 字节  SHA256 8c0ddcdf145d4bb618a98f07ef8b9baeebb03be25c48affce8347ceb88d2507e
+  data/media/papers/Fuchs_Stroebel_Terstegge_2026_Carbon_VIX_JFE.pdf
+      体积 3,060,878 字节  SHA256 176776d21060cd75d65aa1b910198ff78bbb0d818fb9ad619a322ab1bb04017f
+  data/media/papers/Galvez_PazPardo_2026_Earnings_Dynamics_Portfolio_Choice_JFE.pdf
+      体积 2,683,465 字节  SHA256 6e9e76d94246c702cf38a1fa6a51c204f98e8bb5e5b35d9373207f4973f16105
+  data/media/papers/Gathergood_Olafsson_2026_Coholding_Puzzle_RFS.pdf
+      体积 1,253,763 字节  SHA256 e089631aee4bd5606a3fa2c85076bbe4f464ee868a159aab707dd4524fa4c69f
+  data/media/papers/Geelen_Hajda_Starmans_2026_Sustainable_Organizations_JFE.pdf
+      体积 2,182,718 字节  SHA256 490d45f422045ed5ea1bbccb5afc651c2dce2edc934ff3d13d3333ba3ae838c2
+  data/media/papers/Ghosh_Vallee_Zeng_2026_FinTech_Lending_Cashless_Payments_JF.pdf
+      体积 868,843 字节  SHA256 9e025609cd3974bf6eb6c8f99aaa5874f1e40dbb35200cea1d2ebe2e9372daaa
+  data/media/papers/Giroud_Liu_Mueller_2026_Innovation_Spillovers_Tech_Clusters_JFE.pdf
+      体积 1,675,385 字节  SHA256 60482dccd1b7063276d4ba9688f96dd087ddee34b0a13c371947a7b8ddeee62a
+  data/media/papers/Goldstein_Liu_Yang_2026_Market_Feedback_JFE.pdf
+      体积 5,525,959 字节  SHA256 6733b1b6efb4e61ffcb737c510b2f06c4f3d361f0dacc28092b809daf22a5a2f
+  data/media/papers/GonzalezUribe_KlinglerVidra_etal_2026_Venture_Capital_Due_Diligence_RFS.pdf
+      体积 14,241,128 字节  SHA256 9727da782f9d94385aa871db7b5a9e158666a3c26673ab38efcb02cf0df5de8f
+  data/media/papers/Gonzalez_Khametshin_Peydro_etal_2026_FX_Interventions_Local_Credit_JF.pdf
+      体积 1,034,249 字节  SHA256 97dbae1d77f18a9b2233f4f0b66ee58a9ca4fa5dba28c0bddecc5efe211e2ae0
+  data/media/papers/Gopalan_Li_Zaldokas_2026_Board_Connections_Profitability_JFE.pdf
+      体积 3,101,262 字节  SHA256 e720e35e6054a8518189f3352fe96e407647dedc1ddb592f4f63a1f1018cb9ed
+  data/media/papers/Goulding_Harvey_Kurtovic_2026_Disagreement_Of_Disagreement_JFE.pdf
+      体积 2,594,127 字节  SHA256 b2154dd6f7168c577c5ea02b0222a627493ec507532d8a227f0cd5f653ac2d97
+  data/media/papers/Goyal_Wahal_Yavuz_2026_Picking_Partners_Manager_Selection_JFE.pdf
+      体积 2,687,180 字节  SHA256 6bb38195b2635516eccc9a717cea323c498b4408822bb3ee2524ecb681e31b29
+  data/media/papers/Granja_Paixao_2026_Bank_Consolidation_Uniform_Pricing_JFE.pdf
+      体积 3,506,939 字节  SHA256 30fb2c95070c7944085f45b081fd89755db3121faa8d173af5eb1791b2dab25e
+  data/media/papers/Griffin_Kruger_Mahajan_2026_Fraud_Contagious_COVID_Relief_RFS.pdf
+      体积 17,246,377 字节  SHA256 164f7d29da72de2fb740804616b13246dc15a2f8da08a73ef29669856dfad502
+  data/media/papers/Griffin_Kruger_Mahajan_2026_Pandemic_Relief_Fraud_JFE.pdf
+      体积 3,474,258 字节  SHA256 8cc4a8cbbe9e5494b4b87c668244467852ecba0a78b0378c4dee356961876025
+  data/media/papers/Gu_Peng_Zhang_2026_Gender_Gap_Bargaining_Power_RFS.pdf
+      体积 795,719 字节  SHA256 5b8eb80d259a1acb67595f3632dd7185a7abe152e8d686d4efe6dd834b1f9fa6
+  data/media/papers/Guenzel_Liu_2026_Excess_Commitment_Research_Development_RFS.pdf
+      体积 4,161,735 字节  SHA256 ee7afaf2c607fb0b4d4cda1f1b66973d200db52b85cf2ce685564fc6d72344bd
+  data/media/papers/Guiso_Schivardi_Zaccaria_2026_Gender_Quotas_Spillovers_JFE.pdf
+      体积 3,227,673 字节  SHA256 9bbbe4ec53fccf731598b0c1fcd7a83fbecfb8bb743ab31022966405cb6d6649
+  data/media/papers/Han_Sui_Yang_2026_Prospect_Theory_Mutual_Fund_Flows_JFE.pdf
+      体积 2,215,891 字节  SHA256 86371d40e86890d97b5316d5dbc879e1f0dffef45c7e55936a9f842d946ca711
+  data/media/papers/Hardy_Saffie_Simonovska_2026_Firm_Linkages_Dollar_Risk_JFE.pdf
+      体积 1,646,524 字节  SHA256 0c7d981b659a43c04a7452fbd8997dbebface11171f3940c1a324966cae887c3
+  data/media/papers/He_Lv_Manela_Wu_2026_Chronologically_Consistent_LLM_JFE.pdf
+      体积 4,005,189 字节  SHA256 a90786356fa03d3862629f20269305aa8be19049045ac6c089c33f3b91611f02
+  data/media/papers/Hebert_2026_Gender_Stereotypes_Entrepreneur_Financing_RFS.pdf
+      体积 1,664,492 字节  SHA256 e84d171874dbc1b27c978b2af5da9925a500816902da065828682470f0a766f5
+  data/media/papers/Heeb_Kolbel_etal_2026_Green_Investing_Political_Behavior_RFS.pdf
+      体积 18,565,747 字节  SHA256 7d7ea2730cee7718501123f2d6bfc321a11dec4baa87c44dfca77d8c8ffa229b
+  data/media/papers/Heitz_Martin_Ufier_2026_Bank_Monitoring_Inspections_JF.pdf
+      体积 1,381,908 字节  SHA256 2ae23697ad8917497ddeca9c9a6249e26b548092a8dc01ae09048729f3622fda
+  data/media/papers/Hendershott_Khan_Riordan_2026_Option_Auctions_RFS.pdf
+      体积 5,052,355 字节  SHA256 9b337010e4d6b10f119070b59495c19e780692a2e2890d9f213ee79863b468a2
+  data/media/papers/Hendershott_Li_Livdan_etal_2026_Quote_Competition_Corporate_Bonds_JF.pdf
+      体积 738,032 字节  SHA256 01390c7e7a2a15480fdacb15a60883272cf6b6f1577a3382892857769ecd42a4
+  data/media/papers/Heyerdahl_Larsen_Illeditsch_2026_Demand_Disagreement_JFE.pdf
+      体积 3,364,411 字节  SHA256 33ef7f5b0cf1096ed857f5237ba1fed6e2574d2a49ebcd19bfbf8aa3766210c7
+  data/media/papers/Hochberg_Kakhbod_Li_Sachdeva_2026_Female_Inventors_Patents_JFE.pdf
+      体积 2,376,373 字节  SHA256 1f2b5b1323bbb5e92fb15ea44936d64c71fed5ab31c3965ea8554af12238a036
+  data/media/papers/Hong_Pan_Tian_2026_Macro_Active_Bond_Funds_JFE.pdf
+      体积 2,471,654 字节  SHA256 438108876df4018d917a549f21688146a6615ce7eee7ea79f33efc04a93bd7cc
+  data/media/papers/Hotchkiss_Iverson_Zheng_2026_Small_Businesses_Chapter_11_JF.pdf
+      体积 1,929,572 字节  SHA256 ed6b273b90d8dac8ac21f6ad5c2a3e2706153d5c8000d5315584f1dd46f4e05b
+  data/media/papers/Huang_Sacchetto_2026_Bonding_With_Risk_JFE.pdf
+      体积 2,857,626 字节  SHA256 09371582700bfe2a7ed4e88e2068a93d23da49a32bd7cbd30cdf3696e3f8263b
+  data/media/papers/Hvide_Nielsen_2026_Flying_Below_Radar_JFE.pdf
+      体积 1,589,371 字节  SHA256 c97d2e12afcf709228320e79ea1b413cb98bd73032e8cc56959581aec5532b20
+  data/media/papers/Janas_2026_Public_Goods_Financial_Distress_JFE.pdf
+      体积 3,337,968 字节  SHA256 09d56da959d8c9feaa93d3df5c00afa42502b794bc88ac458021216c92d13fe7
+  data/media/papers/Jensen_Kelly_etal_2026_Machine_Learning_Efficient_Frontier_RFS.pdf
+      体积 8,943,841 字节  SHA256 5fb2d9228346566db97d112d794ba962f1b054770302eedd76100691327ef979
+  data/media/papers/Jiang_Lustig_VanNieuwerburgh_Xiaolan_2026_Risk_Free_Government_Debt_JFE.pdf
+      体积 1,980,225 字节  SHA256 23211c01807ab3ad2b23bdb75c5b63f78e124179bfca4b0cc04f6227f2066e68
+  data/media/papers/Jiang_Richmond_Zhang_2026_Convenience_Lost_JFE.pdf
+      体积 1,222,344 字节  SHA256 90ccf6244b0d969e1b17e7654659c1b73588ab86c81e1925287e3d2b00e2466d
+  data/media/papers/Jiang_Yu_Zhang_2026_Bank_Competition_Digital_Disruption_JF.pdf
+      体积 3,557,011 字节  SHA256 a2836b322299f3689ae06c6f44bf78bf2d51aa190155ebc9bbed3b2b8a26569b
+  data/media/papers/Jimenez_Kuvshinov_Peydro_etal_2026_Monetary_Policy_Inflation_Crises_JF.pdf
+      体积 1,437,701 字节  SHA256 b27256efc367a55a82869ba43af71814bd35a0884c059cce436680475d403ddc
+  data/media/papers/Jochem_Ormazabal_Rajamani_2026_CEO_Pay_Diversity_JF.pdf
+      体积 1,556,476 字节  SHA256 6e77a9e8d39db992492ceb30d19c615698c23a7fcab363a9ff423bd87168193b
+  data/media/papers/Kaviani_Maleki_Savor_2026_Political_Connections_Loans_JFE.pdf
+      体积 2,421,591 字节  SHA256 ba72b3e2e1d7ff9e347d87db5d1ea949b736473905024200641adf17d581988c
+  data/media/papers/Kepler_McClure_Stewart_2026_Competition_Enforcement_Intangible_Capital_JF.pdf
+      体积 2,740,358 字节  SHA256 481afb9f59dd1e997a6a285067ac2ba849492b1678830e93591c62bacd641b0a
+  data/media/papers/Kilic_Tuzel_2026_Investing_Misallocation_JFE.pdf
+      体积 1,770,477 字节  SHA256 0f79b8e3bb818674e82be963dc05c0b1e2357aa140a31bfbdc5cc2ea91c09036
+  data/media/papers/Kloks_Mattille_Ranaldo_2026_Segmented_Dollar_Funding_JFE.pdf
+      体积 4,038,153 字节  SHA256 421ff723a901bf3e5f4d4d3a046002fba3553bfe33b44c7e677140007368f31c
+  data/media/papers/Korteweg_Panageas_Systla_2026_Private_Equity_Pensions_JFE.pdf
+      体积 2,265,502 字节  SHA256 94ed66b06c0e8a43d451e2b30068aa95cfabfcd45f86e7389615fc065db04a9b
+  data/media/papers/Kulkarni_Truffa_Iberti_2026_Removing_Fine_Print_JFE.pdf
+      体积 3,511,827 字节  SHA256 c51c38a74db2fc48c70f632d07af91c46e7c03af06b7f91826ce7b2c00387cf6
+  data/media/papers/Kwan_Liu_Matthies_2026_Institutional_Investor_Attention_JF.pdf
+      体积 534,475 字节  SHA256 f2332af8757c1932f2cad98a26dd5196ae6168614f031d7413804e2c89ccc245
+  data/media/papers/Laarits_2026_Discounting_Timing_Strategies_JFE.pdf
+      体积 2,319,253 字节  SHA256 0403116c086e6d8a3f7db8d38c791f0c6cdeb42a342b8a79edd811931d4e7fe0
+  data/media/papers/Lee_2026_Bankruptcy_Lawyers_Credit_Recovery_JFE.pdf
+      体积 2,400,792 字节  SHA256 9c70fd044b8b9668f73ae99f5e0d3e3f1fa8ab719ea4245c9e6174fcb9f41c65
+  data/media/papers/Lee_2026_Face_To_Face_Social_Interactions_JFE.pdf
+      体积 2,989,196 字节  SHA256 50bdb26ef23f02cc1d377e4ee85c1c35658e8a327c68c44cb9328329da988e77
+  data/media/papers/Levit_Malenko_Maug_2026_Voting_Premium_JF.pdf
+      体积 1,156,541 字节  SHA256 15979e238c5cc6b0768b578042abfd7276b8451df5fcacb981defa4c1951f66a
+  data/media/papers/Li_Ma_Zhao_2026_Treasury_Supply_Bank_Deposits_JFE.pdf
+      体积 3,053,268 字节  SHA256 713772ee0fbc9c24309b36dc0a2b55106d057ef2ecc3823b741fedf411e573ba
+  data/media/papers/Li_Petrasek_Tian_2026_Risk_Averse_Dealers_JFE.pdf
+      体积 2,338,382 字节  SHA256 3fd4a4120267c8f5aebf22f0fd9484eb0875f587664e739dbcf34dd77a2f0ae4
+  data/media/papers/Li_Sokolinski_Tamoni_2026_Anomaly_Returns_Investors_JFE.pdf
+      体积 2,396,174 字节  SHA256 e5880cddde98e9600e65daa5f5661300a8314a6bdf17a8b8db007990e42cf98d
+  data/media/papers/Lin_Schmid_Weisbach_2026_Climate_Change_Investment_Uncertainty_JF.pdf
+      体积 3,347,010 字节  SHA256 291cd21f1d0f57de3c68709ec8aaa69634d47d4c6c887c1a56f0bce6ebd05e90
+  data/media/papers/Lindsey_Stein_2026_Angels_Entrepreneurship_Employment_JFE.pdf
+      体积 2,058,085 字节  SHA256 267f026190d36da7e009f101bf55dd0dcdc9809cccb1d4a081f88c1d6fe50e10
+  data/media/papers/Liu_Makarov_Schoar_2026_Anatomy_Of_A_Run_JFE.pdf
+      体积 4,301,982 字节  SHA256 dd3fbedc2c640cda9611cf374f8900238dccc557d4a4dcaab74845c9c7202ba3
+  data/media/papers/Liu_Palmer_2026_Implicit_Extrapolation_Beliefs_Channel_JFE.pdf
+      体积 2,150,605 字节  SHA256 5711c6b323336c65b7219e2b29996e7817b30de8c1134a42fb4dae7afbfae20c
+  data/media/papers/LopezLira_Tang_2026_ChatGPT_Stock_Returns_JFE.pdf
+      体积 2,274,919 字节  SHA256 6fa4417bb7ac38680113880cd93420b2035a5049f5c8f2885adb2c24e69adff8
+  data/media/papers/Lopez_VazquezGrande_LopezSalido_2026_New_Keynesian_Term_Structure_JFE.pdf
+      体积 2,660,664 字节  SHA256 3cb8fa0e7d45ac72ea4ef4002a4fd7b89d8466167523db3a15ff60eeaacd597c
+  data/media/papers/Loualiche_Pecora_Somogyi_Ward_2026_Monetary_Policy_Exchange_Rate_JFE.pdf
+      体积 2,962,393 字节  SHA256 f8de0546522dcd6bf643bcebf3ef72e1bbc9c87c4e6371e4b3409dd01b4f88a9
+  data/media/papers/Lu_Malliaris_2026_Charitable_Capital_Allocation_JFE.pdf
+      体积 2,339,819 字节  SHA256 e1e07c1ce6e9e872bafc7a50d7585e50afb03c509d057c911d9fcb7307efca4f
+  data/media/papers/Lu_Wu_2026_Monetary_Transmission_Rebalancing_JFE.pdf
+      体积 2,526,742 字节  SHA256 b212af594820e20cd0f9caa4d990605119e510ac8dd81ac47d45fdb8b6b18a49
+  data/media/papers/Lyu_2026_Aggregate_Corporate_Savings_JFE.pdf
+      体积 2,746,812 字节  SHA256 d3e2efedc0dad8d8e0ba69e792aa17e632d3a9fe5ec14266079ce4b4196632c1
+  data/media/papers/Maenhout_Xing_Balter_2026_Model_Ambiguity_Misspecification_JF.pdf
+      体积 2,760,246 字节  SHA256 593fb921540c01a1f5c7b44b2babc603fe01d2e8835b054929dd364d33c6da86
+  data/media/papers/Maingi_2026_Regional_Banks_Aggregate_Effects_JFE.pdf
+      体积 1,648,074 字节  SHA256 30616c4643864e6b2d96d69fe168b06dec22f56ad9500a6719bef549359c3605
+  data/media/papers/Mayordomo_Pavanini_Tarantino_2026_Bank_Consolidation_Credit_RFS.pdf
+      体积 1,304,526 字节  SHA256 a19cfd29acdc8712b48a58885fa9e394fa5b0137870e93373b1a6ca1b28d8b15
+  data/media/papers/Mendicino_Nikolov_RubioRamirez_etal_2026_Twin_Defaults_Bank_Capital_JF.pdf
+      体积 2,452,896 字节  SHA256 56f7bb65c121955ecca9448a1c64ab4f8eb4ac3d59714c54ed7478070a12425e
+  data/media/papers/Miller_Yimfor_Zhang_2026_Investor_Expertise_Private_JFE.pdf
+      体积 2,682,232 字节  SHA256 7aaf74db5b7da9e0b6d9272d30b99b30710a8a7c8e0e136a3759b54af0630ac9
+  data/media/papers/Narayanan_Ratnadiwakara_Strahan_2026_Decline_Branch_Banking_JFE.pdf
+      体积 4,680,957 字节  SHA256 ff9cbce4f730c0ed2bf365249b4c68a863fa5808a50f76a6e2279be4c96006a1
+  data/media/papers/Nurisso_2026_Learning_Lending_Securities_JFE.pdf
+      体积 1,817,242 字节  SHA256 d193004387a436787b4a513481eb7ba059ae10b09c7596e61bb75f50cba18dd7
+  data/media/papers/Ouyang_2026_Cashless_Payment_Financial_Inclusion_JFE.pdf
+      体积 2,792,969 字节  SHA256 2a39ba77725c4004aa3d1044c47a32e39427d15364ae40af574c593dc969f80a
+  data/media/papers/Pang_2026_Forecast_Bias_Inflation_JFE.pdf
+      体积 2,075,136 字节  SHA256 ffb7dc8e7ca60885537ef2209f1ec2a301ddaa3e737f98f2f013b50ec7b63853
+  data/media/papers/Park_Sarkar_Vats_2026_Political_Voice_Mortgage_JFE.pdf
+      体积 3,726,362 字节  SHA256 e76f1a296f48bf8029a01db6f49134f719418bc65ff1f55c7331392c8992f8d3
+  data/media/papers/Pazarbasi_2026_Cash_Heterogeneity_Payout_Channel_JF.pdf
+      体积 822,540 字节  SHA256 d61b7658a8d2ac6c4e955698c1848e6809eb746132de1f62d2efa0606b3b78c2
+  data/media/papers/Pedersen_2026_Carbon_Pricing_Green_Finance_JF.pdf
+      体积 1,206,706 字节  SHA256 0c7710eafe9a8a283c31f030d8810b4aee62b9d8272716ca90de0d425c8f09ad
+  data/media/papers/Pikulina_Ferreira_2026_Subtle_Discrimination_JF.pdf
+      体积 864,351 字节  SHA256 740558c083e9780343fdd5e034fca06583edf5d5e4c888185201f09ffea2332b
+  data/media/papers/Rodnyansky_Timmer_Yago_2026_Intervening_Against_Fed_JFE.pdf
+      体积 2,222,411 字节  SHA256 d46fbce7bdd6995e92add43e24fd5b9b2e0bd31499a1e25808b5de53d14da2dc
+  data/media/papers/Sammon_Shim_2026_Index_Rebalancing_Market_Timing_JFE.pdf
+      体积 2,577,463 字节  SHA256 aa559545cbd82928803b109f4493fe7663983cda48de50c6c48a5c44ac4d5a31
+  data/media/papers/Sannino_2026_Committing_Trade_Intermediation_JFE.pdf
+      体积 2,192,869 字节  SHA256 5d565217e27200af9fae1a0c3c758996bf6d546cb9bd007e6dcf6328b4d33ae0
+  data/media/papers/Sarto_Wang_2026_Secular_Decline_Shadow_Banks_JFE.pdf
+      体积 2,791,143 字节  SHA256 3e4300b10e279c2b1c6672d19c49dd0d6c32e5bd3d8d11c8336b59ef35d8405c
+  data/media/papers/Schmid_Valaitis_Villa_2026_Government_Debt_Management_JFE.pdf
+      体积 1,954,070 字节  SHA256 b01a58c6b80070f30a64d4301812d4b558e45118eb6e1e0d4c6d4df260f45277
+  data/media/papers/Schroth_2026_Macroprudential_Regulation_Liquidity_JFE.pdf
+      体积 2,406,057 字节  SHA256 02d4119ac0557737b6226b5478aacf4275aac2f1c825f932e1d38ad6d586a160
+  data/media/papers/Seegmiller_2026_Intermediation_Frictions_Equity_Markets_JFE.pdf
+      体积 3,624,169 字节  SHA256 818bb81d7139f2acbaf7396eb3357d388edf971c7dbbeb2f0a90d5f94f35cab5
+  data/media/papers/Seltzer_Starks_Zhu_2026_Climate_Regulatory_Risks_JFE.pdf
+      体积 4,634,581 字节  SHA256 bf9fe367383227cf91bc01af8b1cc08bd9e1c1be5077a4acf1552a8223f46fe6
+  data/media/papers/Seth_2026_Rights_Offerings_Chapter_11_JFE.pdf
+      体积 5,570,430 字节  SHA256 5b2be5308286c01fa9cddbef74878b36ccd273ee70c422ad68f99ab74d480660
+  data/media/papers/Sikorskaya_2026_Institutional_Mandates_Short_Selling_JFE.pdf
+      体积 2,787,272 字节  SHA256 4d6cb15b293ee185bea47944bea849350f193b3de8f5d00e8a90a3e57bbb32a3
+  data/media/papers/Starks_Venkat_Zhu_2026_ESG_Investor_Horizons_JF.pdf
+      体积 755,867 字节  SHA256 0c32dc5f155930a19beb52208f3cf4d7644c9ef9facec3614d086e53c546b482
+  data/media/papers/Tham_Baslandze_Sojli_Liu_2026_Foundational_Processes_JFE.pdf
+      体积 6,304,107 字节  SHA256 c7649415d794d04a450b2bef3c157f47ea9ecf91a2364e9897865fb52f515475
+  data/media/papers/Vandeweyer_Yang_Yannelis_2026_Discount_Factors_Monetary_Policy_JFE.pdf
+      体积 3,772,236 字节  SHA256 67d86b701b8459636beb4282eff44449c23e7329bc02ee68bf9c0762ccf150c0
+  data/media/papers/Wang_Wurgler_Zhang_2026_Policy_Uncertainty_Green_Innovation_JFE.pdf
+      体积 1,493,942 字节  SHA256 a3ff43bb87f2c0e447d84ae5a47b1084e37387689bd4be161603944f0734ca80
+  data/media/papers/Woeppel_Yavuz_2026_Absorb_External_Knowledge_JFE.pdf
+      体积 1,924,162 字节  SHA256 fa5c1ebac82743b019849f2da178e5b2d9e209466b026ee111735f1683d5cd3b
+  data/media/papers/Yin_2026_Income_Inference_Credit_Extensions_JF.pdf
+      体积 1,576,592 字节  SHA256 b1920d076add3e3aff565112b72a75bdc27d283675a079afbe09b22f7544bcd3
+  data/media/papers/vanBinsbergen_2026_Duration_Based_Stock_Valuation_JFE.pdf
+      体积 2,070,988 字节  SHA256 055c3818d673f17776a7ac1b861bbbdf1c9dc7d08c6c404a7eefcc3192f0a5fa
+  data/media/papers/vanBinsbergen_Cocco_etal_2026_Carcinogenic_Risk_Housing_Values_RFS.pdf
+      体积 9,511,990 字节  SHA256 9f14aa7e867794fa41a479ef6bc105a5d1ceed166a46b8f01076a3f2f81ab19e
+  data/media/papers/vanderBeck_2026_Demand_Elasticities_Asset_Pricing_JFE.pdf
+      体积 1,584,115 字节  SHA256 009e55d7408169eb42272f58ab42f39888c751c792d03807497674564136e858
 
 【说明】 1 个
 ------------------------------------------------------------------------------
   更新说明.md
-      体积 36,604 字节  SHA256 2a2dcd8782105e05f4f8bb4d2ea62ee728a98e2c711619016abc31cdf6783d93
+      体积 6,031 字节  SHA256 153e4031e11a5f7315af56b96058fb7c9643f74c612835dde4bb882f2d78e0fd
 
 ==============================================================================
-==============================================================================
-包内不含（都不需要更新、不用重传）：
-  data/ 整个目录（本次一个数据文件都没改：11 个图谱 json 与 data/media/ 全部逐字节相同）
-  backend/cache/（运行期缓存，本次不用清）
-  backend/{agent,src}/、run_rag.py（Agent 层未改动）
-  前端其余文件（index.html、js/main.js、css/style.css 等与上一版逐字节相同）
-  .git/ .workbuddy/ 书/ 知识点小漫画/ 数据/ newcssSUFE-Knowledge-Galaxy/
-  三大期刊论文/ 修改指数图/ 对接材料/
-  根目录散件：requirements.txt 测试环境说明.md controller.txt 启动网页.bat
-
-★ 包只管「替换 / 新增」，不会删除服务器上的文件。本次没有需要删除的文件。
-  （上一版要求手工删的 13 个旧命名论文 PDF，若已删则忽略；见更新说明.md 第 6 节）
+包内不含：backend/ 其余代码与 backend/config.json（含密钥）、backend/cache/（本次无需清缓存）、
+data/layered/（图谱 0 改动）、data/media/ 其余媒体（教材/视频 0 改动）、
+书/、三大期刊论文/、金融学top3/、数据/、知识点小漫画/、newcssSUFE-Knowledge-Galaxy/、修改指数图/、scripts/、
+前端 data/ 本地兜底文件（服务器走 api 模式）、任何 *.bak-* 备份文件。
 
 更新后自检：
-  curl -s http://127.0.0.1:8000/health            # → {"status":"ok","agent":true}
-  # ★ 8 个指数根数：A股 240×5；恒生 340（= 5 × 68）；纳指/道指 = 5 × N（N 随美股盘中累积，上限 78）
-  #   东财可达时是 恒生 330 / 纳指 390 / 道指 390；改前纳指·道指只有 2 根（单日一条直线）
-  for s in sh000001 rt_hkHSI gb_ixic gb_dji; do curl -s -o /dev/null -w "$s %{http_code} %{time_total}s\n" "http://127.0.0.1:8000/api/kline?secid=$s"; done
-  # ★ 境外指数必须是「5 个交易日、每天点数一致、不是只有 2 根」（用 4.1 第 4 条那段 python 看）
-  # ★ 服务器上 curl 能否拿到东财 5 分钟线（拿不到会自动降级到腾讯源，曲线同样完整）→ 期望 http=200
-  curl -s --compressed --max-time 8 -w '\nhttp=%{http_code}\n' 'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=100.NDX&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&klt=5&fqt=1&end=20500101&lmt=400' | tail -c 400
-  curl -s -o /dev/null -w '%{http_code} %{size_download}\n' http://127.0.0.1:8000/js/kg-formula.js   # → 200 27251
-  grep -c 'src="http\|href="http\|src="//\|href="//' 前端/SUFE-Knowledge-Galaxy/index.html      # → 0
-  # ★ 课程星系分组名：应为 投资学专业课 / 方法与理论课（改前第一组是「金融学专业课」）
-  grep -o 'class="cg-tab-group">[^<]*' 前端/SUFE-Knowledge-Galaxy/index.html
-  cd backend && python -m pytest -q               # → 172 passed
+  1) curl -s -x '' http://127.0.0.1:8000/health     期望 {"status":"ok","agent":true}
+  2) 下载 /assets/papers/Liu_Palmer_2026_Implicit_Extrapolation_Beliefs_Channel_JFE.pdf 期望 200 且 2,150,605 字节
+  3) 浏览器 Ctrl+F5 后论文区：JF 41 / JFE 124 / RFS 24（合计 189）
+  4) 课程区显示 Python与机器学习 / ESG（实务），点进去星系正常
+  5) 知识星系 v12 与搜索不受影响

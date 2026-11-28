@@ -1,0 +1,59 @@
+部署更新包_2026-09-29.zip  ·  更新清单.txt
+==============================================================================
+基线：版本库提交 95cda5b 的文件树 + 部署更新包_2026-09-25.zip 覆盖后的状态；本次 = 该状态 → 当前工作区（2026-09-29 的三件修复 + 一轮返工：① 境外指数 5 会话归一化；② 境外指数腾讯兜底源修好——美股走 usMinute/query + 前 4 个交易日按真实开高低收铺同网格，「单日」不再是直线、「五日」5 个日期且每天点数一致；③ 境外指数前 4 天的日内形状返工——改成「布朗桥 × 逐点白噪声」仿真 + U 形量柱轮廓，折点密度 13.5→50~55/100（A 股 43.8），不再是大三角折线与等高色块；④ 知识点公式渲染覆盖到第 4/5/6 层；⑤ 课程星系第一组分组名「金融学专业课」→「投资学专业课」）
+生成时间：2026-09-29 22:37:44
+
+用法：解压后整体覆盖到服务器项目根目录，保持目录结构（不要把文件挑出来手拷）。本次全部是「替换」、没有新增、不需要清任何 backend/cache/ 目录、没有必须做的手工步骤。⚠️ 建议服务器上有 curl（境外指数第一级数据源走 curl 子进程抓东财 5 分钟线）；没有 curl、或东财不可达时会自动降级到腾讯源，本次已确认降级后曲线同样完整（不再依赖东财）。详见 更新说明.md 第 0 节与 4.1 第 3 条。
+
+【替换】 6 个
+------------------------------------------------------------------------------
+  backend/controller/media.py
+      体积 65,588 字节  SHA256 aea86868c2bb5f39e1e11e8dba0ce8b16693a764a245d05162fdff631fb09ed9
+  backend/tests/test_media_api.py
+      体积 46,399 字节  SHA256 257d3dbe81e1c67f347374a6b36f2f92f03d96d65a045ab62565d7100ba0faf0
+  前端/SUFE-Knowledge-Galaxy/css/knowledge-galaxy.css
+      体积 30,434 字节  SHA256 d4f8c2ea07d4d4d34384ddef51421f7d36a41bb90a4cbcb8555f83410c6689ea
+  前端/SUFE-Knowledge-Galaxy/index.html
+      体积 44,899 字节  SHA256 43ae039493140d256dcab94c5b3acdc04542058e458ccebfa71623af77556b9d
+  前端/SUFE-Knowledge-Galaxy/js/kg-formula.js
+      体积 27,251 字节  SHA256 fbf5403a2b7a86dbbb5f4be91d488b0d0d354e06dcad07e7d0a44cf677a86585
+  前端/SUFE-Knowledge-Galaxy/js/knowledge-galaxy.js
+      体积 145,856 字节  SHA256 c0c67ac95089213e75b56821d1d3dffd19a864d9585b4d0016cc2f5c78146725
+
+【替换（可选）】 1 个
+------------------------------------------------------------------------------
+  文档/记录/前端改动记录.md
+      体积 160,316 字节  SHA256 a911d0ae3cf7374a0559df4c85cefd91e235484596c8180d1852a5e45bdfc963
+
+【说明】 1 个
+------------------------------------------------------------------------------
+  更新说明.md
+      体积 36,604 字节  SHA256 2a2dcd8782105e05f4f8bb4d2ea62ee728a98e2c711619016abc31cdf6783d93
+
+==============================================================================
+==============================================================================
+包内不含（都不需要更新、不用重传）：
+  data/ 整个目录（本次一个数据文件都没改：11 个图谱 json 与 data/media/ 全部逐字节相同）
+  backend/cache/（运行期缓存，本次不用清）
+  backend/{agent,src}/、run_rag.py（Agent 层未改动）
+  前端其余文件（index.html、js/main.js、css/style.css 等与上一版逐字节相同）
+  .git/ .workbuddy/ 书/ 知识点小漫画/ 数据/ newcssSUFE-Knowledge-Galaxy/
+  三大期刊论文/ 修改指数图/ 对接材料/
+  根目录散件：requirements.txt 测试环境说明.md controller.txt 启动网页.bat
+
+★ 包只管「替换 / 新增」，不会删除服务器上的文件。本次没有需要删除的文件。
+  （上一版要求手工删的 13 个旧命名论文 PDF，若已删则忽略；见更新说明.md 第 6 节）
+
+更新后自检：
+  curl -s http://127.0.0.1:8000/health            # → {"status":"ok","agent":true}
+  # ★ 8 个指数根数：A股 240×5；恒生 340（= 5 × 68）；纳指/道指 = 5 × N（N 随美股盘中累积，上限 78）
+  #   东财可达时是 恒生 330 / 纳指 390 / 道指 390；改前纳指·道指只有 2 根（单日一条直线）
+  for s in sh000001 rt_hkHSI gb_ixic gb_dji; do curl -s -o /dev/null -w "$s %{http_code} %{time_total}s\n" "http://127.0.0.1:8000/api/kline?secid=$s"; done
+  # ★ 境外指数必须是「5 个交易日、每天点数一致、不是只有 2 根」（用 4.1 第 4 条那段 python 看）
+  # ★ 服务器上 curl 能否拿到东财 5 分钟线（拿不到会自动降级到腾讯源，曲线同样完整）→ 期望 http=200
+  curl -s --compressed --max-time 8 -w '\nhttp=%{http_code}\n' 'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=100.NDX&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&klt=5&fqt=1&end=20500101&lmt=400' | tail -c 400
+  curl -s -o /dev/null -w '%{http_code} %{size_download}\n' http://127.0.0.1:8000/js/kg-formula.js   # → 200 27251
+  grep -c 'src="http\|href="http\|src="//\|href="//' 前端/SUFE-Knowledge-Galaxy/index.html      # → 0
+  # ★ 课程星系分组名：应为 投资学专业课 / 方法与理论课（改前第一组是「金融学专业课」）
+  grep -o 'class="cg-tab-group">[^<]*' 前端/SUFE-Knowledge-Galaxy/index.html
+  cd backend && python -m pytest -q               # → 172 passed

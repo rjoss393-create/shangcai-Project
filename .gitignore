@@ -68,3 +68,14 @@ newcssSUFE-Knowledge-Galaxy/
 
 # 指数图修改返回包（整站克隆、自带 .git，仅作比对基准，严禁递归入库）
 修改指数图/
+
+# 本地备份文件（时间戳 bak）
+*.bak-*
+
+# 运行/归档产物
+output/
+收件箱/
+
+# 论文源素材（508MB 源 PDF，交付物已入库 data/media/papers/）
+金融学top3/
+三大期刊论文/

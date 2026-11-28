@@ -1,0 +1,66 @@
+[
+  {
+    "source": "kp_micro_20003",
+    "target_name": "名义GDP vs 实际GDP",
+    "target_meso": "国民收入核算与经济指标",
+    "target_macro": "宏观经济学基础",
+    "relation": "前置",
+    "status": "pending_id"
+  },
+  {
+    "source": "kp_micro_20001",
+    "target_name": "货币的四大职能",
+    "target_meso": "货币本质、职能与数量论",
+    "target_macro": "货币经济学与货币政策",
+    "relation": "前置",
+    "status": "pending_id"
+  },
+  {
+    "source": "kp_micro_20001",
+    "target_name": "责任风险 (Liability Risk)",
+    "target_meso": "气候金融与新兴系统性风险",
+    "target_macro": "宏观审慎与金融稳定",
+    "relation": "应用",
+    "status": "pending_id"
+  },
+  {
+    "source": "kp_micro_20001",
+    "target_name": "信贷扩张速度监测",
+    "target_meso": "金融稳定评估与监测体系",
+    "target_macro": "宏观审慎与金融稳定",
+    "relation": "应用",
+    "status": "pending_id"
+  },
+  {
+    "source": "kp_micro_20002",
+    "target_name": "区域金融合作",
+    "target_meso": "开放经济中的政策碰撞与协调",
+    "target_macro": "开放经济宏观金融",
+    "relation": "应用",
+    "status": "pending_id"
+  },
+  {
+    "source": "kp_micro_20002",
+    "target_name": "危机处置与决算",
+    "target_meso": "金融危机类型学与演进机制",
+    "target_macro": "宏观审慎与金融稳定",
+    "relation": "应用",
+    "status": "pending_id"
+  },
+  {
+    "source": "kp_micro_20003",
+    "target_name": "资产整理与重组",
+    "target_meso": "金融危机类型学与演进机制",
+    "target_macro": "宏观审慎与金融稳定",
+    "relation": "应用",
+    "status": "pending_id"
+  },
+  {
+    "source": "kp_micro_20003",
+    "target_name": "跨境危机协调",
+    "target_meso": "金融安全网与危机应对",
+    "target_macro": "宏观审慎与金融稳定",
+    "relation": "应用",
+    "status": "pending_id"
+  }
+]
